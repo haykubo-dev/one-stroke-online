@@ -1,0 +1,698 @@
+[
+  {
+    "id": "challenge_access_001",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 1,
+    "stageId": "access_001",
+    "domain": "ACCESS"
+  },
+  {
+    "id": "challenge_access_002",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 2,
+    "stageId": "access_002",
+    "domain": "ACCESS"
+  },
+  {
+    "id": "challenge_access_003",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 3,
+    "stageId": "access_003",
+    "domain": "ACCESS"
+  },
+  {
+    "id": "challenge_access_004",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 4,
+    "stageId": "access_004",
+    "domain": "ACCESS"
+  },
+  {
+    "id": "challenge_access_005",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 5,
+    "stageId": "access_005",
+    "domain": "ACCESS"
+  },
+  {
+    "id": "challenge_access_006",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 6,
+    "stageId": "access_006",
+    "domain": "ACCESS"
+  },
+  {
+    "id": "challenge_nexus_001",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 1,
+    "stageId": "nexus_001",
+    "domain": "NEXUS"
+  },
+  {
+    "id": "challenge_nexus_002",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 2,
+    "stageId": "nexus_002",
+    "domain": "NEXUS"
+  },
+  {
+    "id": "challenge_nexus_003",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 3,
+    "stageId": "nexus_003",
+    "domain": "NEXUS"
+  },
+  {
+    "id": "challenge_portal_001",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 1,
+    "stageId": "portal_001",
+    "domain": "PORTAL"
+  },
+  {
+    "id": "challenge_portal_002",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 2,
+    "stageId": "portal_002",
+    "domain": "PORTAL"
+  },
+  {
+    "id": "challenge_portal_003",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 3,
+    "stageId": "portal_003",
+    "domain": "PORTAL"
+  },
+  {
+    "id": "challenge_portal_004",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 4,
+    "stageId": "portal_004",
+    "domain": "PORTAL"
+  },
+  {
+    "id": "challenge_portal_005",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 5,
+    "stageId": "portal_005",
+    "domain": "PORTAL"
+  },
+  {
+    "id": "challenge_portal_006",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 6,
+    "stageId": "portal_006",
+    "domain": "PORTAL"
+  },
+  {
+    "id": "challenge_sequence_001",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 1,
+    "stageId": "sequence_001",
+    "domain": "SEQUENCE"
+  },
+  {
+    "id": "challenge_sequence_002",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 2,
+    "stageId": "sequence_002",
+    "domain": "SEQUENCE"
+  },
+  {
+    "id": "challenge_sequence_003",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 3,
+    "stageId": "sequence_003",
+    "domain": "SEQUENCE"
+  },
+  {
+    "id": "challenge_sequence_004",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 4,
+    "stageId": "sequence_004",
+    "domain": "SEQUENCE"
+  },
+  {
+    "id": "challenge_sequence_005",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 5,
+    "stageId": "sequence_005",
+    "domain": "SEQUENCE"
+  },
+  {
+    "id": "challenge_sequence_006",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 6,
+    "stageId": "sequence_006",
+    "domain": "SEQUENCE"
+  },
+  {
+    "id": "challenge_vector_001",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 1,
+    "stageId": "vector_001",
+    "domain": "VECTOR"
+  },
+  {
+    "id": "challenge_vector_002",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 2,
+    "stageId": "vector_002",
+    "domain": "VECTOR"
+  },
+  {
+    "id": "challenge_vector_003",
+    "mode": "CHALLENGE",
+    "difficulty": "BEGINNER",
+    "stage": 3,
+    "stageId": "vector_003",
+    "domain": "VECTOR"
+  },
+  {
+    "id": "challenge_vector_004",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 4,
+    "stageId": "vector_004",
+    "domain": "VECTOR"
+  },
+  {
+    "id": "challenge_vector_005",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 5,
+    "stageId": "vector_005",
+    "domain": "VECTOR"
+  },
+  {
+    "id": "challenge_vector_006",
+    "mode": "CHALLENGE",
+    "difficulty": "NORMAL",
+    "stage": 6,
+    "stageId": "vector_006",
+    "domain": "VECTOR"
+  },
+  {
+    "id": "classic_beginner_001",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 1,
+    "stageId": "s01_001",
+    "season": 1
+  },
+  {
+    "id": "classic_beginner_002",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 2,
+    "stageId": "s01_002",
+    "season": 1
+  },
+  {
+    "id": "classic_beginner_003",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 3,
+    "stageId": "s01_003",
+    "season": 1
+  },
+  {
+    "id": "classic_beginner_004",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 4,
+    "stageId": "s01_004",
+    "season": 1
+  },
+  {
+    "id": "classic_beginner_005",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 5,
+    "stageId": "s01_005",
+    "season": 1
+  },
+  {
+    "id": "classic_beginner_006",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 6,
+    "stageId": "s01_006",
+    "season": 1
+  },
+  {
+    "id": "classic_beginner_007",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 7,
+    "stageId": "s01_007",
+    "season": 1
+  },
+  {
+    "id": "classic_beginner_008",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 8,
+    "stageId": "s01_008",
+    "season": 1
+  },
+  {
+    "id": "classic_beginner_009",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 9,
+    "stageId": "s01_009",
+    "season": 1
+  },
+  {
+    "id": "classic_beginner_010",
+    "mode": "CLASSIC",
+    "difficulty": "BEGINNER",
+    "stage": 10,
+    "stageId": "s01_010",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_061",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 61,
+    "stageId": "s01_061",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_062",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 62,
+    "stageId": "s01_062",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_063",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 63,
+    "stageId": "s01_063",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_064",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 64,
+    "stageId": "s01_064",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_065",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 65,
+    "stageId": "s01_065",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_066",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 66,
+    "stageId": "s01_066",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_067",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 67,
+    "stageId": "s01_067",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_068",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 68,
+    "stageId": "s01_068",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_069",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 69,
+    "stageId": "s01_069",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_070",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 70,
+    "stageId": "s01_070",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_071",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 71,
+    "stageId": "s01_071",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_072",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 72,
+    "stageId": "s01_072",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_073",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 73,
+    "stageId": "s01_073",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_074",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 74,
+    "stageId": "s01_074",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_075",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 75,
+    "stageId": "s01_075",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_076",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 76,
+    "stageId": "s01_076",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_077",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 77,
+    "stageId": "s01_077",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_078",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 78,
+    "stageId": "s01_078",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_079",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 79,
+    "stageId": "s01_079",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_080",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 80,
+    "stageId": "s01_080",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_081",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 81,
+    "stageId": "s01_081",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_082",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 82,
+    "stageId": "s01_082",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_083",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 83,
+    "stageId": "s01_083",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_084",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 84,
+    "stageId": "s01_084",
+    "season": 1
+  },
+  {
+    "id": "classic_expert_085",
+    "mode": "CLASSIC",
+    "difficulty": "EXPERT",
+    "stage": 85,
+    "stageId": "s01_085",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_036",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 36,
+    "stageId": "s01_036",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_037",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 37,
+    "stageId": "s01_037",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_038",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 38,
+    "stageId": "s01_038",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_039",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 39,
+    "stageId": "s01_039",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_040",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 40,
+    "stageId": "s01_040",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_041",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 41,
+    "stageId": "s01_041",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_042",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 42,
+    "stageId": "s01_042",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_043",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 43,
+    "stageId": "s01_043",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_044",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 44,
+    "stageId": "s01_044",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_045",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 45,
+    "stageId": "s01_045",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_046",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 46,
+    "stageId": "s01_046",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_047",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 47,
+    "stageId": "s01_047",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_048",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 48,
+    "stageId": "s01_048",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_049",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 49,
+    "stageId": "s01_049",
+    "season": 1
+  },
+  {
+    "id": "classic_hard_050",
+    "mode": "CLASSIC",
+    "difficulty": "HARD",
+    "stage": 50,
+    "stageId": "s01_050",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_011",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 11,
+    "stageId": "s01_011",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_012",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 12,
+    "stageId": "s01_012",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_013",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 13,
+    "stageId": "s01_013",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_014",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 14,
+    "stageId": "s01_014",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_015",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 15,
+    "stageId": "s01_015",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_016",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 16,
+    "stageId": "s01_016",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_017",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 17,
+    "stageId": "s01_017",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_018",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 18,
+    "stageId": "s01_018",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_019",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 19,
+    "stageId": "s01_019",
+    "season": 1
+  },
+  {
+    "id": "classic_normal_020",
+    "mode": "CLASSIC",
+    "difficulty": "NORMAL",
+    "stage": 20,
+    "stageId": "s01_020",
+    "season": 1
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "id": "challenge_access_003",
+  "mode": "CHALLENGE",
+  "domain": "ACCESS",
+  "difficulty": "BEGINNER",
+  "nodes": [
+    {
+      "id": 0,
+      "x": 0.9,
+      "y": 0.0,
+      "keyId": "A"
+    },
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.9
+    },
+    {
+      "id": 2,
+      "x": -0.9,
+      "y": 0.0
+    },
+    {
+      "id": 3,
+      "x": -0.0,
+      "y": -0.9
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1,
+      "lockId": "A"
+    },
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "from": 2,
+      "to": 3
+    },
+    {
+      "from": 3,
+      "to": 0
+    }
+  ],
+  "stage": 3,
+  "stageId": "access_003",
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 6000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 12000,
+        "allowHints": false
+      }
+    }
+  }
+}

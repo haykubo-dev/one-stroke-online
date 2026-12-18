@@ -1,0 +1,3 @@
+import type { StageRecord } from '../../features/puzzle/progressStorage';
+import type { StageEntry } from '../../features/puzzle/puzzleCatalog';
+export function summarizeRecords(stages:StageEntry[],records:StageRecord[]){const map=new Map<string,StageRecord>();for(const r of records){const old=map.get(r.puzzleId);map.set(r.puzzleId,old?{puzzleId:r.puzzleId,bestTimeMs:Math.min(old.bestTimeMs,r.bestTimeMs),bestStars:Math.max(old.bestStars,r.bestStars)}:r);}const rows=stages.filter(s=>s.file).flatMap(s=>{const record=map.get(s.id);return record?[{stage:s,record}]:[];});return {rows,cleared:rows.length,stars:rows.reduce((n,r)=>n+r.record.bestStars,0),total:stages.length};}

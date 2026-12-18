@@ -1,0 +1,74 @@
+{
+  "integration": {
+    "ok": true,
+    "edges": 3,
+    "portals": 0
+  },
+  "season": null,
+  "stage": 1,
+  "id": "challenge_sequence_001",
+  "path": "challenge/sequence/challenge_sequence_001.json",
+  "sha256": "26e3d17de64917d6e7c9c43f0376327f9f1dbea8a2dbd5f430323ed01158bde8",
+  "candidateIndex": 0,
+  "approvalReason": "テスト採用",
+  "review": {
+    "errors": [],
+    "warnings": [
+      "v2 human calibration required",
+      "SEQUENCE impact unclear"
+    ],
+    "metrics": {
+      "aspect": 0.8660254075688774,
+      "spacing": 1.558845728514987,
+      "edge_ratio": 0.99999999672258,
+      "bridge_span": 0,
+      "symmetry": 1.0,
+      "branches": 0,
+      "v2_status": "REVIEW",
+      "v2_spacing": 468.0,
+      "v2_clearance": 405.3,
+      "v2_crossings": 0,
+      "v2_bounds": true,
+      "v2_shape": "POLYGON",
+      "v2_aspect": 0.866,
+      "v2_edge_ratio": 1.0,
+      "v2_difficulty": "UNCALIBRATED",
+      "v2_beauty": "UNCALIBRATED",
+      "success": 1.0,
+      "ablation": {
+        "SEQUENCE": 0.0
+      },
+      "bot_ablation": {
+        "SEQUENCE": 0.0
+      },
+      "choice_rate": 0.15755208333333334,
+      "dead_end_remaining": 0.0,
+      "score": 4.12,
+      "rated": "BEGINNER",
+      "beauty": 95.98,
+      "gimmick_impact": 0,
+      "visual_complexity": 0,
+      "scoring_version": "8-2.1",
+      "calibration": "V2_UNCALIBRATED_LEGACY_SCORE",
+      "core_ratio": 1.0,
+      "bot_success": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forced_rate": 0.625,
+      "disconnect_choice_rate": 0.0,
+      "trap_delay": 0.0,
+      "bot_trials": 12
+    },
+    "status": "REVIEW"
+  },
+  "witness": [
+    0,
+    1,
+    2,
+    0
+  ]
+}

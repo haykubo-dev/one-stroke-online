@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "id": "challenge_sequence_001",
+  "mode": "CHALLENGE",
+  "domain": "SEQUENCE",
+  "difficulty": "BEGINNER",
+  "nodes": [
+    {
+      "id": 0,
+      "x": 0.7794228668119897,
+      "y": 0.0,
+      "order": 1
+    },
+    {
+      "id": 1,
+      "x": -0.7794228668119897,
+      "y": 0.9
+    },
+    {
+      "id": 2,
+      "x": -0.7794228668119897,
+      "y": -0.9,
+      "order": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1
+    },
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "from": 2,
+      "to": 0
+    }
+  ],
+  "stage": 1,
+  "stageId": "sequence_001",
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 4000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 8000,
+        "allowHints": false
+      }
+    }
+  }
+}

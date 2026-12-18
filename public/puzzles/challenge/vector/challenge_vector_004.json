@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "id": "challenge_vector_004",
+  "mode": "CHALLENGE",
+  "domain": "VECTOR",
+  "difficulty": "NORMAL",
+  "nodes": [
+    {
+      "id": 0,
+      "x": -0.9,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": -0.45,
+      "y": -0.45
+    },
+    {
+      "id": 2,
+      "x": 0.0,
+      "y": -0.9
+    },
+    {
+      "id": 3,
+      "x": -0.45,
+      "y": 0.45
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.45,
+      "y": -0.45
+    },
+    {
+      "id": 6,
+      "x": 0.0,
+      "y": 0.9
+    },
+    {
+      "id": 7,
+      "x": 0.45,
+      "y": 0.45
+    },
+    {
+      "id": 8,
+      "x": 0.9,
+      "y": 0.0
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1,
+      "direction": "forward"
+    },
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "from": 2,
+      "to": 5
+    },
+    {
+      "from": 5,
+      "to": 1
+    },
+    {
+      "from": 1,
+      "to": 3
+    },
+    {
+      "from": 3,
+      "to": 6
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "direction": "forward"
+    },
+    {
+      "from": 7,
+      "to": 4
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "direction": "forward"
+    },
+    {
+      "from": 5,
+      "to": 8
+    },
+    {
+      "from": 8,
+      "to": 7
+    },
+    {
+      "from": 7,
+      "to": 3
+    },
+    {
+      "from": 3,
+      "to": 0
+    }
+  ],
+  "stage": 4,
+  "stageId": "vector_004",
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 25000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 50000,
+        "allowHints": false
+      }
+    }
+  }
+}

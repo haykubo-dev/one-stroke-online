@@ -1,0 +1,13 @@
+﻿generationPreset,candidateNumber,evaluatedDifficulty,difficultyScore,nodeCount,edgeCount,branchNodeCount,maxDegree,bridgeCount,cycleRank,randomSuccessRate,beginnerEligible,layoutSeed
+BEGINNER,1,BEGINNER,2.2,3,3,0,2,0,1,1.0,True,0
+BEGINNER,2,BEGINNER,2.6,4,4,0,2,0,1,1.0,True,0
+NORMAL,1,EXPERT,39.42,8,9,1,4,1,2,0.545,False,spring_seed_28
+NORMAL,2,EXPERT,39.42,8,9,1,4,1,2,0.545,False,kamada_kawai
+HARD,1,MASTER,57.91,12,14,2,4,2,3,0.369,False,kamada_kawai
+HARD,2,MASTER,57.34,11,13,2,4,2,3,0.372,False,kamada_kawai
+EXPERT,1,MASTER,48.3,12,14,2,4,0,3,0.471,False,grid
+EXPERT,2,HARD,28.95,11,12,1,4,0,2,0.721,False,grid
+MASTER,1,MASTER,49.95,16,18,2,4,0,3,0.47,False,grid
+MASTER,2,MASTER,50.83,16,18,2,4,0,3,0.454,False,grid
+NIGHTMARE,1,MASTER,47.17,19,22,3,4,0,4,0.637,False,grid
+NIGHTMARE,2,NIGHTMARE,72.24,21,26,5,4,0,6,0.312,False,grid

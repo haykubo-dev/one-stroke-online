@@ -1,0 +1,50 @@
+{
+  "mode": "CLASSIC",
+  "difficulty": "BEGINNER",
+  "nodes": [
+    {
+      "id": 0,
+      "x": 0.7794228668119897,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": -0.7794228668119897,
+      "y": 0.9
+    },
+    {
+      "id": 2,
+      "x": -0.7794228668119897,
+      "y": -0.9
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1
+    },
+    {
+      "from": 0,
+      "to": 2
+    }
+  ],
+  "id": "classic_beginner_010",
+  "schemaVersion": 1,
+  "stage": 10,
+  "stageId": "s01_010",
+  "season": 1,
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 3000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 6000,
+        "allowHints": false
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "integration": {
+    "ok": true,
+    "edges": 13,
+    "portals": 0
+  },
+  "season": null,
+  "stage": 1,
+  "id": "challenge_nexus_001",
+  "path": "challenge/nexus/challenge_nexus_001.json",
+  "sha256": "8d33fd22aacf88256d56a2aa5ea66ff27450ace6e16b2dfc49c4aa3227b40a79",
+  "candidateIndex": 0,
+  "approvalReason": "テスト採用",
+  "review": {
+    "errors": [],
+    "warnings": [
+      "v2 human calibration required",
+      "VECTOR impact unclear"
+    ],
+    "metrics": {
+      "aspect": 0.6928203199999999,
+      "spacing": 0.35999999882012873,
+      "edge_ratio": 0.5773502679281461,
+      "bridge_span": 0,
+      "symmetry": 0.8461538461538461,
+      "branches": 4,
+      "v2_status": "REVIEW",
+      "v2_spacing": 187.2,
+      "v2_clearance": 93.6,
+      "v2_crossings": 0,
+      "v2_bounds": true,
+      "v2_shape": "LATTICE",
+      "v2_aspect": 0.693,
+      "v2_edge_ratio": 0.577,
+      "v2_difficulty": "UNCALIBRATED",
+      "v2_beauty": "UNCALIBRATED",
+      "success": 0.125,
+      "ablation": {
+        "VECTOR": 0.2109,
+        "SEQUENCE": 0.2344
+      },
+      "bot_ablation": {
+        "VECTOR": 0.0,
+        "SEQUENCE": 0.1666
+      },
+      "choice_rate": 0.534366576819407,
+      "dead_end_remaining": 0.6332417582417577,
+      "score": 24.9,
+      "rated": "NORMAL",
+      "beauty": 74.37,
+      "gimmick_impact": 0.1666,
+      "visual_complexity": 0.7113125220316391,
+      "scoring_version": "8-2.1",
+      "calibration": "V2_UNCALIBRATED_LEGACY_SCORE",
+      "core_ratio": 1.0,
+      "bot_success": [
+        0.25,
+        0.5,
+        0.5,
+        0.9167,
+        1.0
+      ],
+      "forced_rate": 0.4253,
+      "disconnect_choice_rate": 0.04,
+      "trap_delay": 0.0,
+      "bot_trials": 12
+    },
+    "status": "REVIEW"
+  },
+  "witness": [
+    0,
+    1,
+    2,
+    5,
+    1,
+    4,
+    3,
+    6,
+    7,
+    5,
+    8,
+    7,
+    4,
+    0
+  ]
+}

@@ -1,0 +1,10 @@
+export type GameMode = 'CLASSIC' | 'CHALLENGE' | 'DAILY' | 'ENDLESS';
+export type Language = 'ja' | 'en';
+export type ResourceType = 'stamina' | 'hint' | 'undo' | 'gem';
+export type PlayerProfile = { playerId:string; playerName:string|null; iconId:string; titleId:string|null; isGuest:boolean; createdAt:number; lastLoginAt?:number };
+export type PlayerResources = { stamina:number; hintCount:number; undoCount:number; gemCount:number; nextRecoveryAt:number|null };
+export type PlayerRank = { totalExp:number; lastRewardedRank:number };
+export type ModeAchievements = { totalClears:number; firstClears:number; noHintClears:number; noUndoClears:number; perfectClears:number };
+export type PlayerAchievements = { totalClears:number; modes:Record<GameMode,ModeAchievements>; unlockedTitleIds:string[]; recordedClearIds:string[] };
+export type PlayerSettings = { language:Language; reducedEffects:boolean; bgmEnabled:boolean; seEnabled:boolean; vibrationEnabled:boolean; bgmVolume:number; seVolume:number };
+export type PlayerData = { schemaVersion:number; profile:PlayerProfile; resources:PlayerResources; rank:PlayerRank; achievements:PlayerAchievements; settings:PlayerSettings; updatedAt:number };

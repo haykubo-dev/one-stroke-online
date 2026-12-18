@@ -1,0 +1,83 @@
+{
+  "integration": {
+    "ok": true,
+    "edges": 13,
+    "portals": 0
+  },
+  "season": null,
+  "stage": 6,
+  "id": "challenge_access_006",
+  "path": "challenge/access/challenge_access_006.json",
+  "sha256": "320e9466d0e39ee0a62caad7d77ed00952dd8a1916e8f281d8c95fd60c8259cc",
+  "candidateIndex": 2,
+  "approvalReason": "テスト採用",
+  "review": {
+    "errors": [],
+    "warnings": [
+      "v2 human calibration required"
+    ],
+    "metrics": {
+      "aspect": 0.9510565162951535,
+      "spacing": 0.23194853193311246,
+      "edge_ratio": 0.42532540417601983,
+      "bridge_span": 0,
+      "symmetry": 0.6923076923076923,
+      "branches": 3,
+      "v2_status": "REVIEW",
+      "v2_spacing": 123.021,
+      "v2_clearance": 60.307,
+      "v2_crossings": 0,
+      "v2_bounds": true,
+      "v2_shape": "NESTED",
+      "v2_aspect": 0.951,
+      "v2_edge_ratio": 0.425,
+      "v2_difficulty": "UNCALIBRATED",
+      "v2_beauty": "UNCALIBRATED",
+      "success": 0.47265625,
+      "ablation": {
+        "ACCESS": 0.2461
+      },
+      "bot_ablation": {
+        "ACCESS": 0.25
+      },
+      "choice_rate": 0.3669552126458412,
+      "dead_end_remaining": 0.38233618233618244,
+      "score": 22.2,
+      "rated": "NORMAL",
+      "beauty": 68.07,
+      "gimmick_impact": 0.25,
+      "visual_complexity": 0.8677193289575333,
+      "scoring_version": "8-2.1",
+      "calibration": "V2_UNCALIBRATED_LEGACY_SCORE",
+      "core_ratio": 1.0,
+      "bot_success": [
+        0.3333,
+        0.6667,
+        0.75,
+        1.0,
+        0.8333
+      ],
+      "forced_rate": 0.5625,
+      "disconnect_choice_rate": 0.0565,
+      "trap_delay": 0.0769,
+      "bot_trials": 12
+    },
+    "status": "REVIEW"
+  },
+  "witness": [
+    1,
+    2,
+    6,
+    5,
+    4,
+    3,
+    8,
+    7,
+    2,
+    10,
+    4,
+    9,
+    5,
+    1
+  ]
+}

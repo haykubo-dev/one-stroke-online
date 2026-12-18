@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "candidate_0",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 3,
+    "portals": 0
+  },
+  {
+    "id": "candidate_1",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_2",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_3",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_4",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_5",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_6",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_7",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_8",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_9",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_10",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 16,
+    "portals": 0
+  },
+  {
+    "id": "candidate_11",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 23,
+    "portals": 0
+  },
+  {
+    "id": "candidate_12",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_13",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_14",
+    "mode": "CLASSIC",
+    "domain": null,
+    "ok": true,
+    "edges": 28,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_beginner_42",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_beginner_43",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_beginner_44",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_normal_42",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_normal_43",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_normal_44",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_hard_42",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_hard_43",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_hard_44",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_expert_42",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_expert_43",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 16,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_expert_44",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 23,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_master_42",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_master_43",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_vector_master_44",
+    "mode": "CHALLENGE",
+    "domain": "VECTOR",
+    "ok": true,
+    "edges": 28,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_beginner_42",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_beginner_43",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_beginner_44",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_normal_42",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_normal_43",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_normal_44",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_hard_42",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_hard_43",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_hard_44",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_expert_42",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_expert_43",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 16,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_expert_44",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 23,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_master_42",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_master_43",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_sequence_master_44",
+    "mode": "CHALLENGE",
+    "domain": "SEQUENCE",
+    "ok": true,
+    "edges": 28,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_beginner_42",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_beginner_43",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_beginner_44",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 4,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_normal_42",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_normal_43",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_normal_44",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_hard_42",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_hard_43",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_hard_44",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_expert_42",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_expert_43",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 16,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_expert_44",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 23,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_master_42",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_master_43",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_access_master_44",
+    "mode": "CHALLENGE",
+    "domain": "ACCESS",
+    "ok": true,
+    "edges": 28,
+    "portals": 0
+  },
+  {
+    "id": "candidate_portal_beginner_42",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 3,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_beginner_43",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 3,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_beginner_44",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 3,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_normal_42",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 7,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_normal_43",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 7,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_normal_44",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 7,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_hard_42",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_hard_43",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_hard_44",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_expert_42",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 19,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_expert_43",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_expert_44",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 22,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_master_42",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 19,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_master_43",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 19,
+    "portals": 1
+  },
+  {
+    "id": "candidate_portal_master_44",
+    "mode": "CHALLENGE",
+    "domain": "PORTAL",
+    "ok": true,
+    "edges": 27,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_normal_42",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_normal_43",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_normal_44",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 7,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_normal_45",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 8,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_normal_46",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 7,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_hard_47",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_hard_48",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_hard_49",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_hard_50",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_hard_51",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_hard_52",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_hard_53",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_hard_54",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_hard_55",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_hard_56",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_hard_57",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_hard_58",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_hard_59",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_hard_60",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 12,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_hard_61",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 11,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_62",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_63",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 14,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_64",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_expert_65",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 14,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_66",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 23,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_67",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_68",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 24,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_expert_69",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_70",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_71",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 19,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_72",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 20,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_expert_73",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 19,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_74",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 23,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_75",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 19,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_76",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 19,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_77",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_78",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_79",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_80",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_expert_81",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 15,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_master_82",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 28,
+    "portals": 0
+  },
+  {
+    "id": "candidate_nexus_master_83",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 23,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_master_84",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 19,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_master_85",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 27,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_master_86",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 23,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_master_87",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 23,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_master_88",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 22,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_master_89",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 19,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_master_90",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 26,
+    "portals": 1
+  },
+  {
+    "id": "candidate_nexus_master_91",
+    "mode": "CHALLENGE",
+    "domain": "NEXUS",
+    "ok": true,
+    "edges": 23,
+    "portals": 1
+  }
+]

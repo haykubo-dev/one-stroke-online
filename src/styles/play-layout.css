@@ -1,0 +1,65 @@
+/* PHASE 10-8-1: scoped viewport layout; no global navigation changes. */
+html:has(.play-screen),body:has(.play-screen){overflow:hidden;overscroll-behavior:none;}
+.play-screen.play-screen.common-shell{display:flex;flex-direction:column;gap:clamp(3px,1dvh,9px);height:100vh;height:100dvh;min-height:0;max-height:100dvh;overflow:hidden;width:min(100%,480px);padding:0 clamp(12px,4vw,24px) max(8px,env(safe-area-inset-bottom));margin:0 auto;overscroll-behavior:none;}
+.play-screen.common-shell > :not(.puzzle-area){flex:0 0 auto;min-width:0;}
+.play-screen.common-shell > .common-header{position:relative;top:auto;background:transparent;backdrop-filter:none;}
+.play-screen .play-breadcrumb{display:flex;align-items:center;gap:8px;color:#c5a0f5;font-size:11px;}
+.play-screen .play-crumb-back{background:none;border:0;box-shadow:none;color:#bba0db;font:inherit;padding:0;min-height:44px;cursor:pointer;}
+.play-screen .play-info{padding:0;gap:8px;align-items:center;}
+.play-screen .play-info strong{display:block;font-size:clamp(17px,5vw,23px);color:#eee4fa;}
+.play-screen .play-difficulty,.play-screen .play-time-label{display:block;font-size:10px;letter-spacing:.12em;color:#bca0e1;}
+.play-screen #timer{font-size:clamp(20px,6vw,28px);line-height:1.2;text-shadow:0 0 8px #c5a0f533;}
+.play-screen .play-progress>div{display:flex;justify-content:space-between;align-items:center;color:#a995c2;font-size:10px;letter-spacing:.1em;}
+.play-screen #progress{font-size:16px;color:#d6b7ff;}
+.play-screen #progress-bar{display:block;width:100%;height:4px;border:0;border-radius:4px;overflow:hidden;appearance:none;background:#392e47;margin-top:5px;}
+.play-screen #progress-bar::-webkit-progress-bar{background:#392e47;}
+.play-screen #progress-bar::-webkit-progress-value{background:linear-gradient(90deg,#b38af0,#e58ab9);border-radius:4px;}
+.play-screen #progress-bar::-moz-progress-bar{background:linear-gradient(90deg,#b38af0,#e58ab9);}
+.play-screen .puzzle-area{flex:1 1 0;min-height:0;min-width:0;aspect-ratio:auto;border:0;border-radius:0;padding:0;overflow:hidden;background:radial-gradient(ellipse,#39245030,transparent 75%);touch-action:none;}
+.play-screen #puzzle-board{width:100%;height:100%;max-height:100%;aspect-ratio:auto;overflow:hidden;touch-action:none;}
+.play-screen .message{position:relative;margin:0;min-height:28px;height:28px;display:grid;place-items:center;font-size:11px;line-height:1.25;letter-spacing:.025em;text-align:center;color:#bba6d0;}
+.play-screen .message:empty::after{content:"";width:4px;height:4px;border-radius:50%;background:#bda0e2;box-shadow:-10px 0 #bda0e255,10px 0 #bda0e255,0 0 6px #bda0e266;}
+.play-screen .play-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:5px 0 0;border-top:1px solid #392e45;}
+.play-screen .play-actions button{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;box-shadow:none;padding:0;min-height:44px;color:#c5a0f5;font-size:10px;letter-spacing:.06em;}
+.play-screen .play-action-orb{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #665078;background:#251c33;}
+.play-screen .play-action-orb svg{width:22px;height:22px;}
+.play-screen #hint-button{color:#ffe2a3;}.play-screen #hint-button .play-action-orb{border-color:#786747;}
+.play-screen .play-actions button:disabled{opacity:.42;}
+@media(max-height:550px){.play-screen.play-screen.common-shell{gap:3px}.play-screen .play-crumb-back{min-height:32px}.play-screen .message{height:24px;min-height:24px}.play-screen .play-action-orb{width:36px;height:36px}.play-screen .play-info strong{font-size:16px}}
+
+/* PHASE 10-8-1.1: restrained neon status typography */
+.play-screen .message {
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(10px, 2.8vw, 13px);
+  font-weight: 400;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  color: #d6bdf7;
+  text-shadow: 0 0 5px #b58aef80, 0 0 14px #a477e333;
+  background: radial-gradient(ellipse at center, #a477e30b, transparent 72%);
+  overflow-wrap: anywhere;
+}
+.play-screen .message[data-flow="cleared"] {
+  font-size: clamp(13px, 3.6vw, 17px);
+  letter-spacing: .25em;
+  text-shadow: 0 0 6px #ffe2a380, 0 0 16px #ffe2a340;
+}
+.play-screen .message[data-flow="waiting"] {text-shadow: 0 0 6px #ff92c555, 0 0 14px #ff92c522;}
+.play-screen .message:empty::after {animation: flow-breathe 2.8s ease-in-out infinite;}
+@keyframes flow-breathe {0%,100% {opacity:.45} 50% {opacity:.9}}
+@media (prefers-reduced-motion: reduce) {.play-screen .message:empty::after {animation:none;}}
+
+/* PHASE 10-8-1.2: frameless controls and safe-area breathing room */
+.play-screen.play-screen.common-shell {box-sizing:border-box;padding-bottom:calc(clamp(12px,2.8dvh,24px) + env(safe-area-inset-bottom,0px));}
+.play-screen .play-actions {padding:clamp(12px,2.5dvh,20px) 0 0;gap:8px;}
+.play-screen .play-actions button {gap:8px;min-height:52px;justify-content:center;letter-spacing:.09em;}
+.play-screen .play-action-orb,.play-screen #hint-button .play-action-orb {width:32px;height:32px;border:0;background:none;border-radius:0;box-shadow:none;}
+.play-screen .play-action-orb svg {width:28px;height:28px;filter:drop-shadow(0 0 4px currentColor);}
+.play-screen .play-actions button:disabled .play-action-orb svg {filter:none;}
+.play-screen .play-actions button:focus-visible {outline:1px solid currentColor;outline-offset:3px;border-radius:8px;}
+@media(max-height:550px){.play-screen.play-screen.common-shell{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));}.play-screen .play-actions{padding-top:8px;}.play-screen .play-actions button{gap:4px;min-height:44px;}.play-screen .play-action-orb,.play-screen #hint-button .play-action-orb{width:26px;height:26px;}.play-screen .play-action-orb svg{width:24px;height:24px;}}
+
+/* Fractional preview progress; transform avoids layout on pointer moves. */
+.play-screen #progress-bar{position:relative;display:block;overflow:hidden;}
+.play-screen #progress-bar>i{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b38af0,#e58ab9);transform:scaleX(0);transform-origin:left center;transition:transform 85ms linear;will-change:transform;}
+@media(prefers-reduced-motion:reduce){.play-screen #progress-bar>i{transition:none;}}

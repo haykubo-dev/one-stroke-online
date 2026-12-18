@@ -1,0 +1,31 @@
+import { sound } from "../../features/audio/sound";
+import { playerManager } from '../../features/player/playerManager';
+import type { PlayerSettings } from '../../features/player/playerTypes';
+import './settings.css';
+export function createSettingsScreen(root:HTMLElement):void {
+ const panel=document.createElement('section');panel.className='settings-panel';root.append(panel);
+ function render(){
+ const s=playerManager.get().settings,ja=s.language==='ja';const tr=(j:string,e:string)=>ja?j:e;
+ panel.innerHTML='<h1>SETTINGS</h1>';const status=document.createElement('p');status.className='settings-status';status.setAttribute('role','status');
+ function save(patch:Partial<PlayerSettings>){try{playerManager.updateSettings(patch);sound.sync();status.textContent='';return true;}catch{status.textContent=tr('保存に失敗しました。','Save failed.');return false;}}
+ function section(name:string){const el=document.createElement('section');el.className='settings-section';const h=document.createElement('h2');h.textContent=name;el.append(h);panel.append(el);return el;}
+ function row(parent:HTMLElement,title:string,sub='',icon=''){const el=document.createElement('div');el.className='settings-row';const label=document.createElement('div');label.className='settings-label';const name=document.createElement('span');name.textContent=title;label.append(name);if(sub){const small=document.createElement('small');small.textContent=sub;label.append(small);}if(icon)el.append(settingsIcon(icon));el.append(label);parent.append(el);return el;}
+ function toggle(parent:HTMLElement,key:'bgmEnabled'|'seEnabled'|'vibrationEnabled'|'reducedEffects',title:string,sub:string,changed?:(on:boolean)=>void){const el=row(parent,title,sub,({bgmEnabled:'music',seEnabled:'sound',vibrationEnabled:'vibrate',reducedEffects:'sparkles'})[key]);const b=document.createElement('button');b.type='button';b.className='settings-switch';b.setAttribute('role','switch');b.setAttribute('aria-label',title);b.setAttribute('aria-checked',String(s[key]));b.onclick=()=>{const on=b.getAttribute('aria-checked')!=='true';if(save({[key]:on})){b.setAttribute('aria-checked',String(on));changed?.(on);}};el.append(b);}
+ const general=section('GENERAL');const language=row(general,tr('言語','Language'),'','globe');const choices=document.createElement('div');choices.className='settings-language';for(const [v,t] of [['ja','日本語'],['en','ENGLISH']] as const){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(s.language===v));b.onclick=()=>{if(save({language:v}))render();};choices.append(b);}language.append(choices);
+ toggle(general,'reducedEffects',tr('演出軽減','Reduced effects'),tr('演出連携は準備中','Effects integration pending'));
+ const audio=section('SOUND & HAPTICS');
+ for(const [enabled,volume,title,sub] of [['bgmEnabled','bgmVolume','BGM',tr('背景音楽','Background music')],['seEnabled','seVolume','SE',tr('効果音','Sound effects')]] as const){const group=document.createElement('div');group.className='settings-audio';audio.append(group);const input=document.createElement('input');input.type='range';input.min='0';input.max='100';input.step='1';input.value=String(Math.round(s[volume]*100));input.disabled=!s[enabled];input.setAttribute('aria-label',title+' '+tr('音量','volume'));toggle(group,enabled,title,sub,on=>{input.disabled=!on;});const line=document.createElement('div');line.className='settings-volume';const output=document.createElement('output');function sync(){output.textContent=input.value+'%';input.style.setProperty('--level',input.value+'%');}input.oninput=sync;input.onchange=()=>{if(!save({[volume]:Number(input.value)/100})){input.value=String(Math.round(playerManager.get().settings[volume]*100));sync();}};sync();line.append(settingsIcon('volume'),input,output);group.append(line);}
+ toggle(audio,'vibrationEnabled',tr('振動','Haptics'),tr('操作時の振動','Touch feedback'));
+ function pending(parent:HTMLElement,title:string,sub='',icon=''){const el=row(parent,title,sub,icon);const tag=document.createElement('span');tag.className='settings-pending';tag.textContent=tr('準備中','COMING SOON');el.append(tag);}
+ const account=section('ACCOUNT');pending(account,tr('アカウント連携','Account Link'),s.language==='ja'?'ゲスト':'GUEST','user');pending(account,tr('購入の復元','Restore Purchases'),'','restore');
+ const support=section('SUPPORT & INFO');for(const [j,e,i] of [['遊び方','How to Play','book'],['お問い合わせ','Contact Support','message'],['プライバシーポリシー','Privacy Policy','shield'],['利用規約','Terms of Service','file'],['ライセンス','Licenses','file']])pending(support,tr(j,e),'',i);
+ const version=document.createElement('div');version.className='settings-version';version.textContent='ONE STROKE ONLINE';const small=document.createElement('small');small.textContent='Version '+__APP_VERSION__;version.append(small);panel.append(version,status);
+ }render();
+}
+// Current package version; replace during release versioning.
+const __APP_VERSION__='0.0.0';
+
+function settingsIcon(name:string):SVGSVGElement {
+ const paths:Record<string,string>={globe:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c-6 6-6 14 0 20 M12 2c6 6 6 14 0 20',music:'M9 18V5l11-2v13 M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0 M20 16a3 2 0 1 1-6 0 3 2 0 0 1 6 0',sound:'M3 10v4 M7 6v12 M12 3v18 M17 7v10 M21 10v4',vibrate:'M8 3h8v18H8z M4 7v10 M20 7v10 M1 10v4 M23 10v4',sparkles:'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',volume:'M3 9h4l5-4v14l-5-4H3z M16 9q4 3 0 6',user:'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M4 21v-2a8 8 0 0 1 16 0v2',restore:'M20 8a9 9 0 1 0 1 8 M20 3v5h-5',book:'M3 4h5q4 0 4 3v14q0-3-4-3H3z M21 4h-5q-4 0-4 3v14q0-3 4-3h5z',message:'M3 4h18v13H9l-6 4z',shield:'M12 2l9 4v6q0 6-9 10-9-4-9-10V6z',file:'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h8'};
+ const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','settings-icon');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(ns,'path');path.setAttribute('d',paths[name]||'');svg.append(path);return svg;
+}

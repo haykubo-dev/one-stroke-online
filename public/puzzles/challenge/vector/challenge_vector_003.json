@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "id": "challenge_vector_003",
+  "mode": "CHALLENGE",
+  "domain": "VECTOR",
+  "difficulty": "BEGINNER",
+  "nodes": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": -0.9,
+      "y": -0.81
+    },
+    {
+      "id": 2,
+      "x": -0.9,
+      "y": 0.81
+    },
+    {
+      "id": 3,
+      "x": 0.9,
+      "y": -0.81
+    },
+    {
+      "id": 4,
+      "x": 0.9,
+      "y": 0.81
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "direction": "forward"
+    },
+    {
+      "from": 2,
+      "to": 0
+    },
+    {
+      "from": 0,
+      "to": 3
+    },
+    {
+      "from": 3,
+      "to": 4
+    },
+    {
+      "from": 4,
+      "to": 0
+    }
+  ],
+  "stage": 3,
+  "stageId": "vector_003",
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 8000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 16000,
+        "allowHints": false
+      }
+    }
+  }
+}

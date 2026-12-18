@@ -1,0 +1,42 @@
+======================================================================
+ERROR: test_generated (generator.tests.test_layout.LayoutTests.test_generated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ref11/generator/tests/test_layout.py", line 14, in test_generated
+    g,r,p,_,_,_=generate_laid_out(level,42,20,12)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/ref11/generator/core/layout.py", line 48, in generate_laid_out
+    raise RuntimeError(f'{level}: no acceptable layout in {retries} attempts from seed {seed}')
+RuntimeError: HARD: no acceptable layout in 20 attempts from seed 42
+
+======================================================================
+ERROR: test_seasons (generator.tests.test_season.SeasonTests.test_seasons)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ref11/generator/tests/test_season.py", line 10, in test_seasons
+    b=plan(self.rows,0,2,self.root,season=2);commit(b)
+  File "/tmp/ref11/generator/management/registry.py", line 35, in plan
+    reject_duplicate(root,p)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/ref11/generator/management/registry.py", line 15, in reject_duplicate
+    raise ValueError('existing equivalent puzzle: '+q['stageId'])
+ValueError: existing equivalent puzzle: s01_002
+
+----------------------------------------------------------------------
+Ran 73 tests in 23.394s
+
+FAILED (errors=2)
+1 formal puzzles, 4 old files; DRY RUN
+1 formal puzzles, 4 old files; APPLY
+BACKUP: /tmp/tmp6p3ypgwp/data/backups/phase7106-20261201-155747-884532
+0 formal puzzles, 0 old files; APPLY
+BACKUP: /tmp/tmp6p3ypgwp/data/backups/phase7106-20261201-155747-889418
+RECOVER missing public: /tmp/tmpine1fi93/public/puzzles/classic/classic_beginner_002.json
+AUTO star criteria: classic_beginner_002 {'three': {'maxTimeMs': 4000, 'maxUndos': 0, 'allowHints': False}, 'two': {'maxTimeMs': 8000, 'allowHints': False}}
+2 formal puzzles, 5 old files; DRY RUN
+RECOVER missing public: /tmp/tmpine1fi93/public/puzzles/classic/classic_beginner_002.json
+AUTO star criteria: classic_beginner_002 {'three': {'maxTimeMs': 4000, 'maxUndos': 0, 'allowHints': False}, 'two': {'maxTimeMs': 8000, 'allowHints': False}}
+2 formal puzzles, 5 old files; APPLY
+BACKUP: /tmp/tmpine1fi93/data/backups/phase7106-20261201-155750-257854
+0 formal puzzles, 0 old files; APPLY
+BACKUP: /tmp/tmpine1fi93/data/backups/phase7106-20261201-155750-267145

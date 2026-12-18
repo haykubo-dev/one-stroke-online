@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "id": "challenge_access_001",
+  "mode": "CHALLENGE",
+  "domain": "ACCESS",
+  "difficulty": "BEGINNER",
+  "nodes": [
+    {
+      "id": 0,
+      "x": -0.21636739832973656,
+      "y": 0.0,
+      "keyId": "A"
+    },
+    {
+      "id": 1,
+      "x": -0.9,
+      "y": 0.39469546832590796
+    },
+    {
+      "id": 2,
+      "x": -0.9,
+      "y": -0.39469546832590796
+    },
+    {
+      "id": 3,
+      "x": 0.34181630083513176,
+      "y": -0.5581836991648683
+    },
+    {
+      "id": 4,
+      "x": 0.9,
+      "y": -0.0
+    },
+    {
+      "id": 5,
+      "x": 0.34181630083513176,
+      "y": 0.5581836991648683
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1
+    },
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "from": 2,
+      "to": 0
+    },
+    {
+      "from": 0,
+      "to": 3
+    },
+    {
+      "from": 3,
+      "to": 4
+    },
+    {
+      "from": 4,
+      "to": 5
+    },
+    {
+      "from": 5,
+      "to": 0,
+      "lockId": "A"
+    }
+  ],
+  "stage": 1,
+  "stageId": "access_001",
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 10000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 20000,
+        "allowHints": false
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+/* MIDNIGHT VELVET — shared night sky and domain-specific play trails. */
+:root {
+  --neon-bg: #141522;
+  --neon-shell-bg: #1c1b2c;
+  --midnight-velvet: #30243e;
+  --midnight-panel: #1c1b2c;
+}
+body {
+  background: linear-gradient(155deg, var(--neon-bg) 0%, var(--midnight-velvet) 70%, var(--neon-bg) 100%);
+  background-attachment: fixed;
+}
+.dashboard-screen .dash-mode, .dashboard-screen .dash-mode.mode-1,
+.dashboard-screen .dash-profile, .dashboard-screen .dash-daily,
+.challenge-screen .challenge-domain,
+.neon-classic.neon-gallery .classic-stage,
+.neon-classic.neon-gallery .classic-selection,
+.mastery-card, .profile-panel .mastery-tile,
+.shop-card, .shop-dialog, .profile-panel .profile-dialog,
+.result-rank-dialog { background: var(--midnight-panel); }
+.challenge-nexus { background: linear-gradient(145deg, var(--midnight-panel), var(--midnight-velvet)); }
+.neon-classic.neon-gallery .classic-stage:disabled { background: var(--neon-bg); }
+.neon-classic.neon-gallery .classic-stage.is-selected { background: var(--midnight-velvet); }
+.play-screen .puzzle-area { background: transparent; }
+.result-sky { background: none; }
+.play-screen { --trail-glow: #ff408e; --trail-core: #fff0f8; --trail-point: #ff70ad; }
+.play-screen[data-domain="VECTOR"] { --trail-glow: #e64d98; --trail-core: #ff9bce; --trail-point: #ff9bce; }
+.play-screen[data-domain="SEQUENCE"] { --trail-glow: #e6ae40; --trail-core: #ffe39a; --trail-point: #ffe39a; }
+.play-screen[data-domain="ACCESS"] { --trail-glow: #54bfa2; --trail-core: #b5f5d9; --trail-point: #b5f5d9; }
+.play-screen[data-domain="PORTAL"] { --trail-glow: #28c8d0; --trail-core: #8dfff0; --trail-point: #8dfff0; }
+.play-screen[data-domain="NEXUS"] { --trail-glow: #9d78ff; --trail-core: #f0e6ff; --trail-point: #c9adff; }
+.play-screen #puzzle-board .edge:not(.used) { stroke: #8b80a5; }
+.play-screen #puzzle-board .edge-glow:not(.glow-used) { opacity: 0; }
+.play-screen #puzzle-board .edge-glow.glow-used { stroke: var(--trail-glow); }
+.play-screen #puzzle-board .edge.used { stroke: var(--trail-core); }
+.play-screen #puzzle-board .node.current { stroke: var(--trail-point); filter: drop-shadow(0 0 7px var(--trail-glow)); }
+.play-screen[data-domain]:not([data-domain="CLASSIC"]) #progress { color: var(--trail-core); }
+.play-screen[data-domain]:not([data-domain="CLASSIC"]) #progress-bar::-webkit-progress-value { background: linear-gradient(90deg,var(--trail-glow),var(--trail-core)); }
+.play-screen[data-domain]:not([data-domain="CLASSIC"]) #progress-bar::-moz-progress-bar { background: linear-gradient(90deg,var(--trail-glow),var(--trail-core)); }
+.play-screen[data-domain="NEXUS"].is-celebrating #puzzle-board .edge.used,
+.play-screen[data-domain="NEXUS"].is-celebrating #puzzle-board .edge-glow.glow-used { stroke: url(#nexus-prism); }
+@media (prefers-reduced-motion: no-preference) {
+  .play-screen[data-domain="NEXUS"].is-celebrating #puzzle-board { animation: nexus-prism-reveal 350ms ease-out both; }
+  @keyframes nexus-prism-reveal { from { filter: brightness(1); } 50% { filter: brightness(1.25); } to { filter: brightness(1); } }
+}
+/* Keep utility surfaces in the same palette without recoloring semantic icons. */
+.utility-panel .utility-row, .account-panel input, .account-panel select,
+.profile-panel .account-avatar, .profile-panel .profile-dialog button { background-color: var(--midnight-panel); }
+.shop-pack { background: linear-gradient(145deg,var(--midnight-panel),var(--midnight-velvet)); }

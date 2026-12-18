@@ -1,0 +1,51 @@
+{
+  "integration": {
+    "ok": true,
+    "edges": 7,
+    "portals": 0
+  },
+  "season": 1,
+  "stage": 8,
+  "id": "classic_beginner_008",
+  "path": "classic/season01/classic_beginner_008.json",
+  "sha256": "e72751e6770c8096eb8cf53b0782356a79ad091a8a1fb035f7de92287a1e4982",
+  "candidateIndex": 14,
+  "approvalReason": "初回DRYUN",
+  "review": {
+    "errors": [],
+    "warnings": [],
+    "metrics": {
+      "aspect": 0.9749279408251625,
+      "spacing": 0.8010753000298791,
+      "edge_ratio": 0.9999998309774459,
+      "bridge_span": 0,
+      "symmetry": 1.0,
+      "branches": 0,
+      "score": 0.84,
+      "rated": "BEGINNER",
+      "success": 1.0,
+      "trap": 0,
+      "branch": 0.143,
+      "block_rank": 1,
+      "trials": 256,
+      "choice_rate": 0.14285714285714285,
+      "dead_end_remaining": 0.0,
+      "beauty": 99.25,
+      "gimmick_impact": 0,
+      "visual_complexity": 0,
+      "scoring_version": "7-10.8",
+      "calibration": "HEURISTIC"
+    },
+    "status": "VALIDATED"
+  },
+  "witness": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+  ]
+}

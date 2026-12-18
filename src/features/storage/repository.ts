@@ -1,0 +1,5 @@
+export const keys = ['one_stroke_player_v1','classic_progress_v2','challenge_progress_v2','one_stroke_stage_history_v1','one_stroke_pending_clear_v1','one_stroke_ranking_v1'] as const;
+export const storage = { getItem:(key:string)=>localStorage.getItem(key), setItem:(key:string,value:string)=>localStorage.setItem(key,value), removeItem:(key:string)=>localStorage.removeItem(key) };
+export function newId():string { if(typeof crypto.randomUUID==='function') return crypto.randomUUID(); const b=crypto.getRandomValues(new Uint8Array(16)); b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`; }
+export function exportData(){return {version:1,entries:Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]))};}
+export function replaceData(entries:Record<string,string|null>){const old=exportData().entries;try{for(const k of keys){const v=entries[k];if(v==null)storage.removeItem(k);else storage.setItem(k,v);}}catch(e){for(const k of keys){const v=old[k];if(v==null)storage.removeItem(k);else storage.setItem(k,v);}throw e;}}

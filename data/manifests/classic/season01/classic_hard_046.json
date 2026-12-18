@@ -1,0 +1,82 @@
+{
+  "integration": {
+    "ok": true,
+    "edges": 9,
+    "portals": 0
+  },
+  "season": 1,
+  "stage": 46,
+  "id": "classic_hard_046",
+  "path": "classic/season01/classic_hard_046.json",
+  "sha256": "f54680ce6b3419b7d68093f22858c94a644cfd43842013f0fdc2db8e02a2ed6e",
+  "candidateIndex": 10,
+  "approvalReason": "問題採用",
+  "review": {
+    "errors": [],
+    "warnings": [
+      "v2 human calibration required",
+      "difficulty mismatch"
+    ],
+    "metrics": {
+      "aspect": 0.866025404798476,
+      "spacing": 0.5705771356813718,
+      "edge_ratio": 0.9999999967225798,
+      "bridge_span": 0,
+      "symmetry": 0.0,
+      "branches": 1,
+      "v2_status": "REVIEW",
+      "v2_spacing": 171.3,
+      "v2_clearance": 148.35,
+      "v2_crossings": 0,
+      "v2_bounds": true,
+      "v2_shape": "COMPOSITE",
+      "v2_aspect": 0.866,
+      "v2_edge_ratio": 1.0,
+      "v2_difficulty": "UNCALIBRATED",
+      "v2_beauty": "UNCALIBRATED",
+      "v2_leaves": 0,
+      "v2_odd": 0,
+      "v2_cuts": 1,
+      "v2_bridges": 0,
+      "score": 12.58,
+      "rated": "NORMAL",
+      "success": 0.71484375,
+      "trap": 1.62,
+      "branch": 0.255,
+      "block_rank": 1,
+      "trials": 256,
+      "choice_rate": 0.25472636815920396,
+      "dead_end_remaining": 0.4474885844748857,
+      "beauty": 56.65,
+      "gimmick_impact": 0,
+      "visual_complexity": 0.8344194449252152,
+      "scoring_version": "8-2.1",
+      "calibration": "V2_UNCALIBRATED_LEGACY_SCORE",
+      "core_ratio": 0.75,
+      "bot_success": [
+        0.5,
+        0.6667,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forced_rate": 0.6471,
+      "disconnect_choice_rate": 0.1019,
+      "trap_delay": 0.1667,
+      "bot_trials": 12
+    },
+    "status": "REVIEW"
+  },
+  "witness": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    2,
+    3,
+    4,
+    5,
+    0
+  ]
+}

@@ -1,0 +1,1443 @@
+{
+  "version": "7-10.7-A",
+  "timestamp": "2026-12-01T14:48:28.922978+00:00",
+  "season": 1,
+  "status": "INCOMPLETE",
+  "groups": {
+    "CLASSIC": {
+      "total": 100,
+      "registered": 1,
+      "difficulties": {
+        "BEGINNER": {
+          "total": 10,
+          "registered": 1
+        },
+        "NORMAL": {
+          "total": 25,
+          "registered": 0
+        },
+        "HARD": {
+          "total": 25,
+          "registered": 0
+        },
+        "EXPERT": {
+          "total": 25,
+          "registered": 0
+        },
+        "MASTER": {
+          "total": 15,
+          "registered": 0
+        }
+      }
+    },
+    "VECTOR": {
+      "total": 15,
+      "registered": 0,
+      "difficulties": {
+        "BEGINNER": {
+          "total": 3,
+          "registered": 0
+        },
+        "NORMAL": {
+          "total": 3,
+          "registered": 0
+        },
+        "HARD": {
+          "total": 3,
+          "registered": 0
+        },
+        "EXPERT": {
+          "total": 3,
+          "registered": 0
+        },
+        "MASTER": {
+          "total": 3,
+          "registered": 0
+        }
+      }
+    },
+    "SEQUENCE": {
+      "total": 15,
+      "registered": 0,
+      "difficulties": {
+        "BEGINNER": {
+          "total": 3,
+          "registered": 0
+        },
+        "NORMAL": {
+          "total": 3,
+          "registered": 0
+        },
+        "HARD": {
+          "total": 3,
+          "registered": 0
+        },
+        "EXPERT": {
+          "total": 3,
+          "registered": 0
+        },
+        "MASTER": {
+          "total": 3,
+          "registered": 0
+        }
+      }
+    },
+    "ACCESS": {
+      "total": 15,
+      "registered": 0,
+      "difficulties": {
+        "BEGINNER": {
+          "total": 3,
+          "registered": 0
+        },
+        "NORMAL": {
+          "total": 3,
+          "registered": 0
+        },
+        "HARD": {
+          "total": 3,
+          "registered": 0
+        },
+        "EXPERT": {
+          "total": 3,
+          "registered": 0
+        },
+        "MASTER": {
+          "total": 3,
+          "registered": 0
+        }
+      }
+    },
+    "PORTAL": {
+      "total": 15,
+      "registered": 0,
+      "difficulties": {
+        "BEGINNER": {
+          "total": 3,
+          "registered": 0
+        },
+        "NORMAL": {
+          "total": 3,
+          "registered": 0
+        },
+        "HARD": {
+          "total": 3,
+          "registered": 0
+        },
+        "EXPERT": {
+          "total": 3,
+          "registered": 0
+        },
+        "MASTER": {
+          "total": 3,
+          "registered": 0
+        }
+      }
+    },
+    "NEXUS": {
+      "total": 50,
+      "registered": 0,
+      "difficulties": {
+        "NORMAL": {
+          "total": 5,
+          "registered": 0
+        },
+        "HARD": {
+          "total": 15,
+          "registered": 0
+        },
+        "EXPERT": {
+          "total": 20,
+          "registered": 0
+        },
+        "MASTER": {
+          "total": 10,
+          "registered": 0
+        }
+      }
+    }
+  },
+  "missing": [
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "BEGINNER",
+      "stage": 2
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "BEGINNER",
+      "stage": 3
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "BEGINNER",
+      "stage": 4
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "BEGINNER",
+      "stage": 5
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "BEGINNER",
+      "stage": 6
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "BEGINNER",
+      "stage": 7
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "BEGINNER",
+      "stage": 8
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "BEGINNER",
+      "stage": 9
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "BEGINNER",
+      "stage": 10
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 11
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 12
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 13
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 14
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 15
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 16
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 17
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 18
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 19
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 20
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 21
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 22
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 23
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 24
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 25
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 26
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 27
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 28
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 29
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 30
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 31
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 32
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 33
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 34
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "NORMAL",
+      "stage": 35
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 36
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 37
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 38
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 39
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 40
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 41
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 42
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 43
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 44
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 45
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 46
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 47
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 48
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 49
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 50
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 51
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 52
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 53
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 54
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 55
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 56
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 57
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 58
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 59
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "HARD",
+      "stage": 60
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 61
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 62
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 63
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 64
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 65
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 66
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 67
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 68
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 69
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 70
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 71
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 72
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 73
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 74
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 75
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 76
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 77
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 78
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 79
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 80
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 81
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 82
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 83
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 84
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "EXPERT",
+      "stage": 85
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 86
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 87
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 88
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 89
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 90
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 91
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 92
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 93
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 94
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 95
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 96
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 97
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 98
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 99
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": null,
+      "difficulty": "MASTER",
+      "stage": 100
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "BEGINNER",
+      "stage": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "BEGINNER",
+      "stage": 2
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "BEGINNER",
+      "stage": 3
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "NORMAL",
+      "stage": 4
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "NORMAL",
+      "stage": 5
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "NORMAL",
+      "stage": 6
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "HARD",
+      "stage": 7
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "HARD",
+      "stage": 8
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "HARD",
+      "stage": 9
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "EXPERT",
+      "stage": 10
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "EXPERT",
+      "stage": 11
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "EXPERT",
+      "stage": 12
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "MASTER",
+      "stage": 13
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "MASTER",
+      "stage": 14
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "difficulty": "MASTER",
+      "stage": 15
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "BEGINNER",
+      "stage": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "BEGINNER",
+      "stage": 2
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "BEGINNER",
+      "stage": 3
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "NORMAL",
+      "stage": 4
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "NORMAL",
+      "stage": 5
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "NORMAL",
+      "stage": 6
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "HARD",
+      "stage": 7
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "HARD",
+      "stage": 8
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "HARD",
+      "stage": 9
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "EXPERT",
+      "stage": 10
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "EXPERT",
+      "stage": 11
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "EXPERT",
+      "stage": 12
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "MASTER",
+      "stage": 13
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "MASTER",
+      "stage": 14
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "difficulty": "MASTER",
+      "stage": 15
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "BEGINNER",
+      "stage": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "BEGINNER",
+      "stage": 2
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "BEGINNER",
+      "stage": 3
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "NORMAL",
+      "stage": 4
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "NORMAL",
+      "stage": 5
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "NORMAL",
+      "stage": 6
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "HARD",
+      "stage": 7
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "HARD",
+      "stage": 8
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "HARD",
+      "stage": 9
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "EXPERT",
+      "stage": 10
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "EXPERT",
+      "stage": 11
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "EXPERT",
+      "stage": 12
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "MASTER",
+      "stage": 13
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "MASTER",
+      "stage": 14
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "difficulty": "MASTER",
+      "stage": 15
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "BEGINNER",
+      "stage": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "BEGINNER",
+      "stage": 2
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "BEGINNER",
+      "stage": 3
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "NORMAL",
+      "stage": 4
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "NORMAL",
+      "stage": 5
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "NORMAL",
+      "stage": 6
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "HARD",
+      "stage": 7
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "HARD",
+      "stage": 8
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "HARD",
+      "stage": 9
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "EXPERT",
+      "stage": 10
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "EXPERT",
+      "stage": 11
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "EXPERT",
+      "stage": 12
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "MASTER",
+      "stage": 13
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "MASTER",
+      "stage": 14
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "difficulty": "MASTER",
+      "stage": 15
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "NORMAL",
+      "stage": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "NORMAL",
+      "stage": 2
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "NORMAL",
+      "stage": 3
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "NORMAL",
+      "stage": 4
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "NORMAL",
+      "stage": 5
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 6
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 7
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 8
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 9
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 10
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 11
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 12
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 13
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 14
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 15
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 16
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 17
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 18
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 19
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "HARD",
+      "stage": 20
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 21
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 22
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 23
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 24
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 25
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 26
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 27
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 28
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 29
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 30
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 31
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 32
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 33
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 34
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 35
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 36
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 37
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 38
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 39
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "EXPERT",
+      "stage": 40
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 41
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 42
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 43
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 44
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 45
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 46
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 47
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 48
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 49
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "difficulty": "MASTER",
+      "stage": 50
+    }
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "stageId": "s01_001",
+      "path": "data/manifests/classic/season01/classic_beginner_001.json",
+      "sha256": "929c0d88cbe1e0601ddc5ad94a4dc49f13532e8e6a83ed1ece132e9d18a7b7f4",
+      "metrics": {
+        "aspect": 0.8660254075688774,
+        "spacing": 1.558845728514987,
+        "edge_ratio": 0.99999999672258,
+        "bridge_span": 0,
+        "symmetry": 1.0,
+        "branches": 0,
+        "score": 6.67,
+        "rated": "BEGINNER",
+        "success": 1.0,
+        "trap": 0,
+        "branch": 0.333,
+        "block_rank": 1,
+        "trials": 256
+      },
+      "replay": "PASS"
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "fingerprint": "158aa65e7618d1fa8980c058cdf8186d07d56e424bd48ed81c89f384ed8628f5"
+}

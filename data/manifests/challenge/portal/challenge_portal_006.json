@@ -1,0 +1,81 @@
+{
+  "integration": {
+    "ok": true,
+    "edges": 10,
+    "portals": 1
+  },
+  "season": null,
+  "stage": 6,
+  "id": "challenge_portal_006",
+  "path": "challenge/portal/challenge_portal_006.json",
+  "sha256": "519842f3562f6ad2f30ae370034e3d05c2cfafb468cc6bb8ce23dcf2dbb28c62",
+  "candidateIndex": 2,
+  "approvalReason": "テスト採用",
+  "review": {
+    "errors": [],
+    "warnings": [
+      "v2 human calibration required",
+      "PORTAL impact unclear"
+    ],
+    "metrics": {
+      "aspect": 1.0,
+      "spacing": 0.45,
+      "edge_ratio": 0.7071067811865475,
+      "bridge_span": 2,
+      "symmetry": 0.9,
+      "branches": 0,
+      "v2_status": "REVIEW",
+      "v2_spacing": 165.463,
+      "v2_clearance": 117.0,
+      "v2_crossings": 0,
+      "v2_bounds": true,
+      "v2_shape": "CRYSTAL",
+      "v2_aspect": 1.0,
+      "v2_edge_ratio": 0.707,
+      "v2_difficulty": "UNCALIBRATED",
+      "v2_beauty": "UNCALIBRATED",
+      "success": 0.19921875,
+      "ablation": {
+        "PORTAL": 0.0
+      },
+      "bot_ablation": {
+        "PORTAL": 0.3333
+      },
+      "choice_rate": 0.4012345679012346,
+      "dead_end_remaining": 0.4585365853658537,
+      "score": 24.9,
+      "rated": "NORMAL",
+      "beauty": 90.18,
+      "gimmick_impact": 0.3333,
+      "visual_complexity": 0.4536546824812271,
+      "scoring_version": "8-2.1",
+      "calibration": "V2_UNCALIBRATED_LEGACY_SCORE",
+      "core_ratio": 0.8889,
+      "bot_success": [
+        0.0833,
+        0.25,
+        0.5,
+        0.3333,
+        0.3333
+      ],
+      "forced_rate": 0.4,
+      "disconnect_choice_rate": 0.2222,
+      "trap_delay": 0.0636,
+      "bot_trials": 12
+    },
+    "status": "REVIEW"
+  },
+  "witness": [
+    1,
+    0,
+    3,
+    6,
+    7,
+    1,
+    2,
+    5,
+    8,
+    7,
+    4
+  ]
+}

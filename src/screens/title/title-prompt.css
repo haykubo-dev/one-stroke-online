@@ -1,0 +1,8 @@
+/* Title prompt: softer, larger, scoped to title only. */
+.title-screen .title-start {
+  font-size: clamp(16px, 4.5vw, 22px);
+  font-weight: 400;
+  letter-spacing: .16em;
+  color: #e8dff5;
+  text-shadow: 0 0 12px rgba(201,173,255,.22);
+}

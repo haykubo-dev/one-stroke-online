@@ -1,0 +1,127 @@
+/* Functional shared shell; visual refinement is deferred to PHASE 10. */
+.common-header { display:flex; align-items:flex-start; gap:8px; width:100%; min-width:0; padding:6px 0; color:#f8f5ff; }
+.common-header .common-home { flex:0 0 36px; min-height:44px; display:grid; place-items:center; background:transparent; border:0; color:#c6a0ff; padding:0; cursor:pointer; }
+.common-header .common-home svg { width:20px; height:20px; }
+.common-header .common-resources { flex:1; min-width:0; }
+.common-header .dash-resources { display:grid; grid-template-columns: minmax(0,1.35fr) repeat(3,minmax(0,1fr)); gap:3px; }
+.common-header .dash-resource { display:flex; flex-wrap:wrap; align-content:center; align-items:center; justify-content:center; gap:2px; min-width:0; min-height:44px; padding:3px 1px; font:inherit; font-size:11px!important; color:inherit; background:transparent; border:0; box-shadow:none; font-variant-numeric:tabular-nums; cursor:pointer; }
+.common-header .dash-resource:disabled { cursor:default; opacity:1; }
+.common-header .dash-resource svg { width:14px; height:14px; flex:none; }
+.common-header .resource-count { overflow-wrap:anywhere; }
+.common-header .resource-clock { flex-basis:100%; text-align:center; font-size:10px; color:#c7a3df; }
+.common-header [hidden] { display:none!important; }
+.common-header .dash-caption { text-align:right; }
+.common-footer { flex-shrink:0; width:100%; margin-top:auto; padding-bottom:env(safe-area-inset-bottom,0px); }
+.common-footer button { font-family:inherit; cursor:pointer; box-shadow:none; }
+.common-footer svg { width:22px; height:22px; }
+.common-placeholder h1 { font-size:24px; }
+.common-placeholder p { font-size:13px; color:#bda2ef; }
+.classic-screen > .common-header,.challenge-screen > .common-header { position:sticky; top:0; z-index:5; background:var(--neon-shell-bg, #15111b); padding-top:max(6px,env(safe-area-inset-top)); }
+.classic-screen > .common-footer { margin-top:12px; }
+.play-screen > .classic-back-button { align-self:flex-start; }
+.result-screen > .common-header { margin-bottom:12px; }
+@media(max-width:340px){.common-header{gap:3px}.common-header .common-home{flex-basis:30px}.common-header .dash-resource svg{width:12px;height:12px}.common-header .dash-resource{font-size:10px!important}}
+
+/* PHASE 9-5-2: viewport shell, independent of page content height. */
+.common-shell.common-shell {
+  box-sizing:border-box; height:100vh; height:100dvh; min-height:0;
+  margin:0 auto; padding-top:0; padding-bottom:0;
+  overflow-y:auto; overflow-x:hidden; overscroll-behavior-y:contain;
+}
+.common-shell > .common-header {
+  position:sticky; top:0; z-index:10; flex-shrink:0;
+  background:var(--neon-shell-bg, #15111b); padding-top:max(6px,env(safe-area-inset-top,0px));
+}
+.common-shell.common-shell-with-footer {
+  display:flex; flex-direction:column; overflow:hidden; gap:0;
+}
+.common-shell-with-footer > .common-header {position:relative; top:auto;}
+.common-content {
+  flex:1 1 0; min-height:0; min-width:0; overflow-y:auto; overflow-x:hidden;
+  overscroll-behavior-y:contain; display:flex; flex-direction:column; gap:12px;
+  padding:8px 0 12px;
+}
+.common-content > * {flex-shrink:0; min-width:0;}
+.common-shell > .common-footer {
+  position:relative; flex:0 0 auto; margin:0; z-index:10;
+  grid-template-columns:repeat(5,minmax(0,1fr)); background:var(--neon-shell-bg, #15111b);
+  padding-bottom:max(6px,env(safe-area-inset-bottom,0px));
+}
+.common-footer button {min-width:0; min-height:48px; font-size:9px; letter-spacing:0;}
+.common-footer button span {white-space:nowrap;}
+.common-shell:not(.common-shell-with-footer) {padding-bottom:max(12px,env(safe-area-inset-bottom,0px));}
+.common-shell .dash-caption[hidden] {display:none!important;}
+@media(max-width:340px){.common-footer button{font-size:8px}.common-footer svg{width:20px;height:20px}}
+
+/* PHASE 10-2: quiet glass navigation, shared across screens. */
+.common-shell > .common-header, .common-shell > .common-footer {
+  background:linear-gradient(115deg,rgba(40,28,49,.48),rgba(21,17,27,.35));
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border-color:rgba(184,139,250,.18);
+}
+.common-shell > .common-header {border-bottom:1px solid rgba(184,139,250,.16); align-items:center;}
+.common-header .common-resources {margin-left:auto; flex:0 1 auto;}
+.common-header .dash-resources {display:flex;justify-content:flex-end;gap:clamp(4px,2vw,13px);align-items:flex-start;}
+.common-header .dash-resource {position:relative;flex-wrap:nowrap;white-space:nowrap;gap:3px;padding:0 2px;min-height:44px;}
+.common-header .resource-clock {position:absolute;bottom:0;left:0;right:0;font-size:8px;}
+.common-header .resource-count {overflow-wrap:normal;}
+.common-header .dash-caption {font-size:9px;}
+.common-shell .common-content {scrollbar-width:none;}
+.common-shell .common-content::-webkit-scrollbar {display:none;}
+.common-shell > .common-footer button[aria-current] {color:#ff91c5;text-shadow:0 0 9px #ff70ad66;}
+.common-shell > .common-footer button[aria-current] svg {filter:drop-shadow(0 0 5px #ff70ad88);}
+
+/* HOME wordmark, with resources kept right-aligned. */
+.common-header .common-brand {flex:0 0 auto;display:grid;gap:1px;line-height:1.05;white-space:nowrap;letter-spacing:.04em;}
+.common-brand span {font-size:9px;font-weight:800;color:#c6a0ff;}
+.common-brand b {font-size:15px;font-weight:800;color:#f8f5ff;text-shadow:0 0 8px #a78bfa55;}
+@media(max-width:360px){.common-header:has(.common-brand){gap:3px}.common-header:has(.common-brand) .dash-resources{gap:2px}.common-header:has(.common-brand) .dash-resource{gap:2px;padding:0;font-size:10px!important}.common-brand span{font-size:8px}.common-brand b{font-size:13px}}
+
+/* HOME minimal header: keep all four resource controls and the wordmark. */
+.dashboard-screen.common-shell > .common-header {background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;}
+.dashboard-screen .common-header .dash-resources {gap:clamp(2px,1.2vw,6px);}
+.dashboard-screen .common-header .dash-resource {padding-inline:0;gap:2px;}
+
+/* PHASE 10-2-5: explicit HOME wordmark layout. */
+.dashboard-screen.common-shell > .common-header {display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.dashboard-screen .common-header > .common-brand {display:flex;flex-direction:column;justify-content:center;flex:0 0 auto;min-height:44px;text-align:left;visibility:visible;opacity:1;}
+.dashboard-screen .common-header > .common-brand span {display:block;font-size:9px;line-height:1.15;}
+.dashboard-screen .common-header > .common-brand b {display:block;font-size:15px;line-height:1.15;}
+@media(max-width:360px){.dashboard-screen .common-header > .common-brand span{font-size:8px}.dashboard-screen .common-header > .common-brand b{font-size:13px}}
+
+/* PHASE 10-10: shared quiet neon separators. Keep the shell background continuous. */
+.common-shell.common-shell > .common-header,
+.common-shell.common-shell > .common-footer {
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  border:0;
+  isolation:isolate;
+}
+.common-shell.common-shell > .common-header::after,
+.common-shell.common-shell > .common-footer::before {
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  height:1px;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(184,139,250,.10),rgba(184,139,250,.36) 50%,rgba(184,139,250,.10));
+  box-shadow:0 0 7px rgba(184,139,250,.13);
+}
+.common-shell.common-shell > .common-header::after {bottom:0;}
+.common-shell.common-shell > .common-footer::before {top:0;}
+
+
+/* Shared navigation keeps the same vertical footprint on every menu and play screen. */
+.common-shell.common-shell > .common-header {
+  box-sizing:border-box;
+  flex:0 0 auto;
+  height:calc(56px + env(safe-area-inset-top,0px));
+  min-height:calc(56px + env(safe-area-inset-top,0px));
+  padding:calc(6px + env(safe-area-inset-top,0px)) 0 6px;
+  align-items:center;
+  gap:6px;
+}
+.common-shell.common-shell > .common-header .dash-resources {gap:clamp(2px,1.2vw,6px);}
+.common-shell.common-shell > .common-header .dash-resource {padding-inline:0;gap:2px;}
+.common-shell.common-shell > .common-header .common-brand {display:flex;flex-direction:column;justify-content:center;min-height:44px;line-height:1.15;}

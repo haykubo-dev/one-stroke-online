@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "id": "challenge_portal_005",
+  "mode": "CHALLENGE",
+  "domain": "PORTAL",
+  "difficulty": "NORMAL",
+  "nodes": [
+    {
+      "id": 0,
+      "x": -0.8999999999999999,
+      "y": -0.6235382879999999
+    },
+    {
+      "id": 1,
+      "x": -0.18,
+      "y": -0.6235382879999999
+    },
+    {
+      "id": 2,
+      "x": 0.54,
+      "y": -0.6235382879999999
+    },
+    {
+      "id": 3,
+      "x": -0.54,
+      "y": 0.0,
+      "warpId": "A"
+    },
+    {
+      "id": 4,
+      "x": 0.18,
+      "y": 0.0,
+      "warpId": "A"
+    },
+    {
+      "id": 5,
+      "x": 0.8999999999999999,
+      "y": 0.0
+    },
+    {
+      "id": 7,
+      "x": -0.18,
+      "y": 0.6235382879999999
+    },
+    {
+      "id": 8,
+      "x": 0.54,
+      "y": 0.6235382879999999
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 0
+    },
+    {
+      "from": 0,
+      "to": 3
+    },
+    {
+      "from": 4,
+      "to": 1
+    },
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "from": 2,
+      "to": 5
+    },
+    {
+      "from": 5,
+      "to": 4
+    },
+    {
+      "from": 4,
+      "to": 7
+    },
+    {
+      "from": 7,
+      "to": 8
+    },
+    {
+      "from": 8,
+      "to": 5
+    }
+  ],
+  "stage": 5,
+  "stageId": "portal_005",
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 17000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 34000,
+        "allowHints": false
+      }
+    }
+  }
+}

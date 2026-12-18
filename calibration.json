@@ -1,0 +1,194 @@
+[
+  {
+    "source": "master-baseline-trial.json",
+    "name": "BASELINE",
+    "nodes": 55,
+    "edges": 74,
+    "cycles": 20,
+    "odd": 2,
+    "leaves": 0,
+    "bridges": 0,
+    "articulations": 0,
+    "playability": {
+      "spacing": 7.1,
+      "clearance": 0.35,
+      "invalid_intersections": 0,
+      "bounds": true,
+      "replay": true
+    },
+    "gate": false,
+    "beauty_features": {
+      "aspect": 0.982,
+      "edge_ratio": 0.034
+    },
+    "cognitive": {
+      "success": 0.59,
+      "trap_depth": 4.07,
+      "danger": 0.078,
+      "trials": 100
+    },
+    "decision": "FAIL",
+    "beauty_score": null,
+    "difficulty_score": null
+  },
+  {
+    "source": "master-baseline-trial.json",
+    "name": "FALSE ROUTE II",
+    "nodes": 55,
+    "edges": 74,
+    "cycles": 20,
+    "odd": 2,
+    "leaves": 0,
+    "bridges": 0,
+    "articulations": 0,
+    "playability": {
+      "spacing": 7.08,
+      "clearance": 0.31,
+      "invalid_intersections": 0,
+      "bounds": true,
+      "replay": true
+    },
+    "gate": false,
+    "beauty_features": {
+      "aspect": 0.825,
+      "edge_ratio": 0.041
+    },
+    "cognitive": {
+      "success": 0.53,
+      "trap_depth": 4.34,
+      "danger": 0.072,
+      "trials": 100
+    },
+    "decision": "FAIL",
+    "beauty_score": null,
+    "difficulty_score": null
+  },
+  {
+    "source": "master-baseline-trial.json",
+    "name": "DEEP TRAP",
+    "nodes": 55,
+    "edges": 74,
+    "cycles": 20,
+    "odd": 2,
+    "leaves": 0,
+    "bridges": 0,
+    "articulations": 0,
+    "playability": {
+      "spacing": 6.3,
+      "clearance": 0.31,
+      "invalid_intersections": 0,
+      "bounds": true,
+      "replay": true
+    },
+    "gate": false,
+    "beauty_features": {
+      "aspect": 0.959,
+      "edge_ratio": 0.029
+    },
+    "cognitive": {
+      "success": 0.55,
+      "trap_depth": 5.98,
+      "danger": 0.08,
+      "trials": 100
+    },
+    "decision": "FAIL",
+    "beauty_score": null,
+    "difficulty_score": null
+  },
+  {
+    "source": "samples.json",
+    "name": "ORBIT",
+    "nodes": 31,
+    "edges": 39,
+    "cycles": 9,
+    "odd": 2,
+    "leaves": 0,
+    "bridges": 0,
+    "articulations": 1,
+    "playability": {
+      "spacing": 46.35,
+      "clearance": 46.35,
+      "invalid_intersections": 0,
+      "bounds": true,
+      "replay": true
+    },
+    "gate": true,
+    "beauty_features": {
+      "aspect": 0.995,
+      "edge_ratio": 0.294
+    },
+    "cognitive": {
+      "success": 0.2,
+      "trap_depth": 14.41,
+      "danger": 0.248,
+      "trials": 100
+    },
+    "decision": "REVIEW",
+    "beauty_score": null,
+    "difficulty_score": null
+  },
+  {
+    "source": "samples.json",
+    "name": "ROSETTE",
+    "nodes": 39,
+    "edges": 47,
+    "cycles": 9,
+    "odd": 2,
+    "leaves": 0,
+    "bridges": 0,
+    "articulations": 0,
+    "playability": {
+      "spacing": 45.88,
+      "clearance": 39.28,
+      "invalid_intersections": 0,
+      "bounds": true,
+      "replay": true
+    },
+    "gate": true,
+    "beauty_features": {
+      "aspect": 0.92,
+      "edge_ratio": 0.284
+    },
+    "cognitive": {
+      "success": 0.34,
+      "trap_depth": 17.73,
+      "danger": 0.312,
+      "trials": 100
+    },
+    "decision": "REVIEW",
+    "beauty_score": null,
+    "difficulty_score": null
+  },
+  {
+    "source": "samples.json",
+    "name": "CRYSTAL",
+    "nodes": 39,
+    "edges": 49,
+    "cycles": 11,
+    "odd": 2,
+    "leaves": 0,
+    "bridges": 0,
+    "articulations": 2,
+    "playability": {
+      "spacing": 41.91,
+      "clearance": 28.02,
+      "invalid_intersections": 0,
+      "bounds": true,
+      "replay": true
+    },
+    "gate": true,
+    "beauty_features": {
+      "aspect": 1.0,
+      "edge_ratio": 0.231
+    },
+    "cognitive": {
+      "success": 0.32,
+      "trap_depth": 20.31,
+      "danger": 0.288,
+      "trials": 100
+    },
+    "decision": "REVIEW",
+    "beauty_score": null,
+    "difficulty_score": null
+  }
+]

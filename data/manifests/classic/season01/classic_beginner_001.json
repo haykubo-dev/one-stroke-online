@@ -1,0 +1,48 @@
+{
+  "integration": {
+    "ok": true,
+    "edges": 3,
+    "portals": 0
+  },
+  "season": 1,
+  "stage": 1,
+  "id": "classic_beginner_001",
+  "path": "classic/season01/classic_beginner_001.json",
+  "sha256": "929c0d88cbe1e0601ddc5ad94a4dc49f13532e8e6a83ed1ece132e9d18a7b7f4",
+  "candidateIndex": 0,
+  "approvalReason": "001作成",
+  "review": {
+    "errors": [],
+    "warnings": [
+      "new difficulty scoring provisional"
+    ],
+    "metrics": {
+      "aspect": 0.8660254075688774,
+      "spacing": 1.558845728514987,
+      "edge_ratio": 0.99999999672258,
+      "bridge_span": 0,
+      "symmetry": 1.0,
+      "branches": 0,
+      "score": 8.33,
+      "rated": "BEGINNER",
+      "success": 1.0,
+      "trap": 0,
+      "branch": 0.333,
+      "block_rank": 1,
+      "trials": 256,
+      "choice_rate": 0.3333333333333333,
+      "dead_end_remaining": 0.0,
+      "beauty": 95.98,
+      "gimmick_impact": 0,
+      "visual_complexity": 0,
+      "scoring_version": "7-10.3"
+    },
+    "status": "REVIEW"
+  },
+  "witness": [
+    0,
+    1,
+    2,
+    0
+  ]
+}

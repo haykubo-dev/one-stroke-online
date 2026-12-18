@@ -1,0 +1,8 @@
+PHASE 7-10.6
+Stop Studio and game; back up project before extracting this ZIP.
+From C:/work/game with generator venv active:
+  python generator/migrate_phase7.py
+  python generator/migrate_phase7.py --apply
+The first command is read-only. The second backs up data/puzzles, public/puzzles, data/manifests under data/backups/phase7106-*; archives prototype JSON and migrates formal season01+ CLASSIC and season01 CHALLENGE. CHALLENGE season>1 is rejected for manual review. No prototype progress is copied into new v2 progress keys; existing player rank/resources remain.
+Restart Studio and game. Reload browser after registrations to refresh catalog.
+Batch register uses AUTO stars, current batch, selected APPROVED candidates, ascending candidate index, lowest free slot. Dry run then register revalidates; no reservation. Individual register supports manual stars.

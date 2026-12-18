@@ -1,0 +1,81 @@
+{
+  "mode": "CLASSIC",
+  "difficulty": "BEGINNER",
+  "nodes": [
+    {
+      "id": 0,
+      "x": 0.9,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 0.45,
+      "y": 0.7794228599999999
+    },
+    {
+      "id": 2,
+      "x": -0.45,
+      "y": 0.7794228599999999
+    },
+    {
+      "id": 3,
+      "x": -0.9,
+      "y": 0.0
+    },
+    {
+      "id": 4,
+      "x": -0.45,
+      "y": -0.7794228599999999
+    },
+    {
+      "id": 5,
+      "x": 0.45,
+      "y": -0.7794228599999999
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1
+    },
+    {
+      "from": 0,
+      "to": 5
+    },
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "from": 2,
+      "to": 3
+    },
+    {
+      "from": 3,
+      "to": 4
+    },
+    {
+      "from": 4,
+      "to": 5
+    }
+  ],
+  "id": "classic_beginner_002",
+  "schemaVersion": 1,
+  "stage": 2,
+  "stageId": "s01_002",
+  "season": 1,
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 6000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 12000,
+        "allowHints": false
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "id": "challenge_sequence_005",
+  "mode": "CHALLENGE",
+  "domain": "SEQUENCE",
+  "difficulty": "NORMAL",
+  "nodes": [
+    {
+      "id": 0,
+      "x": -0.9,
+      "y": -0.9,
+      "order": 1
+    },
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": -0.9
+    },
+    {
+      "id": 2,
+      "x": 0.9,
+      "y": -0.9
+    },
+    {
+      "id": 3,
+      "x": -0.9,
+      "y": 0.0,
+      "order": 3
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.9,
+      "y": 0.0
+    },
+    {
+      "id": 6,
+      "x": -0.9,
+      "y": 0.9
+    },
+    {
+      "id": 7,
+      "x": 0.0,
+      "y": 0.9
+    },
+    {
+      "id": 8,
+      "x": 0.9,
+      "y": 0.9,
+      "order": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1
+    },
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "from": 2,
+      "to": 5
+    },
+    {
+      "from": 5,
+      "to": 1
+    },
+    {
+      "from": 1,
+      "to": 4
+    },
+    {
+      "from": 4,
+      "to": 7
+    },
+    {
+      "from": 7,
+      "to": 5
+    },
+    {
+      "from": 5,
+      "to": 8
+    },
+    {
+      "from": 8,
+      "to": 7
+    },
+    {
+      "from": 7,
+      "to": 6
+    },
+    {
+      "from": 6,
+      "to": 3
+    },
+    {
+      "from": 3,
+      "to": 0
+    }
+  ],
+  "stage": 5,
+  "stageId": "sequence_005",
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 23000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 46000,
+        "allowHints": false
+      }
+    }
+  }
+}

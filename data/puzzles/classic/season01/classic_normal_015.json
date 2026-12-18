@@ -1,0 +1,111 @@
+{
+  "mode": "CLASSIC",
+  "difficulty": "NORMAL",
+  "nodes": [
+    {
+      "id": 0,
+      "x": -0.9,
+      "y": -0.9
+    },
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": -0.9
+    },
+    {
+      "id": 2,
+      "x": 0.9,
+      "y": -0.9
+    },
+    {
+      "id": 3,
+      "x": -0.9,
+      "y": 0.0
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.9,
+      "y": 0.0
+    },
+    {
+      "id": 7,
+      "x": 0.0,
+      "y": 0.9
+    },
+    {
+      "id": 8,
+      "x": 0.9,
+      "y": 0.9
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1
+    },
+    {
+      "from": 0,
+      "to": 3
+    },
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "from": 1,
+      "to": 4
+    },
+    {
+      "from": 1,
+      "to": 5
+    },
+    {
+      "from": 3,
+      "to": 4
+    },
+    {
+      "from": 2,
+      "to": 5
+    },
+    {
+      "from": 4,
+      "to": 5
+    },
+    {
+      "from": 4,
+      "to": 7
+    },
+    {
+      "from": 5,
+      "to": 8
+    },
+    {
+      "from": 7,
+      "to": 8
+    }
+  ],
+  "id": "classic_normal_015",
+  "schemaVersion": 1,
+  "stage": 15,
+  "stageId": "s01_015",
+  "season": 1,
+  "rules": {
+    "undoLimit": null,
+    "starCriteria": {
+      "three": {
+        "maxTimeMs": 15000,
+        "maxUndos": 0,
+        "allowHints": false
+      },
+      "two": {
+        "maxTimeMs": 30000,
+        "allowHints": false
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "integration": {
+    "ok": true,
+    "edges": 15,
+    "portals": 0
+  },
+  "season": 1,
+  "stage": 12,
+  "id": "classic_normal_012",
+  "path": "classic/season01/classic_normal_012.json",
+  "sha256": "a120a46061954c648b476ea29711bb6f5ff293f271a3d803283b1b1910d486a6",
+  "candidateIndex": 1,
+  "approvalReason": "normal 採用",
+  "review": {
+    "errors": [],
+    "warnings": [],
+    "metrics": {
+      "aspect": 0.9510565162951535,
+      "spacing": 0.23194853193311232,
+      "edge_ratio": 0.42532540417602,
+      "bridge_span": 0,
+      "symmetry": 0.4666666666666667,
+      "branches": 4,
+      "score": 20.3,
+      "rated": "NORMAL",
+      "success": 0.12890625,
+      "trap": 8.7,
+      "branch": 0.578,
+      "block_rank": 5,
+      "trials": 256,
+      "choice_rate": 0.5759757483895415,
+      "dead_end_remaining": 0.35904334828101636,
+      "beauty": 59.65,
+      "gimmick_impact": 0,
+      "visual_complexity": 0.8855215873769846,
+      "scoring_version": "8-1.4",
+      "calibration": "HEURISTIC"
+    },
+    "status": "VALIDATED"
+  },
+  "witness": [
+    1,
+    0,
+    5,
+    6,
+    0,
+    10,
+    1,
+    6,
+    2,
+    3,
+    4,
+    8,
+    9,
+    4,
+    10,
+    2
+  ]
+}

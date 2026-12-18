@@ -1,0 +1,519 @@
+{
+  "status": "INCOMPLETE",
+  "engine_checked": true,
+  "allow_adjacent": true,
+  "allow_impact_review": true,
+  "scope": null,
+  "blocked": [],
+  "seconds": 19.032,
+  "groups": [
+    {
+      "mode": "CLASSIC",
+      "domain": "",
+      "level": "BEGINNER",
+      "target": 9,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "BEGINNER": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 1.799,
+      "shortfall": 7
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": "",
+      "level": "NORMAL",
+      "target": 25,
+      "attempted": 2,
+      "mismatch": 1,
+      "duplicate": 1,
+      "rated_distribution": {
+        "EXPERT": 1,
+        "BEGINNER": 1
+      },
+      "warning_distribution": {
+        "difficulty mismatch": 2
+      },
+      "unique_matching": 0,
+      "engine_pass": 0,
+      "seconds": 2.572,
+      "shortfall": 25
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": "",
+      "level": "HARD",
+      "target": 25,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "HARD": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 1.791,
+      "shortfall": 23
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": "",
+      "level": "EXPERT",
+      "target": 25,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {
+        "difficulty mismatch": 2
+      },
+      "engine_pass": 2,
+      "seconds": 5.2,
+      "shortfall": 23
+    },
+    {
+      "mode": "CLASSIC",
+      "domain": "",
+      "level": "MASTER",
+      "target": 15,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.744,
+      "shortfall": 13
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "level": "BEGINNER",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 1,
+      "rated_distribution": {
+        "BEGINNER": 1,
+        "NORMAL": 1
+      },
+      "warning_distribution": {
+        "difficulty mismatch": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.054,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "level": "NORMAL",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "NORMAL": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.039,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "level": "HARD",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "HARD": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.127,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "level": "EXPERT",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {
+        "difficulty mismatch": 2
+      },
+      "engine_pass": 2,
+      "seconds": 0.501,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "VECTOR",
+      "level": "MASTER",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.144,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "level": "BEGINNER",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "BEGINNER": 1,
+        "NORMAL": 1
+      },
+      "warning_distribution": {
+        "SEQUENCE impact unclear": 2,
+        "difficulty mismatch": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.064,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "level": "NORMAL",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "NORMAL": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.039,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "level": "HARD",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 1,
+      "rated_distribution": {
+        "HARD": 1,
+        "EXPERT": 1
+      },
+      "warning_distribution": {
+        "difficulty mismatch": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.142,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "level": "EXPERT",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "EXPERT": 1,
+        "MASTER": 1
+      },
+      "warning_distribution": {
+        "SEQUENCE impact unclear": 1,
+        "difficulty mismatch": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.365,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "SEQUENCE",
+      "level": "MASTER",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.13,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "level": "BEGINNER",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 1,
+      "rated_distribution": {
+        "BEGINNER": 1,
+        "NORMAL": 1
+      },
+      "warning_distribution": {
+        "difficulty mismatch": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.07,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "level": "NORMAL",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "NORMAL": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.042,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "level": "HARD",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "HARD": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.106,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "level": "EXPERT",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {
+        "difficulty mismatch": 2
+      },
+      "engine_pass": 2,
+      "seconds": 0.547,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "ACCESS",
+      "level": "MASTER",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.143,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "level": "BEGINNER",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "BEGINNER": 1,
+        "NORMAL": 1
+      },
+      "warning_distribution": {
+        "PORTAL impact unclear": 2,
+        "difficulty mismatch": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.098,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "level": "NORMAL",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 1,
+      "rated_distribution": {
+        "NORMAL": 2
+      },
+      "warning_distribution": {
+        "PORTAL impact unclear": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.091,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "level": "HARD",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 1,
+      "rated_distribution": {
+        "HARD": 2
+      },
+      "warning_distribution": {
+        "PORTAL impact unclear": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.222,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "level": "EXPERT",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "EXPERT": 1,
+        "MASTER": 1
+      },
+      "warning_distribution": {
+        "PORTAL impact unclear": 1,
+        "difficulty mismatch": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.513,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "PORTAL",
+      "level": "MASTER",
+      "target": 3,
+      "attempted": 2,
+      "unique_matching": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {},
+      "engine_pass": 2,
+      "seconds": 0.53,
+      "shortfall": 1
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "level": "NORMAL",
+      "target": 5,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "NORMAL": 2
+      },
+      "warning_distribution": {
+        "SEQUENCE impact unclear": 1,
+        "VECTOR impact unclear": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.13,
+      "shortfall": 3
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "level": "HARD",
+      "target": 15,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "HARD": 1,
+        "EXPERT": 1
+      },
+      "warning_distribution": {
+        "SEQUENCE impact unclear": 1,
+        "ACCESS impact unclear": 1,
+        "difficulty mismatch": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.276,
+      "shortfall": 13
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "level": "EXPERT",
+      "target": 20,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {
+        "ACCESS impact unclear": 1,
+        "difficulty mismatch": 2,
+        "PORTAL impact unclear": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.524,
+      "shortfall": 18
+    },
+    {
+      "mode": "CHALLENGE",
+      "domain": "NEXUS",
+      "level": "MASTER",
+      "target": 10,
+      "attempted": 2,
+      "unique_matching": 2,
+      "manual_review_candidates": 2,
+      "rated_distribution": {
+        "MASTER": 2
+      },
+      "warning_distribution": {
+        "VECTOR impact unclear": 1,
+        "SEQUENCE impact unclear": 2,
+        "ACCESS impact unclear": 1,
+        "PORTAL impact unclear": 1
+      },
+      "engine_pass": 2,
+      "seconds": 0.433,
+      "shortfall": 8
+    }
+  ]
+}

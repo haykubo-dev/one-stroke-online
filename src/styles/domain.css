@@ -1,0 +1,8 @@
+.neon-classic.domain-screen .classic-header h1 { color: var(--domain-color); }
+.domain-screen .domain-help { margin: 8px auto; color: var(--domain-color); font-size: 12px; }
+.domain-screen .domain-help summary { cursor: pointer; }
+.domain-screen .domain-help p { color: #c5afdf; line-height: 1.6; letter-spacing: normal; }
+.neon-classic.domain-screen .classic-stage.is-selected { border-color: var(--domain-color); box-shadow: 0 0 16px color-mix(in srgb, var(--domain-color) 30%, transparent); }
+.neon-classic.domain-screen .classic-selection .classic-eyebrow { color: var(--domain-color); }
+.neon-classic.domain-screen .classic-go { background: linear-gradient(110deg, color-mix(in srgb, var(--domain-color) 55%, #24132f), color-mix(in srgb, var(--domain-color) 80%, #24132f)); border-color: var(--domain-color); }
+.neon-classic.domain-screen .classic-go:disabled { opacity: .45; cursor: not-allowed; }

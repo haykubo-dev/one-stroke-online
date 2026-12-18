@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "classic_beginner_001",
+  "mode": "CLASSIC",
+  "difficulty": "BEGINNER",
+  "nodes": [
+    {
+      "id": 0,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": -0.5,
+      "y": 0.866025
+    },
+    {
+      "id": 2,
+      "x": -0.5,
+      "y": -0.866025
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1
+    },
+    {
+      "from": 0,
+      "to": 2
+    },
+    {
+      "from": 1,
+      "to": 2
+    }
+  ]
+}

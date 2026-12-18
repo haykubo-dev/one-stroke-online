@@ -1,0 +1,28 @@
+======================================================================
+ERROR: test_generated (test_layout_phase7.LayoutTests.test_generated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ref11old/generator/test_layout_phase7.py", line 14, in test_generated
+    g,r,p,_,_,_=generate_laid_out(level,42,20,12)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/ref11old/generator/layout_phase7.py", line 48, in generate_laid_out
+    raise RuntimeError(f'{level}: no acceptable layout in {retries} attempts from seed {seed}')
+RuntimeError: HARD: no acceptable layout in 20 attempts from seed 42
+
+======================================================================
+ERROR: test_seasons (test_season_phase7.SeasonTests.test_seasons)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ref11old/generator/test_season_phase7.py", line 10, in test_seasons
+    b=plan(self.rows,0,2,self.root,season=2);commit(b)
+  File "/tmp/ref11old/generator/register_phase7.py", line 49, in plan
+    reject_duplicate(root,p)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/ref11old/generator/register_phase7.py", line 29, in reject_duplicate
+    raise ValueError('existing equivalent puzzle: '+q['stageId'])
+ValueError: existing equivalent puzzle: s01_002
+
+----------------------------------------------------------------------
+Ran 14 tests in 6.780s
+
+FAILED (errors=2)

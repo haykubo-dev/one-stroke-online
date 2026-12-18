@@ -1,0 +1,605 @@
+/* Neon theme: import after existing CSS. */
+:root {
+  --neon-bg: #100e13;
+  --neon-shell-bg: #15111b;
+  --neon-violet: #a78bfa;
+  --neon-pink: #ff408e;
+  --neon-gold: #ffd166;
+  --neon-text: #f8f5ff;
+  color: var(--neon-text);
+  background: var(--neon-bg);
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  /* Soft reflected neon light, without the old dotted grid. */
+  background:
+    radial-gradient(ellipse at 50% 100%, #7925db38 0%, transparent 48%),
+    radial-gradient(ellipse at 12% 70%, #48208026 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 18%, #6529a51a 0%, transparent 45%),
+    linear-gradient(165deg, #201a21 0%, #141017 45%, #100e13 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.home-screen,
+.play-screen {
+  width: min(100%, 480px);
+  margin: auto;
+  padding: 28px 24px;
+  box-sizing: border-box;
+  color: var(--neon-text);
+}
+.home-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+.home-content {
+  width: 100%;
+  max-width: 380px;
+  display: grid;
+  gap: 22px;
+}
+.home-header,
+.play-header {
+  display: block;
+  text-align: center;
+}
+.home-eyebrow {
+  color: #ff86b5;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  font-weight: 800;
+}
+.home-header :is(h1,.title-heading) {
+  font-size: clamp(32px, 8vw, 52px);
+  line-height: 1.02;
+  font-weight: 950;
+  letter-spacing: -0.045em;
+  margin: 16px 0;
+  text-shadow:
+    0 4px 0 #27174b,
+    0 0 24px #9c6aff66;
+}
+.home-header :is(h1,.title-heading) span {
+  display: block;
+  color: #ae88ff;
+}
+.home-tagline {
+  color: #c2b1e4;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.home-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.home-art-base {
+  stroke: #9c6aff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px #713aff);
+}
+.home-art-trail {
+  stroke: #fff0f8;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px #ff408e) drop-shadow(0 0 9px #ff408e);
+}
+.home-art-nodes {
+  fill: #e5d9ff;
+}
+.home-art-current {
+  fill: white;
+  stroke: #ff78b1;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px #ff408e);
+}
+.home-menu {
+  display: grid;
+  gap: 12px;
+}
+.home-menu-button,
+.play-actions button,
+.classic-back-button {
+  font: inherit;
+  color: #eee4ff;
+  border: 1px solid #8155d9;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #2c194d, #160e2c);
+  box-shadow:
+    0 0 15px #713aff22,
+    inset 0 1px 0 #b28aff22;
+  cursor: pointer;
+}
+.home-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.home-menu-button small {
+  font-size: 10px;
+  color: #c2a8f7;
+}
+#home-classic {
+  border-color: #ff70ad;
+  box-shadow: 0 0 22px #ff408e33;
+}
+.home-menu-button:disabled,
+.play-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.home-footer {
+  text-align: center;
+}
+.home-footer button {
+  border: 0;
+  background: transparent;
+  color: #a78bfa;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+.play-header h1 {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #c4a8ff;
+}
+.play-header p {
+  color: #b7a2dc;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.play-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  color: #d9c8ff;
+}
+#timer {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  color: #fff0f8;
+  text-shadow: 0 0 12px #ff408e88;
+}
+#progress {
+  font-size: 12px;
+  color: #b7a2dc;
+}
+.puzzle-area {
+  border: 1px solid #65439b66;
+  border-radius: 24px;
+  background: radial-gradient(ellipse, #29134c66, #0c071c88);
+  padding: 12px;
+}
+#puzzle-board {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  touch-action: none;
+}
+#puzzle-board .edge {
+  stroke: #9769ff;
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px #713aff);
+}
+#puzzle-board .edge.used {
+  stroke: #fff0f8;
+  stroke-width: 4px;
+  filter: drop-shadow(0 0 3px #ff408e) drop-shadow(0 0 7px #ff408e);
+}
+#puzzle-board .node {
+  fill: #e5d9ff;
+  stroke: #a78bfa;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+#puzzle-board .node.current {
+  fill: #fff;
+  stroke: #ff70ad;
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 7px #ff408e);
+}
+.play-screen .message {
+  text-align: center;
+  min-height: 30px;
+  color: #c2b1e4;
+  font-size: 13px;
+}
+.play-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.play-actions button {
+  min-height: 52px;
+  font-size: 12px;
+  padding: 8px 4px;
+}
+.classic-back-button {
+  margin: 16px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+.screen-id {
+  text-align: center;
+  color: #796797;
+  font-size: 10px;
+}
+.home-menu-button:not(:disabled):active,
+.play-actions button:not(:disabled):active {
+  transform: scale(0.98);
+}
+button:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-art-current {
+    animation: neon-pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes neon-pulse {
+    50% {
+      opacity: 0.7;
+    }
+  }
+}
+
+/* 全画面で共通のネオン背景を使用 */
+.home-screen,
+.classic-screen,
+.play-screen {
+  background: transparent;
+}
+
+/* タイトルの調整 */
+.home-header :is(h1,.title-heading) {
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+
+.home-header :is(h1,.title-heading) span {
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* ネオンアートを拡大 */
+.home-art {
+  width: 100%;
+  max-width: 380px;
+  margin: 24px auto;
+}
+
+/* メニューの発光演出 */
+.home-menu-button:not(:disabled) {
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.home-menu-button:not(:disabled):hover {
+  box-shadow:
+    0 0 15px #ff408e55,
+    0 0 35px #ff408e22;
+  transform: translateY(-2px);
+}
+
+.home-menu-button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* ========================================
+   NEON HOME - FINAL DESIGN
+======================================== */
+
+/* 背景の統一 */
+.home-screen,
+.classic-screen,
+.play-screen {
+  background: transparent;
+}
+
+/* HOME全体のレイアウト */
+.home-screen {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-content {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* タイトル */
+.home-header {
+  margin: 0;
+  text-align: center;
+}
+
+.home-eyebrow {
+  color: #ff83b4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  margin: 0 0 18px;
+}
+
+.home-header :is(h1,.title-heading) {
+  font-family: "Arial Rounded MT Bold", "Segoe UI Black", system-ui, sans-serif;
+
+  font-size: clamp(54px, 14vw, 76px);
+  font-weight: 1000;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+
+  color: #fff7ff;
+  margin: 0;
+
+  text-shadow:
+    0 5px 0 #44226d,
+    0 0 24px #b58aff55;
+}
+
+/* ONE STROKE */
+.home-header :is(h1,.title-heading) span {
+  display: block;
+  font-size: clamp(30px, 8vw, 45px);
+  font-weight: 1000;
+  letter-spacing: -0.035em;
+
+  color: #b18aff;
+  margin: 0 0 5px;
+
+  text-shadow:
+    0 4px 0 #51278b,
+    0 0 20px #9864ff66;
+}
+
+/* 日本語サブタイトル */
+.home-tagline {
+  color: #bfa7e6;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  margin: 18px 0 0;
+}
+
+/* パズルアート */
+.home-art {
+  width: 100%;
+  max-width: 350px;
+  margin: 8px auto 12px;
+}
+
+.home-art svg {
+  overflow: visible;
+}
+
+/* 紫色の未通過線 */
+.home-art-base {
+  stroke: #a078ff;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px #793bff) drop-shadow(0 0 9px #793bff66);
+}
+
+/* ピンク色の通過済み線 */
+.home-art-trail {
+  stroke: #fff0f8;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 3px #ff408e) drop-shadow(0 0 10px #ff408e);
+}
+
+/* メニュー */
+.home-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-menu-button {
+  min-height: 66px;
+  padding: 16px 18px;
+  border-radius: 16px;
+}
+
+.home-menu-button span {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.home-menu-button small {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+/* SETTINGS */
+.home-footer {
+  margin: 0;
+  padding: 8px 0;
+}
+
+/* ========================================
+   NEON ANIMATION
+======================================== */
+
+@keyframes logo-breathe {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes trail-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px #ff408e) drop-shadow(0 0 8px #ff408e);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 5px #ff408e) drop-shadow(0 0 14px #ff408e);
+  }
+}
+
+@keyframes current-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px #ff408e);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 14px #ff408e);
+  }
+}
+
+/* アニメーションを許可している場合のみ */
+@media (prefers-reduced-motion: no-preference) {
+  .home-header :is(h1,.title-heading) {
+    animation: logo-breathe 5s ease-in-out infinite;
+  }
+
+  .home-art-trail {
+    animation: trail-breathe 4s ease-in-out infinite;
+  }
+
+  .home-art-current {
+    animation: current-breathe 2s ease-in-out infinite;
+  }
+}
+
+/* 高さが小さいスマートフォンへの対応 */
+@media (max-height: 750px) {
+  .home-screen {
+    padding: 18px 20px;
+  }
+
+  .home-content {
+    gap: 12px;
+  }
+
+  .home-art {
+    max-width: 280px;
+    margin: 4px auto;
+  }
+
+  .home-menu-button {
+    min-height: 56px;
+  }
+
+  .home-eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .home-tagline {
+    margin-top: 12px;
+  }
+}
+
+/* CLASSIC — neon stage selection */
+.neon-classic.classic-screen { width: min(100%, 480px); max-width: 480px; margin: 0 auto; padding: 24px 20px; box-sizing: border-box; background: transparent; color: var(--neon-text); min-height: 100dvh; }
+.neon-classic .classic-header { text-align: center; margin: 0 0 24px; }
+.neon-classic .classic-home-back { display: block; border: 1px solid #8155d9; border-radius: 12px; padding: 8px 14px; background: #211238; color: #e5d9ff; cursor: pointer; }
+.neon-classic .classic-eyebrow { font-size: 10px; letter-spacing: .2em; color: #ff83b4; margin: 0 0 8px; }
+.neon-classic .classic-header h1 { font-size: 40px; font-weight: 900; color: #c3a1ff; margin: 0; text-shadow: 0 0 20px #9864ff66; }
+.neon-classic .classic-header p { color: #bfa7e6; font-size: 12px; }
+.neon-classic .classic-header .classic-eyebrow { color: #ff83b4; }
+.neon-classic .classic-progress { color: #fff5ff; font-weight: 700; }
+.neon-classic .classic-meter { display: block; width: 70%; height: 5px; margin: 12px auto; border: 0; border-radius: 9px; overflow: hidden; background: #29163f; accent-color: #ff408e; }
+.neon-classic .classic-meter::-webkit-progress-bar { background: #29163f; }
+.neon-classic .classic-meter::-webkit-progress-value { background: #ff408e; }
+.neon-classic .classic-list { display: grid; gap: 12px; }
+.neon-classic .classic-section { margin: 0; padding: 0; }
+.neon-classic .classic-section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; color: #bfa7e6; }
+.neon-classic .classic-section-header h2 { margin: 0; font-size: 14px; color: #c3a1ff; letter-spacing: .08em; }
+.neon-classic .classic-section-header span { font-size: 11px; }
+.neon-classic .classic-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; }
+.neon-classic .classic-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 100%; min-width: 0; min-height: 56px; height: auto; aspect-ratio: .95; padding: 5px 2px; box-sizing: border-box; border: 1px solid #8658dc; border-radius: 12px; background: #24133c; color: #f8edff; cursor: pointer; box-shadow: none; }
+.neon-classic .classic-stage-number { font-size: 14px; font-weight: 800; }
+.neon-classic .classic-tile-stars { font-size: clamp(9px, 3vw, 13px); white-space: nowrap; }
+.neon-classic .earned { color: #ffd166; text-shadow: 0 0 8px #ffd16666; }
+.neon-classic .empty { color: #796198; }
+.neon-classic .classic-stage:disabled { background: #130d26; border-color: #34254d; color: #8973ab; opacity: .65; cursor: default; }
+.neon-classic .classic-stage.is-unavailable .classic-tile-stars { font-size: 9px; }
+.neon-classic .classic-stage.is-selected { background: #391941; border-color: #ff70ad; box-shadow: 0 0 14px #ff408e55; }
+.neon-classic .classic-stage:not(:disabled):hover { border-color: #ff70ad; }
+.neon-classic .is-locked-section { padding: 14px; border: 1px solid #34254d; border-radius: 12px; background: #150d28; }
+.neon-classic .is-locked-section .classic-section-header { margin-bottom: 6px; }
+.neon-classic .is-locked-section h2 { color: #a18abf; }
+.neon-classic .classic-unlock-condition { margin: 0; color: #a18abf; font-size: 11px; }
+.neon-classic .classic-selection { position: sticky; bottom: 0; z-index: 2; margin-top: 20px; padding: 16px; padding-bottom: max(16px, env(safe-area-inset-bottom)); border: 1px solid #75459f; border-radius: 16px; background: #201132; box-shadow: 0 -8px 30px #08051b99; }
+.neon-classic .classic-selection-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0; color: #bfa7e6; font-size: 12px; }
+.neon-classic .classic-selected-title { font-size: 22px; margin: 0; color: #fff5ff; }
+.neon-classic .classic-selected-stars { font-size: 23px; white-space: nowrap; }
+.neon-classic .classic-best-time { font-size: 19px; color: #fff5ff; font-variant-numeric: tabular-nums; }
+.neon-classic .classic-selection-note { color: #bfa7e6; font-size: 10px; margin: 8px 0; }
+.neon-classic .classic-go { width: 100%; min-height: 48px; border: 1px solid #ff9ac9; border-radius: 12px; background: linear-gradient(120deg,#b82b76,#e94291); color: white; font: inherit; font-weight: 800; letter-spacing: .2em; cursor: pointer; box-shadow: 0 0 16px #ff408e44; }
+.neon-classic .classic-go:disabled { opacity: .4; cursor: default; }
+
+/* PLAY — final visual polish */
+.play-screen > .play-back-button {
+  align-self: flex-start;
+  margin: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #7655a966;
+  border-radius: 12px;
+  background: #21123866;
+  box-shadow: none;
+  color: #d9c8ff;
+}
+.play-screen .puzzle-area {
+  border-color: #65439b26;
+  background: radial-gradient(ellipse, #29134c33, transparent 85%);
+  box-shadow: none;
+}
+.play-screen #puzzle-board .edge:not(.used) {
+  stroke: #b08aff;
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 0 2px #9769ff88);
+}
+
+
+/* PLAY — layered neon glow (screen-space stroke widths) */
+#puzzle-board .edge-glow {
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke: #9769ff;
+  filter: none;
+}
+#puzzle-board .glow-outer { stroke-width: 12px; opacity: .045; }
+#puzzle-board .glow-middle { stroke-width: 8px; opacity: .09; }
+#puzzle-board .glow-inner { stroke-width: 5px; opacity: .18; }
+#puzzle-board .edge-glow.glow-used { stroke: #ff408e; }
+#puzzle-board .glow-outer.glow-used { stroke-width: 22px; opacity: .055; }
+#puzzle-board .glow-middle.glow-used { stroke-width: 14px; opacity: .14; }
+#puzzle-board .glow-inner.glow-used { stroke-width: 8px; opacity: .45; }
+.play-screen #puzzle-board .edge:not(.used) { filter: none; }
+.play-screen #puzzle-board .edge.used { stroke: #fff0f8; stroke-width: 3.5px; filter: none; }
+
+/* PLAY — live pointer preview */
+#puzzle-board .preview-line { pointer-events: none; vector-effect: non-scaling-stroke; stroke-linecap: round; filter: none; }
