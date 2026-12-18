@@ -16,6 +16,7 @@
     "vite": "^8.3.5"
   },
   "dependencies": {
+    "@capacitor-community/sqlite": "9.0.0",
     "@capacitor/core": "9.2.0",
     "@capacitor/ios": "9.2.0"
   }

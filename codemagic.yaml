@@ -7,6 +7,8 @@ workflows:
     environment:
       node: v24.8.0
       xcode: "27.2"
+      vars:
+        VITE_SQLITE_POC: "true"
 
     scripts:
       - name: Check build environment
@@ -34,7 +36,6 @@ workflows:
         script: |
           set -o pipefail
           mkdir -p build/logs
-
           xcodebuild \
             -project ios/App/App.xcodeproj \
             -scheme App \
