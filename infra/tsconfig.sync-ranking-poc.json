@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true,
+    "rootDir": "../src/features/puzzle",
+    "outDir": "./build/sync-ranking-rules"
+  },
+  "include": ["../src/features/puzzle/puzzleEngine.ts", "../src/features/puzzle/puzzleRules.ts", "../src/features/puzzle/puzzleState.ts", "../src/features/puzzle/puzzleTypes.ts"]
+}

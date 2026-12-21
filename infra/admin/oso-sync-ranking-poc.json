@@ -1,0 +1,238 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "DISPOSABLE ONE STROKE ONLINE sync and ranking PoC. Tokyo only. Delete after testing. No production data.",
+  "Resources": {
+    "Users": {
+      "Type": "AWS::DynamoDB::Table",
+      "DeletionPolicy": "Delete",
+      "UpdateReplacePolicy": "Delete",
+      "Properties": {
+        "TableName": "oso-sync-ranking-poc-users",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "pk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "sk",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "pk",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "sk",
+            "KeyType": "RANGE"
+          }
+        ],
+        "TimeToLiveSpecification": {
+          "AttributeName": "expiresAt",
+          "Enabled": true
+        },
+        "OnDemandThroughput": {
+          "MaxReadRequestUnits": 500,
+          "MaxWriteRequestUnits": 500
+        },
+        "DeletionProtectionEnabled": false,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "ONE-STROKE-ONLINE"
+          },
+          {
+            "Key": "Environment",
+            "Value": "sync-ranking-poc"
+          }
+        ]
+      }
+    },
+    "Rankings": {
+      "Type": "AWS::DynamoDB::Table",
+      "DeletionPolicy": "Delete",
+      "UpdateReplacePolicy": "Delete",
+      "Properties": {
+        "TableName": "oso-sync-ranking-poc-rankings",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "pk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "sk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "rankingPk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "rankingOrderKey",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "historyPk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "historySk",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "pk",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "sk",
+            "KeyType": "RANGE"
+          }
+        ],
+        "TimeToLiveSpecification": {
+          "AttributeName": "expiresAt",
+          "Enabled": true
+        },
+        "OnDemandThroughput": {
+          "MaxReadRequestUnits": 500,
+          "MaxWriteRequestUnits": 500
+        },
+        "DeletionProtectionEnabled": false,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "ONE-STROKE-ONLINE"
+          },
+          {
+            "Key": "Environment",
+            "Value": "sync-ranking-poc"
+          }
+        ],
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "RankingIndex",
+            "KeySchema": [
+              {
+                "AttributeName": "rankingPk",
+                "KeyType": "HASH"
+              },
+              {
+                "AttributeName": "rankingOrderKey",
+                "KeyType": "RANGE"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "INCLUDE",
+              "NonKeyAttributes": [
+                "data",
+                "version"
+              ]
+            },
+            "OnDemandThroughput": {
+              "MaxReadRequestUnits": 100,
+              "MaxWriteRequestUnits": 100
+            }
+          },
+          {
+            "IndexName": "PlayerHistoryIndex",
+            "KeySchema": [
+              {
+                "AttributeName": "historyPk",
+                "KeyType": "HASH"
+              },
+              {
+                "AttributeName": "historySk",
+                "KeyType": "RANGE"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "INCLUDE",
+              "NonKeyAttributes": [
+                "data",
+                "version"
+              ]
+            },
+            "OnDemandThroughput": {
+              "MaxReadRequestUnits": 100,
+              "MaxWriteRequestUnits": 100
+            }
+          }
+        ]
+      }
+    },
+    "TesterPolicy": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "ManagedPolicyName": "oso-sync-ranking-poc-tester",
+        "Users": [
+          "one-stroke-dev"
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "OnlyDisposableTables",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:DescribeTable",
+                "dynamodb:ListTagsOfResource",
+                "dynamodb:GetItem",
+                "dynamodb:PutItem",
+                "dynamodb:DeleteItem",
+                "dynamodb:ConditionCheckItem",
+                "dynamodb:Query"
+              ],
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/oso-sync-ranking-poc-users"
+                },
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/oso-sync-ranking-poc-rankings"
+                }
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestedRegion": "ap-northeast-1"
+                }
+              }
+            },
+            {
+              "Sid": "OnlyDisposableIndexes",
+              "Effect": "Allow",
+              "Action": "dynamodb:Query",
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/oso-sync-ranking-poc-rankings/index/RankingIndex"
+                },
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/oso-sync-ranking-poc-rankings/index/PlayerHistoryIndex"
+                }
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestedRegion": "ap-northeast-1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "UsersTable": {
+      "Value": {
+        "Ref": "Users"
+      }
+    },
+    "RankingsTable": {
+      "Value": {
+        "Ref": "Rankings"
+      }
+    }
+  }
+}
