@@ -55,17 +55,17 @@ import { evaluateStars } from "./features/puzzle/starEvaluator";
 import { loadProgress } from "./features/puzzle/progressStorage";
 import type { StageEntry } from "./features/puzzle/puzzleCatalog";
 
-async function main(): Promise<void> {
+async function main(skipPoC = false): Promise<void> {
   const app = document.querySelector<HTMLElement>("#app");
 
   if (!app) {
     throw new Error("#app が見つかりません");
   }
   // SQLite Technical PoC
-  if (import.meta.env.VITE_SQLITE_POC === "true") {
+  if (!skipPoC && import.meta.env.VITE_SQLITE_POC === "true") {
     const { mountSQLitePoCConsole } = await import("./poc/sqliteConsole.poc");
 
-    mountSQLitePoCConsole();
+    mountSQLitePoCConsole(() => main(true));
     return;
   }
   sound.init();

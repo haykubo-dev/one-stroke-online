@@ -6,13 +6,21 @@ export async function runSQLiteMigrationPoC(): Promise<void> {
   const DB_NAME = "poc_sqlite_migration";
 
   if (Capacitor.getPlatform() !== "ios") {
-    console.log(`${TAG} Skipped: iOS only`);
-    return;
+    throw new Error("Native iOS required");
   }
 
   const sqlite = new SQLiteConnection(CapacitorSQLite);
 
-  // 1. Version 1のDBに接続
+  // 1. Reset only the reserved PoC database, before opening V1.
+  if ((await sqlite.isDatabase(DB_NAME)).result) {
+    const reset = await sqlite.createConnection(DB_NAME, false, "no-encryption", 2, false);
+    try {
+      await reset.delete();
+    } finally {
+      await sqlite.closeConnection(DB_NAME, false);
+    }
+  }
+
   const dbV1 = await sqlite.createConnection(
     DB_NAME,
     false,
@@ -22,11 +30,6 @@ export async function runSQLiteMigrationPoC(): Promise<void> {
   );
 
   try {
-    await dbV1.open();
-
-    // PoC専用DBを初期化
-    // 再実行時も同じ条件で検証するため
-    await dbV1.delete();
     await dbV1.open();
 
     await dbV1.execute(`
@@ -45,6 +48,11 @@ export async function runSQLiteMigrationPoC(): Promise<void> {
       [1, "CLASSIC-001", 12500, 1],
     );
 
+    // SQLite starts with user_version=0; createConnection(version=1) alone
+    // does not advance it when the plugin has no V1 upgrade statements.
+    await dbV1.execute("PRAGMA user_version = 1;");
+    const initialVersion = await dbV1.getVersion();
+    if (initialVersion.version !== 1) throw new Error("Expected schema version 1");
     console.log(`${TAG} Version 1 created`);
   } finally {
     await sqlite.closeConnection(DB_NAME, false);

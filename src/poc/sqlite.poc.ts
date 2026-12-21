@@ -7,8 +7,7 @@ export async function runSQLitePoC(): Promise<void> {
 
   // iOSネイティブ環境のみ実行
   if (Capacitor.getPlatform() !== "ios") {
-    console.log(`${TAG} Skipped: iOS only`);
-    return;
+    throw new Error("Native iOS required");
   }
 
   const sqlite = new SQLiteConnection(CapacitorSQLite);
@@ -115,7 +114,7 @@ export async function runSQLitePoC(): Promise<void> {
 
       await db.commitTransaction();
     } catch (error) {
-      await db.rollbackTransaction();
+      if ((await db.isTransactionActive()).result) await db.rollbackTransaction();
       throw error;
     }
 
@@ -130,37 +129,46 @@ export async function runSQLitePoC(): Promise<void> {
 
     console.log(`${TAG} COMMIT passed`);
 
-    // 8. トランザクション・ROLLBACK検証
+    // A valid write must succeed BEFORE the intentional CHECK violation.
+    // Otherwise an unrelated insert failure could falsely pass rollback.
     let expectedErrorOccurred = false;
-
     await db.beginTransaction();
-
     try {
       await db.run(
         `INSERT INTO poc_progress
-     (id, puzzle_id, clear_time_ms, is_cleared)
-     VALUES (?, ?, ?, ?)`,
+         (id, puzzle_id, clear_time_ms, is_cleared)
+         VALUES (?, ?, ?, ?)`,
         [102, "POC-ROLLBACK", 20000, 1],
         false,
       );
-
-      // CHECK制約に違反させ、意図的にエラーを発生
-      await db.run(
-        `INSERT INTO poc_progress
-     (id, puzzle_id, clear_time_ms, is_cleared)
-     VALUES (?, ?, ?, ?)`,
-        [103, "POC-INVALID", 30000, 99],
-        false,
+      const before = await db.query(
+        "SELECT id FROM poc_progress WHERE id = ?", [102],
       );
-    } catch (error) {
-      expectedErrorOccurred = true;
-      console.log(`${TAG} Expected error`, error);
-    } finally {
-      await db.rollbackTransaction();
-    }
+      if (before.values?.length !== 1) {
+        throw new Error("Rollback setup failed");
+      }
 
+      try {
+        await db.run(
+          `INSERT INTO poc_progress
+           (id, puzzle_id, clear_time_ms, is_cleared)
+           VALUES (?, ?, ?, ?)`,
+          [103, "POC-INVALID", 30000, 99],
+          false,
+        );
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        if (!/CHECK constraint failed/i.test(message)) throw error;
+        expectedErrorOccurred = true;
+      }
+    } finally {
+      // v9 runSQL(transaction=false) leaves the explicit transaction active.
+      if ((await db.isTransactionActive()).result) {
+        await db.rollbackTransaction();
+      }
+    }
     if (!expectedErrorOccurred) {
-      throw new Error("Expected constraint error did not occur");
+      throw new Error("Expected CHECK constraint error did not occur");
     }
 
     const rolledBack = await db.query(
