@@ -1,0 +1,714 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Temporary administrator IAM setup ONLY for ONE STROKE ONLINE auth PoC. Delete after deleting oso-auth-poc.",
+  "Resources": {
+    "CognitoRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "oso-auth-poc-cognito-role",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "oso-auth-poc-limited",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "OnlyPocTable",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:ConditionCheckItem"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:dynamodb:ap-northeast-1:${AWS::AccountId}:table/oso-auth-poc"
+                    }
+                  ]
+                },
+                {
+                  "Sid": "OnlyOwnLogStreams",
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-cognito:*"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "ONE-STROKE-ONLINE"
+          },
+          {
+            "Key": "Environment",
+            "Value": "auth-poc"
+          }
+        ]
+      }
+    },
+    "GateRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "oso-auth-poc-gate-role",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "oso-auth-poc-limited",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "OnlyPocTable",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:ConditionCheckItem"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:dynamodb:ap-northeast-1:${AWS::AccountId}:table/oso-auth-poc"
+                    }
+                  ]
+                },
+                {
+                  "Sid": "OnlyOwnLogStreams",
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-gate:*"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "ONE-STROKE-ONLINE"
+          },
+          {
+            "Key": "Environment",
+            "Value": "auth-poc"
+          }
+        ]
+      }
+    },
+    "DeploymentRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "oso-auth-poc-cfn-role",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "cloudformation.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "oso-auth-poc-limited",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "OnlyPassRuntimeRoles",
+                  "Effect": "Allow",
+                  "Action": [
+                    "iam:PassRole"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/oso-auth-poc-cognito-role"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/oso-auth-poc-gate-role"
+                    }
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "iam:PassedToService": "lambda.amazonaws.com"
+                    }
+                  }
+                },
+                {
+                  "Sid": "ReadRuntimeRoles",
+                  "Effect": "Allow",
+                  "Action": [
+                    "iam:GetRole"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/oso-auth-poc-cognito-role"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/oso-auth-poc-gate-role"
+                    }
+                  ]
+                },
+                {
+                  "Sid": "PocTableLifecycle",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:CreateTable",
+                    "dynamodb:DescribeTable",
+                    "dynamodb:UpdateTable",
+                    "dynamodb:DeleteTable",
+                    "dynamodb:DescribeTimeToLive",
+                    "dynamodb:UpdateTimeToLive",
+                    "dynamodb:DescribeContinuousBackups",
+                    "dynamodb:DescribeContributorInsights",
+                    "dynamodb:ListTagsOfResource",
+                    "dynamodb:TagResource",
+                    "dynamodb:UntagResource"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:dynamodb:ap-northeast-1:${AWS::AccountId}:table/oso-auth-poc"
+                    }
+                  ]
+                },
+                {
+                  "Sid": "PocLogGroups",
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogGroup",
+                    "logs:DeleteLogGroup",
+                    "logs:PutRetentionPolicy",
+                    "logs:DeleteRetentionPolicy",
+                    "logs:TagResource",
+                    "logs:UntagResource",
+                    "logs:TagLogGroup",
+                    "logs:UntagLogGroup",
+                    "logs:ListTagsForResource",
+                    "logs:ListTagsLogGroup"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-cognito"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-gate"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-cognito:*"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-gate:*"
+                    }
+                  ]
+                },
+                {
+                  "Sid": "ReadRegionalLogGroups",
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:DescribeLogGroups"
+                  ],
+                  "Resource": [
+                    "*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:RequestedRegion": "ap-northeast-1"
+                    }
+                  }
+                },
+                {
+                  "Sid": "PocFunctionsLifecycle",
+                  "Effect": "Allow",
+                  "Action": [
+                    "lambda:CreateFunction",
+                    "lambda:GetFunction",
+                    "lambda:GetFunctionConfiguration",
+                    "lambda:UpdateFunctionConfiguration",
+                    "lambda:UpdateFunctionCode",
+                    "lambda:DeleteFunction",
+                    "lambda:PutFunctionConcurrency",
+                    "lambda:DeleteFunctionConcurrency",
+                    "lambda:GetFunctionConcurrency",
+                    "lambda:ListTags",
+                    "lambda:TagResource",
+                    "lambda:UntagResource",
+                    "lambda:GetPolicy",
+                    "lambda:RemovePermission",
+                    "lambda:ListVersionsByFunction"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:lambda:ap-northeast-1:${AWS::AccountId}:function:oso-auth-poc-cognito"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:lambda:ap-northeast-1:${AWS::AccountId}:function:oso-auth-poc-gate"
+                    }
+                  ]
+                },
+                {
+                  "Sid": "PocFunctionPermission",
+                  "Effect": "Allow",
+                  "Action": [
+                    "lambda:AddPermission"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:lambda:ap-northeast-1:${AWS::AccountId}:function:oso-auth-poc-cognito"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:lambda:ap-northeast-1:${AWS::AccountId}:function:oso-auth-poc-gate"
+                    }
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "lambda:Principal": [
+                        "cognito-idp.amazonaws.com",
+                        "apigateway.amazonaws.com"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Sid": "ReadRegionalLambdaLimits",
+                  "Effect": "Allow",
+                  "Action": [
+                    "lambda:GetAccountSettings"
+                  ],
+                  "Resource": [
+                    "*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:RequestedRegion": "ap-northeast-1"
+                    }
+                  }
+                },
+                {
+                  "Sid": "CreateTaggedPool",
+                  "Effect": "Allow",
+                  "Action": [
+                    "cognito-idp:CreateUserPool"
+                  ],
+                  "Resource": [
+                    "*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:RequestedRegion": "ap-northeast-1",
+                      "aws:RequestTag/Project": "ONE-STROKE-ONLINE",
+                      "aws:RequestTag/Environment": "auth-poc"
+                    }
+                  }
+                },
+                {
+                  "Sid": "PoolTagAtCreation",
+                  "Effect": "Allow",
+                  "Action": [
+                    "cognito-idp:TagResource"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:cognito-idp:ap-northeast-1:${AWS::AccountId}:userpool/*"
+                    }
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:RequestTag/Project": "ONE-STROKE-ONLINE",
+                      "aws:RequestTag/Environment": "auth-poc"
+                    },
+                    "StringEqualsIfExists": {
+                      "aws:ResourceTag/Project": "ONE-STROKE-ONLINE",
+                      "aws:ResourceTag/Environment": "auth-poc"
+                    }
+                  }
+                },
+                {
+                  "Sid": "TaggedPoolLifecycle",
+                  "Effect": "Allow",
+                  "Action": [
+                    "cognito-idp:DescribeUserPool",
+                    "cognito-idp:DeleteUserPool",
+                    "cognito-idp:UpdateUserPool",
+                    "cognito-idp:GetUserPoolMfaConfig",
+                    "cognito-idp:SetUserPoolMfaConfig",
+                    "cognito-idp:CreateUserPoolClient",
+                    "cognito-idp:DescribeUserPoolClient",
+                    "cognito-idp:UpdateUserPoolClient",
+                    "cognito-idp:DeleteUserPoolClient",
+                    "cognito-idp:ListUserPoolClients",
+                    "cognito-idp:ListTagsForResource"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:cognito-idp:ap-northeast-1:${AWS::AccountId}:userpool/*"
+                    }
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:ResourceTag/Project": "ONE-STROKE-ONLINE",
+                      "aws:ResourceTag/Environment": "auth-poc"
+                    }
+                  }
+                },
+                {
+                  "Sid": "CreateNamedTaggedApi",
+                  "Effect": "Allow",
+                  "Action": [
+                    "apigateway:POST"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:apigateway:ap-northeast-1::/apis"
+                    }
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "apigateway:Request/ApiName": "oso-auth-poc",
+                      "aws:RequestTag/Project": "ONE-STROKE-ONLINE",
+                      "aws:RequestTag/Environment": "auth-poc"
+                    }
+                  }
+                },
+                {
+                  "Sid": "TaggedApiLifecycle",
+                  "Effect": "Allow",
+                  "Action": [
+                    "apigateway:GET",
+                    "apigateway:POST",
+                    "apigateway:PATCH",
+                    "apigateway:DELETE",
+                    "apigateway:PUT"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:apigateway:ap-northeast-1::/apis/*"
+                    }
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:ResourceTag/Project": "ONE-STROKE-ONLINE",
+                      "aws:ResourceTag/Environment": "auth-poc"
+                    }
+                  }
+                },
+                {
+                  "Sid": "PocApiTagAtCreation",
+                  "Effect": "Allow",
+                  "Action": [
+                    "apigateway:POST"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:apigateway:ap-northeast-1::/tags/arn%3A${AWS::Partition}%3Aapigateway%3Aap-northeast-1%3A%3A%2Fv2%2Fapis%2F*"
+                    }
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:RequestTag/Project": "ONE-STROKE-ONLINE",
+                      "aws:RequestTag/Environment": "auth-poc"
+                    },
+                    "StringEqualsIfExists": {
+                      "aws:ResourceTag/Project": "ONE-STROKE-ONLINE",
+                      "aws:ResourceTag/Environment": "auth-poc"
+                    }
+                  }
+                },
+                {
+                  "Sid": "ReadTaggedApiTags",
+                  "Effect": "Allow",
+                  "Action": [
+                    "apigateway:GET"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:apigateway:ap-northeast-1::/tags/arn%3A${AWS::Partition}%3Aapigateway%3Aap-northeast-1%3A%3A%2Fv2%2Fapis%2F*"
+                    }
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:ResourceTag/Project": "ONE-STROKE-ONLINE",
+                      "aws:ResourceTag/Environment": "auth-poc"
+                    }
+                  }
+                },
+                {
+                  "Sid": "PocStageTagOnCreate",
+                  "Effect": "Allow",
+                  "Action": [
+                    "apigateway:TagResource"
+                  ],
+                  "Resource": [
+                    "arn:aws:apigateway:ap-northeast-1::/apis/*/stages"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:RequestedRegion": "ap-northeast-1"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "ONE-STROKE-ONLINE"
+          },
+          {
+            "Key": "Environment",
+            "Value": "auth-poc"
+          }
+        ]
+      }
+    },
+    "DeveloperDeploy": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "ManagedPolicyName": "oso-auth-poc-deploy",
+        "Users": [
+          "one-stroke-dev"
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CreatePocStack",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:CreateStack"
+              ],
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:cloudformation:ap-northeast-1:${AWS::AccountId}:stack/oso-auth-poc/*"
+                }
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "cloudformation:RoleArn": {
+                    "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/oso-auth-poc-cfn-role"
+                  },
+                  "aws:RequestTag/Project": "ONE-STROKE-ONLINE",
+                  "aws:RequestTag/Environment": "auth-poc"
+                },
+                "ForAllValues:StringEquals": {
+                  "cloudformation:ResourceTypes": [
+                    "AWS::DynamoDB::Table",
+                    "AWS::Logs::LogGroup",
+                    "AWS::Lambda::Function",
+                    "AWS::Lambda::Permission",
+                    "AWS::Cognito::UserPool",
+                    "AWS::Cognito::UserPoolClient",
+                    "AWS::ApiGatewayV2::Api",
+                    "AWS::ApiGatewayV2::Stage",
+                    "AWS::ApiGatewayV2::Integration",
+                    "AWS::ApiGatewayV2::Route",
+                    "AWS::ApiGatewayV2::Authorizer"
+                  ]
+                },
+                "Null": {
+                  "cloudformation:ResourceTypes": "false"
+                }
+              }
+            },
+            {
+              "Sid": "InspectDeletePocStack",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:DescribeStacks",
+                "cloudformation:DescribeStackEvents",
+                "cloudformation:DescribeStackResources",
+                "cloudformation:ListStackResources",
+                "cloudformation:GetTemplate",
+                "cloudformation:DeleteStack"
+              ],
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:cloudformation:ap-northeast-1:${AWS::AccountId}:stack/oso-auth-poc/*"
+                }
+              ]
+            },
+            {
+              "Sid": "TagPocStack",
+              "Effect": "Allow",
+              "Action": [
+                "cloudformation:TagResource"
+              ],
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:cloudformation:ap-northeast-1:${AWS::AccountId}:stack/oso-auth-poc/*"
+                }
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestTag/Project": "ONE-STROKE-ONLINE",
+                  "aws:RequestTag/Environment": "auth-poc"
+                }
+              }
+            },
+            {
+              "Sid": "PassOnlyPocCfnRole",
+              "Effect": "Allow",
+              "Action": [
+                "iam:PassRole"
+              ],
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/oso-auth-poc-cfn-role"
+                }
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "iam:PassedToService": "cloudformation.amazonaws.com"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "DeveloperTest": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "ManagedPolicyName": "oso-auth-poc-test",
+        "Users": [
+          "one-stroke-dev"
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PocTestUser",
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:AdminCreateUser",
+                "cognito-idp:AdminSetUserPassword",
+                "cognito-idp:AdminDeleteUser"
+              ],
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:cognito-idp:ap-northeast-1:${AWS::AccountId}:userpool/*"
+                }
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "aws:ResourceTag/Project": "ONE-STROKE-ONLINE",
+                  "aws:ResourceTag/Environment": "auth-poc"
+                }
+              }
+            },
+            {
+              "Sid": "PocDeviceFixture",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:PutItem",
+                "dynamodb:DeleteItem"
+              ],
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:dynamodb:ap-northeast-1:${AWS::AccountId}:table/oso-auth-poc"
+                }
+              ],
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "dynamodb:LeadingKeys": [
+                    "u#*"
+                  ]
+                },
+                "Null": {
+                  "dynamodb:LeadingKeys": "false"
+                }
+              }
+            },
+            {
+              "Sid": "PocExpiredChallengeFixture",
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:UpdateItem"
+              ],
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:dynamodb:ap-northeast-1:${AWS::AccountId}:table/oso-auth-poc"
+                }
+              ],
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "dynamodb:LeadingKeys": [
+                    "c#*"
+                  ]
+                },
+                "Null": {
+                  "dynamodb:LeadingKeys": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ReadPocLogEvents",
+              "Effect": "Allow",
+              "Action": [
+                "logs:FilterLogEvents",
+                "logs:DescribeLogStreams"
+              ],
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-cognito"
+                },
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-gate"
+                },
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-cognito:*"
+                },
+                {
+                  "Fn::Sub": "arn:${AWS::Partition}:logs:ap-northeast-1:${AWS::AccountId}:log-group:/aws/lambda/oso-auth-poc-gate:*"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
