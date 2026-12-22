@@ -4,7 +4,7 @@ import { icon } from './icons';
 
 export function mountResourceBar(host: HTMLElement, onShop?: () => void): void {
   host.innerHTML = `<section class="dash-resources" aria-label="Resources">
-    ${(['heart','hint','undo','gem'] as const).map((key,i)=>`<button type="button" ${onShop?'':'disabled'} class="dash-resource ${key}" aria-label="${['Stamina','Hints','Undo','Gems'][i]}${onShop?' — shop':''}">${icon(key)}<span class="resource-count">—</span>${i===0?'<span class="resource-clock" hidden></span>':''}<small>+</small></button>`).join('')}
+    ${(['heart','hint','undo','lux'] as const).map((key,i)=>`<button type="button" ${onShop?'':'disabled'} class="dash-resource ${key}" aria-label="${['Stamina','Hints','Undo','LUX'][i]}${onShop?' — shop':''}">${icon(key)}<span class="resource-count">—</span>${i===0?'<span class="resource-clock" hidden></span>':''}<small>+</small></button>`).join('')}
     </section><div class="dash-caption" role="status" hidden></div>`;
   const values = host.querySelectorAll<HTMLElement>('.resource-count');
   const clock = host.querySelector<HTMLElement>('.resource-clock')!;
@@ -22,7 +22,7 @@ export function mountResourceBar(host: HTMLElement, onShop?: () => void): void {
     try {
       resources = playerManager.get().resources;
       const r = resources;
-      const counts = [`${r.stamina}/${PLAYER_CONFIG.staminaCap}`, String(r.hintCount), String(r.undoCount), String(r.gemCount)];
+      const counts = [`${r.stamina}/${PLAYER_CONFIG.staminaCap}`, String(playerManager.count("hint")), String(playerManager.count("undo")), String(r.luxCount)];
       values.forEach((el,i)=>el.textContent=counts[i]);
       caption.hidden = true; caption.textContent = '';
     } catch (error) {

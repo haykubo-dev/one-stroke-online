@@ -2,7 +2,7 @@ const icons = {
   heart: '<path d="M12 21 3.5 12.5C-2 6 6 1 12 7c6-6 14-1 8.5 5.5Z"/>',
   hint: '<path d="M9 18h6m-5 4h4M8 15a7 7 0 1 1 8 0l-1 2H9Z"/>',
   undo: '<path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 0 12"/>',
-  gem: '<path d="M3 9 7 3h10l4 6-9 12ZM3 9h18M7 3l5 18 5-18"/>',
+  lux: '<path d="M3 9 7 3h10l4 6-9 12ZM3 9h18M7 3l5 18 5-18"/>',
   profile: '<circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/>',
   home: '<path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z"/>',
   records: '<circle cx="12" cy="8" r="6"/><path d="m8 13-2 9 6-3 6 3-2-9"/>',

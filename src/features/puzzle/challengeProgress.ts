@@ -3,6 +3,8 @@ export type StageRecord = {
   puzzleId: string;
   bestTimeMs: number;
   bestStars: number;
+  clearCount?: number;
+  lastClearId?: string;
 };
 
 const STORAGE_KEY = "challenge_progress_v2";
@@ -36,6 +38,7 @@ export function saveClearRecord(
   stageId: string,
   timeMs: number,
   stars: number,
+  clearId?: string,
 ): void {
   if (!/^(vector|sequence|access|portal|nexus)_\d{3}$/.test(stageId)) {
     throw new Error("ステージIDが不正です");
@@ -53,6 +56,9 @@ export function saveClearRecord(
   const existing = records.find((record) => record.puzzleId === stageId);
 
   if (existing) {
+    if (clearId && existing.lastClearId === clearId) return;
+    existing.clearCount = (existing.clearCount ?? 1) + 1;
+    if (clearId) existing.lastClearId = clearId;
     existing.bestTimeMs = Math.min(existing.bestTimeMs, Math.round(timeMs));
     existing.bestStars = Math.max(existing.bestStars, stars);
   } else {
@@ -60,6 +66,8 @@ export function saveClearRecord(
       puzzleId: stageId,
       bestTimeMs: Math.round(timeMs),
       bestStars: stars,
+      clearCount: 1,
+      ...(clearId ? { lastClearId: clearId } : {}),
     });
   }
 

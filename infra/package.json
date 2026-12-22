@@ -8,19 +8,27 @@
     "synth": "npm run build && cdk synth",
     "test": "node --test scripts/auth.test.cjs",
     "poc:cloud": "node ./scripts/auth-cloud-poc.cjs",
-    "check:template": "node scripts/check-template.cjs"
+    "check:template": "node scripts/check-template.cjs",
+    "test:core": "node --test ../backend/test/*.test.cjs",
+    "synth:dev": "npm run build && cdk synth --app \"node build/dev-app.js\"",
+    "check:dev": "node scripts/check-dev-template.cjs"
   },
   "dependencies": {
+    "@apple/app-store-server-library": "4.0.0",
     "@aws-sdk/client-cloudformation": "3.1194.0",
     "@aws-sdk/client-cognito-identity-provider": "3.1194.0",
     "@aws-sdk/client-dynamodb": "3.1194.0",
+    "@aws-sdk/client-s3": "3.1194.0",
+    "@aws-sdk/client-secrets-manager": "3.1194.0",
     "@aws-sdk/client-sts": "3.1194.0",
+    "@aws-sdk/s3-request-presigner": "3.1194.0",
     "aws-cdk-lib": "2.279.0",
     "constructs": "10.8.1"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
     "aws-cdk": "2.1151.0",
+    "esbuild": "0.28.2",
     "typescript": "5.9.3"
   }
 }

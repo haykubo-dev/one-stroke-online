@@ -23,7 +23,7 @@
 .dash-resource { display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:5px 3px;background:#201431;border:1px solid #64448c66;border-radius:9px;font-size:12px!important; }
 .dash-resource svg { width:16px;height:16px; }
 .dash-resource small { color:#a88acb;font-size:11px; }
-.dash-resource.heart svg {color:#ff70ad}.dash-resource.hint svg{color:#ffd166}.dash-resource.undo svg{color:#bda2ef}.dash-resource.gem svg{color:#78dcea}
+.dash-resource.heart svg {color:#ff70ad}.dash-resource.hint svg{color:#ffd166}.dash-resource.undo svg{color:#bda2ef}.dash-resource.lux svg{color:#78dcea}
 .dash-caption { color:#a99aba;font-size:9px;letter-spacing:.1em; }
 .dash-modes { display:grid;gap:10px; }
 .dash-modes h1 { margin:5px 0 2px;font-size:11px;letter-spacing:.24em;font-weight:500;color:#bda2ef; }
@@ -146,10 +146,10 @@
 .dashboard-screen .player-identity .dash-avatar svg {width:28px;height:28px;}
 .dashboard-screen .player-identity-copy {min-width:0;display:grid;gap:5px;}
 .dashboard-screen .player-name {font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.dashboard-screen .player-gems {display:flex;align-items:center;gap:2px;min-width:0;min-height:24px;padding:0;border:0;background:transparent;color:#8ce6ed;font-size:13px;font-weight:700;}
-.dashboard-screen .player-gems svg {width:12px;height:12px;}
-.dashboard-screen .player-gems span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.dashboard-screen .player-gems small {color:inherit;}
+.dashboard-screen .player-lux {display:flex;align-items:center;gap:2px;min-width:0;min-height:24px;padding:0;border:0;background:transparent;color:#8ce6ed;font-size:13px;font-weight:700;}
+.dashboard-screen .player-lux svg {width:12px;height:12px;}
+.dashboard-screen .player-lux span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dashboard-screen .player-lux small {color:inherit;}
 .dashboard-screen .player-ranking > small {color:#c6a0ff;font-weight:600;}
 .dashboard-screen .ranking-line {display:flex;justify-content:space-between;align-items:center;gap:3px;width:100%;font-size:9px;white-space:nowrap;color:#bba9ce;}
 .dashboard-screen .ranking-line b {font-weight:500;color:#f8f5ff;}
@@ -179,8 +179,8 @@
 .dashboard-screen .player-identity .dash-avatar svg {width:34px;height:34px;}
 .dashboard-screen .player-identity-copy {flex:1;gap:3px;}
 .dashboard-screen .player-name {font-size:17px;line-height:1.2;}
-.dashboard-screen .player-gems {font-size:14px;gap:4px;}
-.dashboard-screen .player-gems svg {width:15px;height:15px;}
+.dashboard-screen .player-lux {font-size:14px;gap:4px;}
+.dashboard-screen .player-lux svg {width:15px;height:15px;}
 .dashboard-screen .player-ranking {grid-area:ranking;padding-left:0;align-items:stretch;}
 .dashboard-screen .player-ranking > small {text-align:left;}
 .dashboard-screen .player-cell small {font-size:9px;}

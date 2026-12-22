@@ -1,6 +1,9 @@
+import type { OnlineSession } from "./services/online/session";
+import { runtimeConfig } from "./services/online/runtime";
+import { createOnlineRankingScreen } from "./screens/ranking/OnlineRankingScreen";
 import { createRankingHome } from "./screens/ranking/RankingHome";
 import { createRankingScreen } from "./screens/ranking/RankingScreen";
-import { newId } from "./features/storage/repository";
+import { newId, flushStorage, storageHealthy } from "./features/storage/repository";
 import { createRegisterScreen } from "./screens/register/RegisterScreen";
 import { sound } from "./features/audio/sound";
 import {
@@ -56,37 +59,90 @@ import { loadProgress } from "./features/puzzle/progressStorage";
 import type { StageEntry } from "./features/puzzle/puzzleCatalog";
 
 async function main(skipPoC = false): Promise<void> {
+  console.info("[OSO] environment:", runtimeConfig.mode);
   const app = document.querySelector<HTMLElement>("#app");
 
   if (!app) {
     throw new Error("#app が見つかりません");
   }
   // SQLite Technical PoC
-  if (!skipPoC && import.meta.env.VITE_SQLITE_POC === "true") {
+  if (runtimeConfig.mode === "preview" && !skipPoC && import.meta.env.VITE_SQLITE_POC === "true") {
     const { mountSQLitePoCConsole } = await import("./poc/sqliteConsole.poc");
 
     mountSQLitePoCConsole(() => main(true));
     return;
   }
-  sound.init();
+  let playing = false;
+  let online: OnlineSession | undefined;
+  let ads: import("./services/online/adClient").AdClient | undefined;
+  let store: import("./services/online/purchaseClient").PurchaseClient | undefined;
   let navigation = 0;
+  const storageFailed = () => {
+    if (storageHealthy()) return;
+    navigation++;
+    playing = true;
+    app!.replaceChildren();
+    const section = document.createElement("main");
+    section.className = "dashboard-screen";
+    const message = document.createElement("p");
+    message.textContent = "端末への保存ができませんでした。データを消さず、アプリを完全終了して再起動してください。";
+    section.append(message);app!.append(section);
+  };
+  window.addEventListener("oso-storage-failed", storageFailed);
+  if (import.meta.env.MODE === "aws-dev" && runtimeConfig.mode === "aws-dev") {
+    if (import.meta.env.DEV || runtimeConfig.transport !== "direct-https") {
+      app.textContent = "AWS DEV はiOS実機用です。Windowsでは npm run dev:local を使用してください。";
+      return;
+    }
+    try {
+      const {prepareNativeOnline} = await import("./services/online/nativeSession");
+      online = await prepareNativeOnline(runtimeConfig, () => !playing && !document.hidden && storageHealthy());
+      if(online.purchaseEnabled){const {PurchaseClient}=await import("./services/online/purchaseClient");store=new PurchaseClient(online);}
+      if(runtimeConfig.adsEnabled){const {AdClient}=await import("./services/online/adClient");ads=new AdClient(online,()=>!store?.busy&&!online?.status().busy,()=>!!app.querySelector(".main-home")&&!playing);}
+      const presentation=()=>{app.inert=!!store?.busy||!!ads?.busy;};
+      window.addEventListener("oso-store-status",presentation);window.addEventListener("oso-ad-status",presentation);
+    } catch {
+      app.textContent = "iOS DEV: 安全な端末保存・認証を開始できません。設定と実機環境をご確認ください。";
+      return;
+    }
+  }
+  if (import.meta.env.DEV && import.meta.env.MODE === "local-api") {
+    try {
+      const {prepareLocalOnline} = await import("./services/online/localSession");
+      online = await prepareLocalOnline(() => !playing && !document.hidden);
+    } catch (e) {
+      app.textContent = "LOCAL DEV: 起動できません。既存タブを閉じ、127.0.0.1:5173 で再読み込みしてください。 " + (e instanceof Error ? e.message : "");
+      return;
+    }
+  }
+  sound.init();
+
+  const maybeSync = () => { if (online?.ready && !playing && !store?.busy && !ads?.busy) void (async()=>{
+    if(store)try{await store.recover();}catch{/* StoreKit retains unfinished transactions; explicit retry in SHOP. */}
+    if(!playing)await online?.sync();
+  })().catch(()=>{}); };
+  if(store)void store.listen(maybeSync).catch(()=>{});
+  window.addEventListener("online", maybeSync);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) maybeSync(); });
 
   function navigate(
     page: MenuPage,
     recordMode?: "CLASSIC" | "CHALLENGE" | "RANKING",
   ): void {
+    playing = false;
     sound.setTrack("lounge");
     if (page === "home") {
       showHome();
       return;
     }
     navigation++;
+    if(page==="records" && recordMode==="RANKING" && online?.rankingEnabled){createOnlineRankingScreen(app!,online,navigate,showHome,value=>{playing=value;},true);return;}
     const root = document.createElement("main");
     root.className = "dashboard-screen common-placeholder";
-    if (page === "profile") createProfileScreen(root);
-    else if (page === "records") createRecordsScreen(root, recordMode);
-    else if (page === "shop") createShopScreen(root);
-    else if (page === "settings") createSettingsScreen(root);
+    if (page === "profile") createProfileScreen(root, online);
+    else if (page === "records") createRecordsScreen(root, recordMode, online?.rankingEnabled ? ()=>navigate("records","RANKING") : online ? ()=>window.alert("ランキング履歴は準備中です。") : undefined);
+    else if (page === "shop") createShopScreen(root,online,store,ads);
+    else if (page === "settings") createSettingsScreen(root, online,store,ads);
     app!.replaceChildren(root);
     mountHeader(
       root,
@@ -98,6 +154,7 @@ async function main(skipPoC = false): Promise<void> {
   }
 
   function showHome(): void {
+    playing = false;
     sound.setTrack("lounge");
     navigation++;
     createHomeScreen(app!, {
@@ -114,9 +171,13 @@ async function main(skipPoC = false): Promise<void> {
       ),
       season: currentSeason,
     });
+    maybeSync();
   }
 
   function showRankingHome(): void {
+    playing = false;
+    if (online?.rankingEnabled) { navigation++; createOnlineRankingScreen(app!,online,navigate,showHome,value=>{playing=value;}); return; }
+    if (online) { window.alert("ランキング正式API連携は準備中です。"); return; }
     navigation++;
     sound.setTrack("lounge");
     createRankingHome(
@@ -132,6 +193,7 @@ async function main(skipPoC = false): Promise<void> {
   }
 
   function showChallenge(): void {
+    playing = false;
     sound.setTrack("lounge");
     navigation++;
     createChallengeScreen(app!, {
@@ -143,6 +205,7 @@ async function main(skipPoC = false): Promise<void> {
   }
 
   function showDomain(domain: ChallengeDomain, message = ""): void {
+    playing = false;
     sound.setTrack("lounge");
     if (domain === "NEXUS" && nexusUnlockCount() !== 12) {
       showChallenge();
@@ -162,6 +225,7 @@ async function main(skipPoC = false): Promise<void> {
   }
 
   function showClassic(message = ""): void {
+    playing = false;
     sound.setTrack("lounge");
     navigation++;
     createClassicScreen(app!, {
@@ -179,6 +243,7 @@ async function main(skipPoC = false): Promise<void> {
     domain?: ChallengeDomain,
   ): Promise<void> {
     if (!stage.file) return;
+    if (online?.blocked) { window.alert("アカウント認証を確認できません。SETTINGSをご確認ください。"); return; }
     if (domain === "NEXUS" && nexusUnlockCount() !== 12) {
       showChallenge();
       return;
@@ -216,6 +281,7 @@ async function main(skipPoC = false): Promise<void> {
       back("NOT ENOUGH STAMINA · 回復までお待ちください");
       return;
     }
+    playing = true;
     const token = ++navigation;
     app!.textContent = "問題を読み込み中...";
 
@@ -225,15 +291,17 @@ async function main(skipPoC = false): Promise<void> {
       if (token !== navigation) return;
       const outgoing = document.createElement("div");
       outgoing.className = "result-fade-outgoing";
+      outgoing.inert = true;
       app!.replaceChildren(outgoing);
       const clearId = newId();
       let handled = false;
       createPlayScreen(
         outgoing,
         puzzle,
-        (result) => {
+        async (result) => {
           if (token !== navigation || handled) return;
           handled = true;
+          outgoing.inert = true;
           const previous = records().find((r) => r.puzzleId === stage.id);
           let saved = false;
           let growth:
@@ -253,10 +321,12 @@ async function main(skipPoC = false): Promise<void> {
               stars,
               previousStars: previous?.bestStars ?? null,
             });
+            await flushStorage();
             saved = true;
           } catch (error) {
             console.error("クリア記録の保存に失敗:", error);
           }
+          if (token !== navigation || !storageHealthy()) return;
           const best = saved
             ? records().find((r) => r.puzzleId === stage.id)
             : previous;
@@ -300,7 +370,8 @@ async function main(skipPoC = false): Promise<void> {
                 onNext:
                   saved && next
                     ? () => {
-                        void showPlay(next, domain);
+                        if(ads)void ads.afterClear().finally(()=>{void showPlay(next,domain);});
+                        else void showPlay(next, domain);
                       }
                     : undefined,
                 onRetry: () => {
@@ -388,6 +459,9 @@ async function main(skipPoC = false): Promise<void> {
           return;
         }
       }
+      await flushStorage();
+      if (token !== navigation || !storageHealthy()) return;
+      outgoing.inert = false;
       sound.setTrack(domain ? "challenge" : "classic");
     } catch (error) {
       if (token !== navigation) return;
@@ -405,6 +479,7 @@ async function main(skipPoC = false): Promise<void> {
 
   try {
     recoverPendingClear();
+    await flushStorage();
   } catch (error) {
     console.error(error);
     app.textContent =
@@ -419,21 +494,22 @@ async function main(skipPoC = false): Promise<void> {
       "問題カタログがありません。STUDIOで移行・登録を実行してください。";
     return;
   }
-  function start() {
+  async function start() {
     try {
-      if (playerManager.get().profile.playerName === null) {
-        createRegisterScreen(app!, showHome);
+      if (online ? !online.ready : playerManager.get().profile.playerName === null) {
+        createRegisterScreen(app!, showHome, online ? {register:(name,icon)=>online!.register(name,icon),pending:()=>online!.pending,mode:online.mode} : undefined);
         return;
       }
       playerManager.markLogin();
-      showHome();
+      await flushStorage();
+      if (storageHealthy()) showHome();
     } catch (error) {
       console.error(error);
       app!.textContent =
         "保存データを読み込めません。データは削除されていません。";
     }
   }
-  createTitleScreen(app, start);
+  if (storageHealthy()) createTitleScreen(app, start);
 }
 
 void main();

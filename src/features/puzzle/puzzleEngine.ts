@@ -25,6 +25,7 @@ export class PuzzleEngine {
     if(isComplete(this.puzzle,this.data)) this.state='CLEARED'; return true;
   }
   release():void {if(this.state==='DRAWING') this.state='WAITING';}
+  get canUndo():boolean {return this.state!=='CLEARED'&&this.history.length>0;}
   undo():boolean {
     if(this.state==='CLEARED') return false;
     const previous=this.history.pop(); if(!previous) return false;

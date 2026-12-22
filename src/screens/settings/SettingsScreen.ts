@@ -1,13 +1,17 @@
+import type { PurchaseClient } from '../../services/online/purchaseClient';
+import type { AdClient } from '../../services/online/adClient';
+import type { OnlineSession } from '../../services/online/session';
+import { flushStorage } from '../../features/storage/repository';
 import { sound } from "../../features/audio/sound";
 import { playerManager } from '../../features/player/playerManager';
 import type { PlayerSettings } from '../../features/player/playerTypes';
 import './settings.css';
-export function createSettingsScreen(root:HTMLElement):void {
+export function createSettingsScreen(root:HTMLElement,online?:OnlineSession,store?:PurchaseClient,ads?:AdClient):void {
  const panel=document.createElement('section');panel.className='settings-panel';root.append(panel);
  function render(){
  const s=playerManager.get().settings,ja=s.language==='ja';const tr=(j:string,e:string)=>ja?j:e;
  panel.innerHTML='<h1>SETTINGS</h1>';const status=document.createElement('p');status.className='settings-status';status.setAttribute('role','status');
- function save(patch:Partial<PlayerSettings>){try{playerManager.updateSettings(patch);sound.sync();status.textContent='';return true;}catch{status.textContent=tr('保存に失敗しました。','Save failed.');return false;}}
+ function save(patch:Partial<PlayerSettings>){try{playerManager.updateSettings(patch);void flushStorage().catch(()=>{status.textContent=tr('保存に失敗しました。','Save failed.');});sound.sync();status.textContent='';return true;}catch{status.textContent=tr('保存に失敗しました。','Save failed.');return false;}}
  function section(name:string){const el=document.createElement('section');el.className='settings-section';const h=document.createElement('h2');h.textContent=name;el.append(h);panel.append(el);return el;}
  function row(parent:HTMLElement,title:string,sub='',icon=''){const el=document.createElement('div');el.className='settings-row';const label=document.createElement('div');label.className='settings-label';const name=document.createElement('span');name.textContent=title;label.append(name);if(sub){const small=document.createElement('small');small.textContent=sub;label.append(small);}if(icon)el.append(settingsIcon(icon));el.append(label);parent.append(el);return el;}
  function toggle(parent:HTMLElement,key:'bgmEnabled'|'seEnabled'|'vibrationEnabled'|'reducedEffects',title:string,sub:string,changed?:(on:boolean)=>void){const el=row(parent,title,sub,({bgmEnabled:'music',seEnabled:'sound',vibrationEnabled:'vibrate',reducedEffects:'sparkles'})[key]);const b=document.createElement('button');b.type='button';b.className='settings-switch';b.setAttribute('role','switch');b.setAttribute('aria-label',title);b.setAttribute('aria-checked',String(s[key]));b.onclick=()=>{const on=b.getAttribute('aria-checked')!=='true';if(save({[key]:on})){b.setAttribute('aria-checked',String(on));changed?.(on);}};el.append(b);}
@@ -17,7 +21,25 @@ export function createSettingsScreen(root:HTMLElement):void {
  for(const [enabled,volume,title,sub] of [['bgmEnabled','bgmVolume','BGM',tr('背景音楽','Background music')],['seEnabled','seVolume','SE',tr('効果音','Sound effects')]] as const){const group=document.createElement('div');group.className='settings-audio';audio.append(group);const input=document.createElement('input');input.type='range';input.min='0';input.max='100';input.step='1';input.value=String(Math.round(s[volume]*100));input.disabled=!s[enabled];input.setAttribute('aria-label',title+' '+tr('音量','volume'));toggle(group,enabled,title,sub,on=>{input.disabled=!on;});const line=document.createElement('div');line.className='settings-volume';const output=document.createElement('output');function sync(){output.textContent=input.value+'%';input.style.setProperty('--level',input.value+'%');}input.oninput=sync;input.onchange=()=>{if(!save({[volume]:Number(input.value)/100})){input.value=String(Math.round(playerManager.get().settings[volume]*100));sync();}};sync();line.append(settingsIcon('volume'),input,output);group.append(line);}
  toggle(audio,'vibrationEnabled',tr('振動','Haptics'),tr('操作時の振動','Touch feedback'));
  function pending(parent:HTMLElement,title:string,sub='',icon=''){const el=row(parent,title,sub,icon);const tag=document.createElement('span');tag.className='settings-pending';tag.textContent=tr('準備中','COMING SOON');el.append(tag);}
- const account=section('ACCOUNT');pending(account,tr('アカウント連携','Account Link'),s.language==='ja'?'ゲスト':'GUEST','user');pending(account,tr('購入の復元','Restore Purchases'),'','restore');
+ const account=section('ACCOUNT');pending(account,tr('アカウント連携','Account Link'),s.language==='ja'?'ゲスト':'GUEST','user');if(store){const b=document.createElement('button');b.className='settings-pending';b.textContent=tr('購入の復元','Restore Purchases');b.onclick=async()=>{b.disabled=true;try{const n=await store.restore();status.textContent=n?tr('購入復元済み','Purchases restored'):tr('復元対象なし','No restorable purchases');}catch{status.textContent=tr('復元を確認できませんでした。','Restore not confirmed.');}finally{b.disabled=false;}};account.append(b);}else pending(account,tr('購入の復元','Restore Purchases'),'','restore');
+ if(ads){const b=document.createElement('button');b.className='settings-pending';b.textContent=tr('広告プライバシー設定','Ad privacy options');b.onclick=async()=>{b.disabled=true;try{await ads.privacy();status.textContent=tr('広告設定を更新しました。','Ad preferences updated.');}catch{status.textContent=tr('広告設定を確認できませんでした。','Ad preferences unavailable.');}finally{b.disabled=false;}};account.append(b);}
+ if(online){
+ const sync=section(online.mode==='native'?'AWS DEV / SYNC':'LOCAL DEV / SYNC');const line=document.createElement('p');line.setAttribute('role','status');line.className='settings-status';
+ const note=document.createElement('p');note.className='settings-status';
+ const syncButton=document.createElement('button');syncButton.type='button';syncButton.textContent=tr('今すぐ同期','Sync now');
+ const backupButton=document.createElement('button');backupButton.type='button';backupButton.textContent=tr('クラウド保存内容を確認','Check server backup');
+ for(const b of [syncButton,backupButton]){b.className='settings-pending';b.style.cursor='pointer';b.style.padding='10px';}
+ let result='';
+ function refreshOnline(){
+  if(!line.isConnected)return;
+  try{const x=online!.status();line.textContent=(x.blocked?'ACCOUNT BLOCKED':x.conflict?'SYNC CONFLICT':x.busy?'SYNC IN PROGRESS':x.dirty?'UNSYNCED':'UP TO DATE')+' · v'+x.version+' · '+(x.lastSyncedAt?new Date(x.lastSyncedAt).toLocaleString():'—')+(x.message?' · '+x.message:'');syncButton.disabled=x.busy||x.blocked||x.conflict;backupButton.disabled=x.busy||x.blocked;note.textContent=result+(x.pendingRewards?' / REWARD ACK: '+x.pendingRewards:'')+(x.paidPending?' / PURCHASED ITEMS SYNC PENDING':'');}catch{line.textContent='LOCAL SYNC STATE ERROR';syncButton.disabled=true;backupButton.disabled=true;}
+ }
+ sync.append(line,syncButton,backupButton,note);
+ syncButton.onclick=async()=>{result='';try{await online.sync(true);}catch(e){result=e instanceof Error?e.message:'SYNC FAILED';}refreshOnline();};
+ backupButton.onclick=async()=>{try{const x=await online.checkBackup();result='SERVER BACKUP · v'+x.version+' · CLASSIC '+x.classic+' / CHALLENGE '+x.challenge;}catch(e){result=e instanceof Error?e.message:'CHECK FAILED';}refreshOnline();};
+ const listener=()=>{if(!line.isConnected){window.removeEventListener('oso-online-status',listener);return;}refreshOnline();};
+ window.addEventListener('oso-online-status',listener);queueMicrotask(refreshOnline);
+ }
  const support=section('SUPPORT & INFO');for(const [j,e,i] of [['遊び方','How to Play','book'],['お問い合わせ','Contact Support','message'],['プライバシーポリシー','Privacy Policy','shield'],['利用規約','Terms of Service','file'],['ライセンス','Licenses','file']])pending(support,tr(j,e),'',i);
  const version=document.createElement('div');version.className='settings-version';version.textContent='ONE STROKE ONLINE';const small=document.createElement('small');small.textContent='Version '+__APP_VERSION__;version.append(small);panel.append(version,status);
  }render();

@@ -3,21 +3,18 @@ import Capacitor
 
 public struct CapacitorView: UIViewControllerRepresentable {
     public func makeUIViewController(context: Context) -> CAPBridgeViewController {
-        #if DEBUG
-        NativePoCViewController()
-        #else
-        CAPBridgeViewController()
-        #endif
+        OsoViewController()
     }
 
     public func updateUIViewController(_ vc: CAPBridgeViewController, context: Context) {}
 }
 
-#if DEBUG
-final class NativePoCViewController: CAPBridgeViewController {
+final class OsoViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
+        bridge?.registerPluginInstance(OsoNativePlugin())
+        #if DEBUG
         bridge?.registerPluginInstance(NativeSecurityPoCPlugin())
+        #endif
     }
 }
-#endif

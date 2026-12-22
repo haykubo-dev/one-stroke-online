@@ -57,3 +57,6 @@ venv/
 *.zip
 Thumbs.db
 coverage/
+
+# Local API development data (never deploy)
+.oso-local/

@@ -1,6 +1,6 @@
 import { PLAYER_CONFIG as C } from './playerConfig';
 import type { PlayerResources, ResourceType } from './playerTypes';
-const keys={stamina:'stamina',hint:'hintCount',undo:'undoCount',gem:'gemCount'} as const;
+const keys={stamina:'stamina',hint:'hintCount',undo:'undoCount',lux:'luxCount'} as const;
 function amount(n:number){if(!Number.isSafeInteger(n)||n<=0)throw Error('Invalid amount');}
 export function recoverStamina(r:PlayerResources,now=Date.now()):void {
  if(r.stamina>=C.staminaCap){r.nextRecoveryAt=null;return;}

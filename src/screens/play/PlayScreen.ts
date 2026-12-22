@@ -1,3 +1,4 @@
+import { flushStorage,storageHealthy } from "../../features/storage/repository";
 import { message as tr } from "../../features/i18n/message";
 import { sound } from "../../features/audio/sound";
 import "../../styles/play-layout.css";
@@ -11,12 +12,13 @@ import type { Puzzle, PlayResult } from "../../features/puzzle/puzzleTypes";
 import { legalEdges } from "../../features/puzzle/puzzleRules";
 import { PuzzleEngine } from "../../features/puzzle/puzzleEngine";
 
+export type CompetitionAction=['s'|'m',number,number]|['u'|'h'|'r',number];
 export function createPlayScreen(
   container: HTMLElement,
   puzzle: Puzzle,
   onClear?: (result: PlayResult) => void,
   stageNumber = 1,
-  competition?: { onScore: (points: number) => void; onClear: (result: PlayResult, hints: number, retries: number) => void },
+  competition?: { onScore: (points: number) => void; onClear: (result: PlayResult, hints: number, retries: number) => void; onAction?: (action:CompetitionAction)=>void; totalElapsed?:()=>number },
 ): void {
   const engine = new PuzzleEngine(puzzle);
 
@@ -104,10 +106,11 @@ export function createPlayScreen(
   const hintButton = container.querySelector<HTMLButtonElement>("#hint-button")!;
   const ranking = ["DAILY", "ENDLESS", "RANKING"].includes(puzzle.mode);
   const credited = new Set<number>();
+  let savingItem = false;
   let retries = 0, hints = 0;
   let hint: PuzzleHint | null = null;
   let hintStock: number | null = null;
-  try { hintStock = playerManager.get().resources.hintCount; } catch (error) { console.error(error); }
+  try { hintStock = playerManager.count("hint"); } catch (error) { console.error(error); }
 
   const svgNS = "http://www.w3.org/2000/svg";
 
@@ -119,7 +122,7 @@ export function createPlayScreen(
   let finalElapsed: number | null = null;
   let undoCount = 0;
   let undoStock: number | null = null;
-  try { undoStock = playerManager.get().resources.undoCount; }
+  try { undoStock = playerManager.count("undo"); }
   catch (error) { console.error("UNDO data unavailable", error); }
   let hintUsed = false;
   let clearNotified = false;
@@ -135,6 +138,8 @@ export function createPlayScreen(
 
     return elapsedBefore + performance.now() - startedAt;
   }
+
+  function proof(op:CompetitionAction[0],node?:number){if(competition?.onAction){const t=Math.max(0,Math.floor(elapsedMs()));competition.onAction(node===undefined?[op as 'u'|'h'|'r',t]:[op as 's'|'m',t,node]);}}
 
   function formatTime(ms: number): string {
     const totalCentiseconds = Math.floor(ms / 10);
@@ -152,7 +157,7 @@ export function createPlayScreen(
   }
 
   function updateTimer(): void {
-    timerElement.textContent = formatTime(elapsedMs());
+    timerElement.textContent = formatTime(competition?.totalElapsed?.() ?? elapsedMs());
   }
 
   // SVG要素を安全に生成する
@@ -366,8 +371,8 @@ export function createPlayScreen(
       activePointer !== null ||
       (!competition && puzzle.rules?.undoLimit != null && undoCount >= puzzle.rules.undoLimit);
 
-    container.querySelector("#hint-stock")!.textContent = competition ? String(hints) : String(hintStock ?? "--");
-    hintButton.disabled = (!competition && (ranking || hintStock === null || hintStock <= 0)) || activePointer !== null || engine.state === "CLEARED" || hint !== null;
+    container.querySelector("#hint-stock")!.textContent = competition ? String(2-hints) : String(hintStock ?? "--");
+    hintButton.disabled = (competition !== undefined && hints >= 2) || (!competition && (ranking || hintStock === null || hintStock <= 0)) || activePointer !== null || engine.state === "CLEARED" || hint !== null;
     if (engine.state === "CLEARED") {
       messageElement.textContent = tr("クリア！","PERFECT FLOW");
       messageElement.dataset.flow = "cleared";
@@ -427,6 +432,7 @@ export function createPlayScreen(
     const nodeId = findNode(event);
     const keysBefore = engine.snapshot.acquiredKeys.size;
     if (nodeId !== null && engine.moveTo(nodeId)) {
+      proof("m",nodeId);
       if (competition) { for (const i of engine.snapshot.usedEdges) credited.add(i); competition.onScore(credited.size * 137); }
       sound.point(engine.progress);
       if (engine.snapshot.acquiredKeys.size > keysBefore) sound.access();
@@ -466,7 +472,7 @@ export function createPlayScreen(
   }
 
   board.addEventListener("pointerdown", (event) => {
-    if (activePointer !== null) return;
+    if (savingItem || !storageHealthy() || activePointer !== null) return;
 
     const nodeId = findNode(event);
     if (nodeId === null) return;
@@ -475,7 +481,7 @@ export function createPlayScreen(
 
     if (engine.state === "READY") {
       accepted = engine.start(nodeId);
-      if (accepted) { hint = null; sound.start(engine.progress); }
+      if (accepted) { proof("s",nodeId); hint = null; sound.start(engine.progress); }
     } else if (engine.state === "WAITING") {
       accepted = engine.resume(nodeId);
     }
@@ -521,8 +527,8 @@ export function createPlayScreen(
   board.addEventListener("pointercancel", releasePointer);
   board.addEventListener("lostpointercapture", releasePointer);
 
-  undoButton.addEventListener("click", () => {
-    if (activePointer !== null) return;
+  undoButton.addEventListener("click", async () => {
+    if (savingItem || !storageHealthy() || activePointer !== null) return;
 
     const limit = competition ? null : puzzle.rules?.undoLimit ?? null;
 
@@ -530,40 +536,42 @@ export function createPlayScreen(
       return;
     }
 
-    if (undoButton.disabled || engine.state !== "WAITING" || engine.progress === 0) return;
+    if (undoButton.disabled || engine.state !== "WAITING" || engine.progress === 0 || !engine.canUndo) return;
 
-    if (competition) { if (engine.undo()) { undoCount++; sound.undo(engine.progress); hint = null; } draw(); return; }
-    // The engine is synchronous. Charge only after checking all undo preconditions.
+    if (competition) { if (engine.undo()) { proof("u"); undoCount++; sound.undo(engine.progress); hint = null; } draw(); return; }
+    // Await durable item consumption before applying the game effect.
+    savingItem=true;container.inert=true;
     try {
       if (!playerManager.spend("undo")) {
         undoStock = 0;
         draw();
         return;
       }
+      await flushStorage();
+      if (!container.isConnected) return;
     } catch (error) {
       console.error("UNDO payment failed", error);
       undoStock = null;
       draw();
       messageElement.textContent = tr("アイテムの保存に失敗しました","Failed to save item usage.");
       return;
-    }
+    } finally { savingItem=false; if(storageHealthy())container.inert=false; }
     if (engine.undo()) {
       undoCount++;
       sound.undo(engine.progress);
       hint = null;
     } else {
-      // Defensive refund if the engine unexpectedly rejects a valid undo.
-      try { playerManager.grant("undo"); }
-      catch (error) { console.error("UNDO refund failed", error); }
+      // Unexpected rejection after durable consumption: never turn paid stock into free stock.
+      messageElement.textContent=tr("UNDO操作が完了しませんでした。","Undo could not be completed.");
     }
-    try { undoStock = playerManager.get().resources.undoCount; }
+    try { undoStock = playerManager.count("undo"); }
     catch (error) { undoStock = null; console.error(error); }
 
     draw();
   });
 
-  hintButton.addEventListener("click", () => {
-    if (hintButton.disabled || (!competition && ranking) || activePointer !== null || engine.state === "CLEARED" || hint) return;
+  hintButton.addEventListener("click", async () => {
+    if (savingItem || !storageHealthy() || hintButton.disabled || (!competition && ranking) || activePointer !== null || engine.state === "CLEARED" || hint) return;
     let next: PuzzleHint | null;
     try { next = findHint(puzzle, engine.currentNode, i => engine.isEdgeUsed(i), engine.snapshot); } catch (error) { messageElement.textContent = error instanceof Error && error.message === "HINT_SEARCH_LIMIT" ? tr("HINT探索上限に達しました（消費なし）","Hint search limit reached (no item used).") : tr("HINT探索に失敗しました（消費なし）","Hint search failed (no item used)."); return; }
     if (!next) {
@@ -571,29 +579,32 @@ export function createPlayScreen(
       messageElement.style.color = "#ffd166";
       return;
     }
-    if (competition) { hint = next; hints++; hintUsed = true; sound.hint(); draw(); return; }
+    if (competition) { proof("h"); hint = next; hints++; hintUsed = true; sound.hint(); draw(); return; }
+    savingItem=true;container.inert=true;
     try {
       if (!playerManager.spend("hint")) { hintStock = 0; draw(); return; }
+      await flushStorage();
+      if(!container.isConnected)return;
       hint = next;
       hintUsed = true;
       sound.hint();
       hintStock = Math.max(0, (hintStock ?? 1) - 1);
-      try { hintStock = playerManager.get().resources.hintCount; } catch (error) { console.error(error); }
+      try { hintStock = playerManager.count("hint"); } catch (error) { console.error(error); }
       draw();
     } catch (error) {
       console.error(error);
       messageElement.textContent = tr("ヒントの保存に失敗しました","Failed to save hint usage.");
-    }
+    } finally { savingItem=false; if(storageHealthy())container.inert=false; }
   });
 
   retryButton.addEventListener("click", () => {
-    if (activePointer !== null || engine.state === "CLEARED") return;
+    if (savingItem || !storageHealthy() || activePointer !== null || engine.state === "CLEARED") return;
 
     engine.retry();
     sound.retry();
     hint = null;
 
-    if (competition) { retries++; draw(); return; }
+    if (competition) { proof("r"); retries++; draw(); return; }
     elapsedBefore = 0;
     startedAt = null;
     finalElapsed = null;

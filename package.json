@@ -8,7 +8,12 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "dev:game": "vite --open",
-    "dev:studio": "node scripts/start-studio.mjs"
+    "dev:studio": "node scripts/start-studio.mjs",
+    "dev:preview": "vite --mode preview",
+    "dev:local": "vite --mode local-api",
+    "api:local": "node --env-file-if-exists=.env.local-api.local backend/local/server.cjs",
+    "dev:aws": "vite --mode aws-dev",
+    "build:aws-dev": "tsc && vite build --mode aws-dev"
   },
   "devDependencies": {
     "@capacitor/cli": "9.2.0",
@@ -16,8 +21,12 @@
     "vite": "^8.3.5"
   },
   "dependencies": {
+    "@capacitor-community/admob": "9.1.1",
     "@capacitor-community/sqlite": "9.0.0",
     "@capacitor/core": "9.2.0",
     "@capacitor/ios": "9.2.0"
+  },
+  "overrides": {
+    "plist": "5.0.1"
   }
 }

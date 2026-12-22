@@ -13,11 +13,19 @@ function validate(data:unknown, template:unknown, path='player'):void {
   if(typeof data==='number'&&(!Number.isFinite(data)||data<0|| (path.endsWith('Volume')?data>1:!Number.isSafeInteger(data))))throw Error('Invalid '+path);
 }
 export function parsePlayer(raw:string):PlayerData {
-  const p:unknown=JSON.parse(raw);if(p && typeof p==='object' && 'settings' in p && p.settings && typeof p.settings==='object' && !('reducedEffects' in p.settings)) Object.assign(p.settings,{reducedEffects:false});validate(p,createPlayer());const result=p as PlayerData;
+  const p:unknown=JSON.parse(raw);
+  if(p && typeof p==='object' && 'schemaVersion' in p && p.schemaVersion===1 && 'resources' in p && p.resources && typeof p.resources==='object' && !Array.isArray(p.resources)){
+    const r=p.resources as Record<string,unknown>;
+    const old=r.gemCount;
+    if(Object.hasOwn(r,'luxCount') && Object.hasOwn(r,'gemCount') && r.luxCount!==old) throw Error('Conflicting legacy currency');
+    if(!Object.hasOwn(r,'luxCount')) r.luxCount=old;
+    delete r.gemCount;
+    p.schemaVersion=2;
+  }if(p && typeof p==='object' && 'settings' in p && p.settings && typeof p.settings==='object' && !('reducedEffects' in p.settings)) Object.assign(p.settings,{reducedEffects:false});validate(p,createPlayer());const result=p as PlayerData;
   if(result.schemaVersion!==C.schemaVersion||!['ja','en'].includes(result.settings.language)||result.rank.lastRewardedRank<1||!result.profile.playerId)throw Error('Unsupported or invalid player data');
   if(result.profile.lastLoginAt!==undefined && (!Number.isSafeInteger(result.profile.lastLoginAt)||result.profile.lastLoginAt<0))throw Error("Invalid login date");
   return result;
 }
 export function savePlayer(p:PlayerData):void {storage.setItem(C.storageKey,JSON.stringify(p));}
 
-export function loadPlayer():PlayerData { const raw=storage.getItem(C.storageKey);if(raw===null){const p=createPlayer();savePlayer(p);return p;}return parsePlayer(raw); }
+export function loadPlayer():PlayerData { const raw=storage.getItem(C.storageKey);if(raw===null){const p=createPlayer();savePlayer(p);return p;}const p=parsePlayer(raw);if(JSON.parse(raw).schemaVersion!==p.schemaVersion)savePlayer(p);return p; }

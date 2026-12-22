@@ -1,7 +1,2 @@
-import { playerManager } from '../player/playerManager';
-import { itemOffers } from './shopCatalog';
-export function exchangeOffer(id:string):boolean {
- const offer=itemOffers.find(o=>o.id===id);
- if(!offer)throw Error('Unknown offer');
- return playerManager.exchangePack(offer.items,offer.cost);
-}
+// Formal LUX exchange must use the authenticated server API. Preview cannot exchange.
+export function exchangeOffer(_id:string):boolean { throw Error('ONLINE_EXCHANGE_NOT_ENABLED'); }

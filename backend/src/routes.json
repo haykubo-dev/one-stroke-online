@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "method": "POST",
+    "path": "/v1/auth/guest/challenge",
+    "auth": "A",
+    "enabled": true,
+    "key": "POST /v1/auth/guest/challenge"
+  },
+  {
+    "id": 2,
+    "method": "POST",
+    "path": "/v1/auth/guest/register",
+    "auth": "A",
+    "enabled": true,
+    "key": "POST /v1/auth/guest/register"
+  },
+  {
+    "id": 3,
+    "method": "POST",
+    "path": "/v1/auth/challenges",
+    "auth": "B",
+    "enabled": true,
+    "key": "POST /v1/auth/challenges"
+  },
+  {
+    "id": 4,
+    "method": "POST",
+    "path": "/v1/auth/sessions",
+    "auth": "B",
+    "enabled": true,
+    "key": "POST /v1/auth/sessions"
+  },
+  {
+    "id": 5,
+    "method": "PUT",
+    "path": "/v1/me/apple-link",
+    "auth": "C",
+    "enabled": false,
+    "key": "PUT /v1/me/apple-link"
+  },
+  {
+    "id": 6,
+    "method": "DELETE",
+    "path": "/v1/me/apple-link",
+    "auth": "C",
+    "enabled": false,
+    "key": "DELETE /v1/me/apple-link"
+  },
+  {
+    "id": 7,
+    "method": "POST",
+    "path": "/v1/transfers/start",
+    "auth": "D",
+    "enabled": false,
+    "key": "POST /v1/transfers/start"
+  },
+  {
+    "id": 8,
+    "method": "POST",
+    "path": "/v1/transfers/verify",
+    "auth": "D",
+    "enabled": false,
+    "key": "POST /v1/transfers/verify"
+  },
+  {
+    "id": 9,
+    "method": "POST",
+    "path": "/v1/transfers/complete",
+    "auth": "D",
+    "enabled": false,
+    "key": "POST /v1/transfers/complete"
+  },
+  {
+    "id": 10,
+    "method": "POST",
+    "path": "/v1/me/deletion",
+    "auth": "C",
+    "enabled": false,
+    "key": "POST /v1/me/deletion"
+  },
+  {
+    "id": 11,
+    "method": "GET",
+    "path": "/v1/deletions/{id}",
+    "auth": "E",
+    "enabled": false,
+    "key": "GET /v1/deletions/{id}"
+  },
+  {
+    "id": 12,
+    "method": "GET",
+    "path": "/v1/me",
+    "auth": "C",
+    "enabled": true,
+    "key": "GET /v1/me"
+  },
+  {
+    "id": 13,
+    "method": "PATCH",
+    "path": "/v1/me/profile",
+    "auth": "C",
+    "enabled": true,
+    "key": "PATCH /v1/me/profile"
+  },
+  {
+    "id": 14,
+    "method": "POST",
+    "path": "/v1/me/sync",
+    "auth": "C",
+    "enabled": true,
+    "key": "POST /v1/me/sync"
+  },
+  {
+    "id": 15,
+    "method": "GET",
+    "path": "/v1/me/backup",
+    "auth": "C",
+    "enabled": true,
+    "key": "GET /v1/me/backup"
+  },
+  {
+    "id": 16,
+    "method": "GET",
+    "path": "/v1/rankings/current",
+    "auth": "C",
+    "enabled": true,
+    "key": "GET /v1/rankings/current"
+  },
+  {
+    "id": 17,
+    "method": "GET",
+    "path": "/v1/rankings/{id}",
+    "auth": "C",
+    "enabled": true,
+    "key": "GET /v1/rankings/{id}"
+  },
+  {
+    "id": 18,
+    "method": "PUT",
+    "path": "/v1/rankings/{id}/entry",
+    "auth": "C",
+    "enabled": false,
+    "key": "PUT /v1/rankings/{id}/entry"
+  },
+  {
+    "id": 19,
+    "method": "POST",
+    "path": "/v1/rankings/{id}/plays",
+    "auth": "C",
+    "enabled": false,
+    "key": "POST /v1/rankings/{id}/plays"
+  },
+  {
+    "id": 20,
+    "method": "PUT",
+    "path": "/v1/rankings/{id}/plays/{playId}/result",
+    "auth": "C",
+    "enabled": false,
+    "key": "PUT /v1/rankings/{id}/plays/{playId}/result"
+  },
+  {
+    "id": 21,
+    "method": "GET",
+    "path": "/v1/rankings/{id}/leaderboard",
+    "auth": "C",
+    "enabled": false,
+    "key": "GET /v1/rankings/{id}/leaderboard"
+  },
+  {
+    "id": 22,
+    "method": "GET",
+    "path": "/v1/me/ranking-history",
+    "auth": "C",
+    "enabled": false,
+    "key": "GET /v1/me/ranking-history"
+  },
+  {
+    "id": 23,
+    "method": "POST",
+    "path": "/v1/me/purchases",
+    "auth": "C",
+    "enabled": false,
+    "key": "POST /v1/me/purchases"
+  },
+  {
+    "id": 24,
+    "method": "POST",
+    "path": "/v1/me/lux-redemptions",
+    "auth": "C",
+    "enabled": false,
+    "key": "POST /v1/me/lux-redemptions"
+  }
+]
