@@ -23,6 +23,7 @@ export function parsePlayer(raw:string):PlayerData {
     p.schemaVersion=2;
   }if(p && typeof p==='object' && 'settings' in p && p.settings && typeof p.settings==='object' && !('reducedEffects' in p.settings)) Object.assign(p.settings,{reducedEffects:false});validate(p,createPlayer());const result=p as PlayerData;
   if(result.schemaVersion!==C.schemaVersion||!['ja','en'].includes(result.settings.language)||result.rank.lastRewardedRank<1||!result.profile.playerId)throw Error('Unsupported or invalid player data');
+  if(result.achievements.restoredStatistics!==undefined)validate(result.achievements.restoredStatistics,emptyMode(),"player.achievements.restoredStatistics");
   if(result.profile.lastLoginAt!==undefined && (!Number.isSafeInteger(result.profile.lastLoginAt)||result.profile.lastLoginAt<0))throw Error("Invalid login date");
   return result;
 }

@@ -3,6 +3,7 @@
 // The local adapter is the only caller until AWS storage/clock/settlement gates pass.
 const {need,fields,id,int,k,u,data,put,check,retry,hash,operation,iso,uuid}=require('./core.cjs');
 const {guards}=require('./auth.cjs');
+const {reference}=require('./account-refs.cjs');
 const R=require('./ranking.cjs'),Proof=require('./ranking-proof.cjs');
 const infoKey=p=>k('rankings',p.pk,'INFO'),entryKey=(p,id)=>k('rankings',p.pk,'ENTRY#'+id),
  courseKey=(p,d)=>k('rankings',p.pk,'COURSE#'+d),playKey=(p,id)=>k('rankings',p.pk,'PLAY#'+id);
@@ -20,7 +21,7 @@ async function start(db,ctx,tournamentId,op,b,now,loadPack,deliver=null){
   const packDto=()=>deliver?deliver(pack,p):{version:pack.version,contentHash:pack.contentHash,downloadUrl:null,urlExpiresAt:null,inlineJson:pack.raw};
   if(o){const saved=operation(o,fp);need(e.data.activePlayId===saved.playId&&saved.puzzlePack.contentHash===pack.contentHash,'PLAY_INVALIDATED',409);const prior=data(await db.get(playKey(p,saved.playId)));need(prior?.state==='STARTED','PLAY_INVALIDATED',409);return {...saved,puzzlePack:await packDto()};}
   const playId=uuid(),pk=playKey(p,playId),result={playId,entryGeneration:e.data.entryGeneration,stageCount:p.type==='DAILY'?3:10,serverIssuedAt:iso(now),endsAt:iso(p.endsAt),scoringVersion:'score-v1',puzzlePack:{version:pack.version,contentHash:pack.contentHash}};
-  await db.transact([...guards(ctx),check(ik,i),put(ek,e,{...e.data,activePlayId:playId}),put(pk,null,{playerId:ctx.playerId,deviceGeneration:ctx.deviceGeneration,entryGeneration:e.data.entryGeneration,difficulty:e.data.difficulty,issuedAt:now,version:pack.version,contentHash:pack.contentHash,state:'STARTED'}),put(ok,null,{fingerprint:fp,result})]);
+  await db.transact([...guards(ctx),check(ik,i),put(ek,e,{...e.data,activePlayId:playId}),put(pk,null,{playerId:ctx.playerId,deviceGeneration:ctx.deviceGeneration,entryGeneration:e.data.entryGeneration,difficulty:e.data.difficulty,issuedAt:now,version:pack.version,contentHash:pack.contentHash,state:'STARTED'}),put(ok,null,{fingerprint:fp,result}),reference(ctx.playerId,'PLAY',pk)]);
   return {...result,puzzlePack:await packDto()};
  });
 }

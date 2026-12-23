@@ -1,12 +1,13 @@
 import type { PurchaseClient } from '../../services/online/purchaseClient';
 import type { AdClient } from '../../services/online/adClient';
+import type {AccountJournal} from '../../services/online/accountJournal';
 import type { OnlineSession } from '../../services/online/session';
 import { flushStorage } from '../../features/storage/repository';
 import { sound } from "../../features/audio/sound";
 import { playerManager } from '../../features/player/playerManager';
 import type { PlayerSettings } from '../../features/player/playerTypes';
 import './settings.css';
-export function createSettingsScreen(root:HTMLElement,online?:OnlineSession,store?:PurchaseClient,ads?:AdClient):void {
+export function createSettingsScreen(root:HTMLElement,online?:OnlineSession,store?:PurchaseClient,ads?:AdClient,onAccountTransition?:(journal:AccountJournal)=>void):void {
  const panel=document.createElement('section');panel.className='settings-panel';root.append(panel);
  function render(){
  const s=playerManager.get().settings,ja=s.language==='ja';const tr=(j:string,e:string)=>ja?j:e;
@@ -21,7 +22,36 @@ export function createSettingsScreen(root:HTMLElement,online?:OnlineSession,stor
  for(const [enabled,volume,title,sub] of [['bgmEnabled','bgmVolume','BGM',tr('背景音楽','Background music')],['seEnabled','seVolume','SE',tr('効果音','Sound effects')]] as const){const group=document.createElement('div');group.className='settings-audio';audio.append(group);const input=document.createElement('input');input.type='range';input.min='0';input.max='100';input.step='1';input.value=String(Math.round(s[volume]*100));input.disabled=!s[enabled];input.setAttribute('aria-label',title+' '+tr('音量','volume'));toggle(group,enabled,title,sub,on=>{input.disabled=!on;});const line=document.createElement('div');line.className='settings-volume';const output=document.createElement('output');function sync(){output.textContent=input.value+'%';input.style.setProperty('--level',input.value+'%');}input.oninput=sync;input.onchange=()=>{if(!save({[volume]:Number(input.value)/100})){input.value=String(Math.round(playerManager.get().settings[volume]*100));sync();}};sync();line.append(settingsIcon('volume'),input,output);group.append(line);}
  toggle(audio,'vibrationEnabled',tr('振動','Haptics'),tr('操作時の振動','Touch feedback'));
  function pending(parent:HTMLElement,title:string,sub='',icon=''){const el=row(parent,title,sub,icon);const tag=document.createElement('span');tag.className='settings-pending';tag.textContent=tr('準備中','COMING SOON');el.append(tag);}
- const account=section('ACCOUNT');pending(account,tr('アカウント連携','Account Link'),s.language==='ja'?'ゲスト':'GUEST','user');if(store){const b=document.createElement('button');b.className='settings-pending';b.textContent=tr('購入の復元','Restore Purchases');b.onclick=async()=>{b.disabled=true;try{const n=await store.restore();status.textContent=n?tr('購入復元済み','Purchases restored'):tr('復元対象なし','No restorable purchases');}catch{status.textContent=tr('復元を確認できませんでした。','Restore not confirmed.');}finally{b.disabled=false;}};account.append(b);}else pending(account,tr('購入の復元','Restore Purchases'),'','restore');
+ const account=section('ACCOUNT');if(online?.accountEnabled){
+ const line=row(account,tr('Appleアカウント連携','Apple Account Link'),tr('連携状況を確認','Check link status'),'user');
+ const description=line.querySelector('small')!,action=document.createElement('button');action.type='button';action.className='settings-account-button';line.append(action);
+ let state:'LINKED'|'UNLINKED'|'UNLINKING'|null=null;
+ function update(){description.textContent=state==='LINKED'?tr('連携済み','Linked'):state==='UNLINKED'?tr('未連携','Not linked'):state==='UNLINKING'?tr('解除処理中','Unlinking'):tr('連携状況不明','Status unknown');action.textContent=state==='LINKED'?tr('解除','Unlink'):state==='UNLINKED'?tr('連携','Link'):tr('確認','Check');}
+ update();
+ async function perform(work:()=>Promise<'LINKED'|'UNLINKED'|'UNLINKING'>){action.disabled=true;try{state=await work();status.textContent='';}catch(e){state=null;status.textContent=e instanceof Error&&e.message==='APPLE_AUTH_CANCELLED'?tr('認証をキャンセルしました。','Authorization cancelled.'):tr('連携状況を確認できませんでした。再度確認してください。','Link status could not be confirmed. Please check again.');}finally{update();action.disabled=false;}}
+ action.onclick=()=>{
+  if(state==='LINKED'){
+   const dialog=document.createElement('dialog');dialog.className='settings-account-dialog';
+   const message=document.createElement('p');message.textContent=tr('連携を解除すると、このAppleアカウントでのデータ引継ぎができなくなります。解除しますか？','Unlinking disables data transfer using this Apple account. Continue?');
+   const cancel=document.createElement('button');cancel.textContent=tr('キャンセル','Cancel');cancel.onclick=()=>dialog.close();
+   const confirm=document.createElement('button');confirm.textContent=tr('解除する','Unlink');confirm.onclick=()=>{dialog.close();void perform(()=>online.unlinkApple());};
+   dialog.append(message,cancel,confirm);dialog.addEventListener('close',()=>dialog.remove(),{once:true});panel.append(dialog);dialog.showModal();
+  }else if(state==='UNLINKED')void perform(()=>online.linkApple());
+  else void perform(()=>online.readAppleLink());
+ };
+ }else pending(account,tr('アカウント連携','Account Link'),s.language==='ja'?'ゲスト':'GUEST','user');
+ if(store){const b=document.createElement('button');b.className='settings-pending';b.textContent=tr('購入の復元','Restore Purchases');b.onclick=async()=>{b.disabled=true;try{const n=await store.restore();status.textContent=n?tr('購入復元済み','Purchases restored'):tr('復元対象なし','No restorable purchases');}catch{status.textContent=tr('復元を確認できませんでした。','Restore not confirmed.');}finally{b.disabled=false;}};account.append(b);}else pending(account,tr('購入の復元','Restore Purchases'),'','restore');
+ if(online?.accountEnabled&&onAccountTransition){
+  const deletion=row(account,tr('アカウント削除','Delete account'),tr('ゲームデータの削除・復元不可','Permanently delete game data'),'shield');
+  const button=document.createElement('button');button.type='button';button.className='settings-account-button settings-account-danger';button.textContent=tr('削除','Delete');deletion.append(button);
+  button.onclick=()=>{
+   const dialog=document.createElement('dialog');dialog.className='settings-account-dialog';
+   const message=document.createElement('p');message.textContent=tr('アカウント削除を開始します。削除申請後はゲームデータ・保有資産を復元できません。続行しますか？','Start account deletion? Once submitted, game data and assets cannot be restored.');
+   const cancel=document.createElement('button');cancel.type='button';cancel.textContent=tr('キャンセル','Cancel');cancel.onclick=()=>dialog.close();
+   const confirm=document.createElement('button');confirm.type='button';confirm.textContent=tr('削除へ進む','Continue');confirm.onclick=async()=>{confirm.disabled=true;cancel.disabled=true;try{const j=await online.beginDeletion();dialog.close();onAccountTransition(j);}catch(e){const pending=await online.readAccountJournal().catch(()=>null);dialog.close();if(pending)onAccountTransition(pending);else status.textContent=tr('削除処理を開始できませんでした。','Unable to start deletion.')+' ('+(e instanceof Error?e.message:'ERROR')+')';}};
+   dialog.append(message,cancel,confirm);dialog.addEventListener('close',()=>dialog.remove(),{once:true});panel.append(dialog);dialog.showModal();
+  };
+ }
  if(ads){const b=document.createElement('button');b.className='settings-pending';b.textContent=tr('広告プライバシー設定','Ad privacy options');b.onclick=async()=>{b.disabled=true;try{await ads.privacy();status.textContent=tr('広告設定を更新しました。','Ad preferences updated.');}catch{status.textContent=tr('広告設定を確認できませんでした。','Ad preferences unavailable.');}finally{b.disabled=false;}};account.append(b);}
  if(online){
  const sync=section(online.mode==='native'?'AWS DEV / SYNC':'LOCAL DEV / SYNC');const line=document.createElement('p');line.setAttribute('role','status');line.className='settings-status';

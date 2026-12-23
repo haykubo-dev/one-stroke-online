@@ -1,10 +1,10 @@
-import { parseApiReply,type ApiReply } from './apiClient';
+import { parseApiReply,type ApiReply,type ApiRequestOptions } from './apiClient';
 import { native,requireNative,type NativeConfig } from './nativeBridge';
-import { prepareNativeStorage } from './nativeStorage';
+import { prepareNativeStorage,purgeAccountStorage } from './nativeStorage';
 import { flushStorage } from '../../features/storage/repository';
 import { OnlineSession,OnlineError,type Transport } from './session';
 import type { RuntimeConfig } from './environment';
-const codes=new Set(['NATIVE_KEY_MISSING','NATIVE_KEY_UNAVAILABLE','KEYCHAIN_ERROR','NATIVE_CONFIG_INVALID','INVALID_PROOF','NETWORK_ERROR','TIMEOUT','AUTH_FAILED','AUTH_THROTTLED','ACCOUNT_BLOCKED','NATIVE_PROTOCOL_ERROR','NATIVE_STORAGE_FAILED']);
+const codes=new Set(['NATIVE_KEY_MISSING','NATIVE_KEY_UNAVAILABLE','KEYCHAIN_ERROR','NATIVE_CONFIG_INVALID','INVALID_PROOF','NETWORK_ERROR','TIMEOUT','AUTH_FAILED','AUTH_THROTTLED','ACCOUNT_BLOCKED','NATIVE_PROTOCOL_ERROR','NATIVE_STORAGE_FAILED','APPLE_AUTH_CANCELLED','APPLE_AUTH_FAILED','APPLE_AUTH_UNAVAILABLE','ACCOUNT_JOURNAL_INVALID','ACCOUNT_JOURNAL_EXISTS','ACCOUNT_CANNOT_CANCEL','ACCOUNT_COMPLETION_REQUIRED','ACCOUNT_TRANSITION_PENDING','ACCOUNT_KEY_CONFLICT','ACCOUNT_NOT_ENABLED']);
 async function safe<T>(operation:()=>Promise<T>):Promise<T>{
  try{return await operation();}catch(e){
   const x=e as {message?:string;code?:string};
@@ -12,8 +12,14 @@ async function safe<T>(operation:()=>Promise<T>):Promise<T>{
   throw new OnlineError(code);
  }
 }
-function adapter(rankingEnabled:boolean,economyEnabled:boolean,purchaseEnabled:boolean):Transport{
- return {mode:'native',rankingEnabled,economyEnabled,purchaseEnabled,
+function adapter(rankingEnabled:boolean,economyEnabled:boolean,purchaseEnabled:boolean,accountEnabled:boolean):Transport{
+ return {mode:'native',rankingEnabled,economyEnabled,purchaseEnabled,accountEnabled,
+  readAccountJournal:async()=>(await safe(()=>native.readAccountJournal())).journal,
+  beginAccountJournal:async options=>(await safe(()=>native.beginAccountJournal(options))).journal,
+  cancelAccountJournal:async operationId=>{if(!(await safe(()=>native.cancelAccountJournal({operationId}))).ok)throw new OnlineError("ACCOUNT_JOURNAL_INVALID");},
+  finishAccountJournal:async operationId=>{if(!(await safe(()=>native.finishAccountJournal({operationId}))).ok)throw new OnlineError("ACCOUNT_JOURNAL_INVALID");},
+  purgeAccountStorage,
+  authorizeApple:async nonce=>safe(()=>native.appleAuthorize({nonce})),
   downloadRankingPack:async(url,contentHash,objectPath)=>(await safe(()=>native.fetchRankingPack({url,contentHash,objectPath}))).raw,
   competitionClock:async()=>{const {ms}=await safe(()=>native.competitionClock());if(!Number.isSafeInteger(ms)||ms<0)throw new OnlineError('NATIVE_PROTOCOL_ERROR');return ms;},
   async getKey(playerId,allowCreate){
@@ -28,8 +34,8 @@ function adapter(rankingEnabled:boolean,economyEnabled:boolean,purchaseEnabled:b
    await guard();await safe(()=>native.beginAuth({playerId,username}));
    await guard();return (await safe(()=>native.completeAuth({playerId}))).expiresIn;
   },
-  async request<T>(method:'GET'|'POST'|'PATCH'|'PUT',path:string,options?:{body?:unknown;operationId?:string;publicRoute?:boolean}):Promise<ApiReply<T>>{
-   const response=await safe(()=>native.request({method,path,...(options?.body===undefined?{}:{body:JSON.stringify(options.body)}),...(options?.operationId?{operationId:options.operationId}:{})}));
+  async request<T>(method:'GET'|'POST'|'PATCH'|'PUT'|'DELETE',path:string,options?:ApiRequestOptions):Promise<ApiReply<T>>{
+   const response=await safe(()=>native.request({method,path,...(options?.body===undefined?{}:{body:JSON.stringify(options.body)}),...(options?.operationId?{operationId:options.operationId}:{}),...(options?.accountProof?{challengeId:options.accountProof.challengeId,accountSignature:options.accountProof.signature}:{}),...(options?.deletionReceipt?{deletionReceipt:options.deletionReceipt}:{})}));
    if(!Number.isInteger(response.httpStatus)||response.httpStatus<100||response.httpStatus>599||typeof response.body!=='string')throw new OnlineError('NATIVE_PROTOCOL_ERROR');
    return parseApiReply<T>(response.httpStatus,response.body);
   },
@@ -39,8 +45,8 @@ function adapter(rankingEnabled:boolean,economyEnabled:boolean,purchaseEnabled:b
 export async function prepareNativeOnline(config:RuntimeConfig,canNetwork:()=>boolean):Promise<OnlineSession>{
  requireNative();
  if(config.mode!=='aws-dev'||config.transport!=='direct-https')throw Error('NATIVE_ENVIRONMENT_REQUIRED');
- const options:NativeConfig={apiOrigin:config.targetOrigin,poolId:config.poolId,clientId:config.clientId,economyEnabled:config.economyEnabled===true,purchaseEnabled:config.purchaseEnabled===true,...(config.rankingBucket?{rankingBucket:config.rankingBucket}:{})};
+ const options:NativeConfig={apiOrigin:config.targetOrigin,poolId:config.poolId,clientId:config.clientId,economyEnabled:config.economyEnabled===true,purchaseEnabled:config.purchaseEnabled===true,accountEnabled:config.accountEnabled===true,...(config.rankingBucket?{rankingBucket:config.rankingBucket}:{})};
  const result=await safe(()=>native.configure(options));if(result.ok!==true)throw Error('NATIVE_CONFIG_INVALID');
  await prepareNativeStorage([options.apiOrigin,options.poolId,options.clientId].join('|'));
- const online=new OnlineSession(canNetwork,adapter(!!config.rankingBucket,config.economyEnabled===true,config.purchaseEnabled===true));online.verifyLocalIdentity();await flushStorage();return online;
+ const online=new OnlineSession(canNetwork,adapter(!!config.rankingBucket,config.economyEnabled===true,config.purchaseEnabled===true,config.accountEnabled===true));await online.readAccountJournal();online.verifyLocalIdentity();await flushStorage();return online;
 }

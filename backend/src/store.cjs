@@ -29,7 +29,7 @@ class DynamoStore{
  }
  async page(table,pk,prefix,{cursor=null,limit=50}={}){
   need(Number.isInteger(limit)&&limit>0&&limit<=100&&(!cursor||cursor.pk===pk&&cursor.sk.startsWith(prefix)),'INVALID_CURSOR');
-  const r=await this.client.send(new this.sdk.QueryCommand({TableName:this.table({table}),ConsistentRead:true,KeyConditionExpression:'#p=:p AND begins_with(#s,:s)',ExpressionAttributeNames:{'#p':'pk','#s':'sk'},ExpressionAttributeValues:map({':p':pk,':s':prefix}),Limit:limit,...(cursor?{ExclusiveStartKey:map(cursor)}:{})}));
+  const r=await this.client.send(new this.sdk.QueryCommand({TableName:this.table({table}),ConsistentRead:true,KeyConditionExpression:'#p=:p'+(prefix?' AND begins_with(#s,:s)':''),ExpressionAttributeNames:{'#p':'pk',...(prefix?{'#s':'sk'}:{})},ExpressionAttributeValues:map({':p':pk,...(prefix?{':s':prefix}:{})}),Limit:limit,...(cursor?{ExclusiveStartKey:map(cursor)}:{})}));
   return {items:(r.Items||[]).map(unmap),cursor:r.LastEvaluatedKey?unmap(r.LastEvaluatedKey):null};
  }
  async indexPage(index,scope,after,limit=20){

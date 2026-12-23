@@ -3,6 +3,7 @@
 const {DIFFICULTIES,REWARDS}=require('./contract.cjs');
 const {need,fields,id,int,pid,k,u,data,put,check,retry,hash,operation,iso}=require('./core.cjs');
 const {guards}=require('./auth.cjs');
+const {ensureReference}=require('./account-refs.cjs');
 const {parse}=require('./ranking.cjs');
 const infoKey=p=>k('rankings',p.pk,'INFO');
 const courseKey=(p,d)=>k('rankings',p.pk,'COURSE#'+d);
@@ -21,7 +22,7 @@ async function enter(db,ctx,publicId,op,b,now,{maxCourse=null,requirePackReady=f
   if(changed&&maxCourse!==null)need(course.data.activeParticipantCount<maxCourse,'COURSE_CAPACITY',409);
   const entry=changed?{playerId:ctx.playerId,difficulty:b.difficulty,entryGeneration:(previous?.entryGeneration??0)+1,state:'ENTERED',best:null,historyPk:'USER#'+ctx.playerId,historySk:p.pk.split('#')[1]+(p.type==='RANKING'?'-01':'')+'#'+p.pk,enteredAt:iso(now)}:previous;
   const result={difficulty:b.difficulty,entryGeneration:entry.entryGeneration,participantCount:course.data.activeParticipantCount+(changed?1:0),rankedCount:course.data.rankedCount??0,bestScore:entry.best?.score??null,rank:null};
-  const actions=[...guards(ctx),check(ik,info),put(ok,null,{fingerprint:fp,result})];
+  const actions=[...guards(ctx),check(ik,info),put(ok,null,{fingerprint:fp,result}),await ensureReference(db,ctx.playerId,'RANK',ek)];
   if(changed){
    actions.push(put(ek,e,entry),put(ck,course,{...course.data,activeParticipantCount:course.data.activeParticipantCount+1}));
    if(previous){const priorKey=courseKey(p,previous.difficulty),prior=await db.get(priorKey);need(int(data(prior)?.activeParticipantCount)&&prior.data.activeParticipantCount>0,'CORRUPT_COURSE',500);actions.push(put(priorKey,prior,{...prior.data,activeParticipantCount:prior.data.activeParticipantCount-1,rankedCount:Math.max(0,(prior.data.rankedCount??(previous.best?1:0))-(previous.best?1:0))}));}
@@ -43,7 +44,7 @@ async function distribute(db,publicId,playerId,now){
   if(data(a)?.accountState!=='ACTIVE'){
    // Never issue rewards to removed/frozen accounts. Only skip explicitly deleted
    // identities; temporary other states require operator review.
-   need(!a||a.data.accountState==='DELETED','ACCOUNT_INACTIVE',403);
+   need(!a||['DELETED','DELETING'].includes(a.data.accountState),'ACCOUNT_INACTIVE',403);
    if(e.rewardState==='GRANTED')return {skipped:true,previouslyGranted:true};
    if(e.rewardState!=='SKIPPED_INACTIVE')await db.transact([check(ak,a),check(ik,info),check(fk,freeze),put(ek,entry,{...e,rewardState:'SKIPPED_INACTIVE'})]);
    return {skipped:true};

@@ -2,6 +2,7 @@
 // Only an injected trusted verifier may supply transaction facts. Never accept client amounts.
 const {need,fields,id,int,k,u,data,put,check,retry,hash,iso}=require('./core.cjs');
 const {guards}=require('./auth.cjs');
+const {ensureReference,purchaseTokenKey}=require('./account-refs.cjs');
 const PRODUCTS=Object.freeze(Object.fromEntries(Object.entries(require('./contract.cjs').PRODUCTS).map(([id,p])=>[id,p.lux])));
 const ownerKey=tx=>k('users','PURCHASE#APPLE#'+tx,'OWNER');
 const txnId=x=>typeof x==='string'&&/^\d{1,32}$/.test(x);
@@ -40,9 +41,9 @@ async function purchase(db,ctx,op,b,now,verifier){
   const [o,w,e,t,l]=await Promise.all([ok,wk,ek,tk,lk].map(key=>db.get(key)));
   const latest=facts(await verifier.latest(proof.transactionId));match(proof,latest);
   if(t)need(data(t).fingerprint===fp,'IDEMPOTENCY_CONFLICT',409);
-  const prev=data(o);if(prev){match(prev,latest);need(!prev.playerId||prev.playerId===p,'PURCHASE_OWNER_MISMATCH',403);need(latest.signedDate>=prev.signedDate&&(latest.signedDate!==prev.signedDate||latest.revoked===prev.revoked),'APPLE_STATE_STALE',503);}
+  const prev=data(o);if(prev){need(!prev.retired,'PURCHASE_OWNER_MISMATCH',403);match(prev,latest);need(!prev.playerId||prev.playerId===p,'PURCHASE_OWNER_MISMATCH',403);need(latest.signedDate>=prev.signedDate&&(latest.signedDate!==prev.signedDate||latest.revoked===prev.revoked),'APPLE_STATE_STALE',503);}
   need(!latest.revoked&&(!prev?.granted||!prev.revoked),'PURCHASE_REVOKED',409);
-  const {wallet,ent}=stateRows(w,e),actions=guards(ctx),amount=PRODUCTS[latest.productId];
+  const {wallet,ent}=stateRows(w,e),actions=[...guards(ctx),await ensureReference(db,p,'PURCHASE',ok)],amount=PRODUCTS[latest.productId];
   if(!prev?.granted){
    if(amount){need(!l&&int(wallet.luxBalance+amount),'LEDGER_INCONSISTENT',500);wallet.luxBalance+=amount;wallet.version++;actions.push(put(wk,w,wallet),check(ek,e),put(lk,null,{transactionId:latest.transactionId,state:'ACTIVE',remaining:amount,issuedAt:latest.purchaseDate}));}
    else{setAd(ent,latest.transactionId,true);actions.push(put(ek,e,ent),check(wk,w));}
@@ -52,7 +53,7 @@ async function purchase(db,ctx,op,b,now,verifier){
   await db.transact(actions);return response(latest,wallet,ent);
  });
 }
-async function notification(db,n,verifier,now){
+async function notification(db,n,verifier,now,{indexedAccounts=false}={}){
  need(n&&uuid(n.notificationUUID)&&typeof n.notificationType==='string','INVALID_APPLE_NOTIFICATION',403);
  const nk=k('users','APPLE_NOTIFICATION#'+n.notificationUUID.toLowerCase(),'EVENT');
  const changing=['REFUND','REFUND_REVERSED','REVOKE'].includes(n.notificationType);
@@ -62,15 +63,36 @@ async function notification(db,n,verifier,now){
   if(!changing){await db.transact([put(nk,null,{...marker,disposition:['TEST','REFUND_DECLINED'].includes(n.notificationType)?'NO_ASSET_CHANGE':'MANUAL_REVIEW'})]);return;}
   const proof=facts(await verifier.transaction(n.signedTransaction));const ok=ownerKey(proof.transactionId),o=await db.get(ok),prev=data(o);
   const latest=facts(await verifier.latest(proof.transactionId));match(proof,latest);
+  if(prev?.retired){
+   need(prev.transactionId===latest.transactionId&&prev.originalTransactionId===latest.originalTransactionId&&prev.productId===latest.productId&&prev.purchaseDate===latest.purchaseDate,'APPLE_TRANSACTION_MISMATCH',403);
+   need(latest.signedDate>=prev.signedDate&&(latest.signedDate!==prev.signedDate||latest.revoked===prev.revoked),'APPLE_STATE_STALE',503);
+   await db.transact([put(ok,o,{...prev,signedDate:latest.signedDate,revoked:latest.revoked,updatedAt:iso(now)}),put(nk,null,{...marker,transactionId:latest.transactionId,disposition:'RETIRED_ACCOUNT'})]);return;
+  }
   if(prev){match(prev,latest);need(latest.signedDate>=prev.signedDate&&(latest.signedDate!==prev.signedDate||latest.revoked===prev.revoked),'APPLE_STATE_STALE',503);}
-  const next={...latest,playerId:prev?.playerId??null,granted:prev?.granted??false,recovered:prev?.recovered??0,updatedAt:iso(now)};
+  // After the maintenance/index gate, a late notification cannot retain a player
+  // token on a new unowned row or recreate a deleted account.
+  let owner=prev?.playerId??null,ownerAuth=null,tokenKey=null,tokenRow=null;
+  if(indexedAccounts){
+   tokenKey=purchaseTokenKey(latest.appAccountToken);tokenRow=await db.get(tokenKey);
+   if(tokenRow){
+    owner=data(tokenRow).playerId;need(typeof owner==='string'&&(!prev?.playerId||prev.playerId===owner),'APPLE_ACCOUNT_REVIEW',503);
+    ownerAuth=await db.get(u(owner,'AUTH'));need(data(ownerAuth)?.appAccountToken?.toLowerCase()===latest.appAccountToken,'APPLE_ACCOUNT_REVIEW',503);
+    need(['ACTIVE','DELETING'].includes(data(ownerAuth).accountState),'APPLE_ACCOUNT_REVIEW',503);
+   }else need(!prev?.playerId,'APPLE_ACCOUNT_REVIEW',503);
+   if(!tokenRow||data(ownerAuth).accountState==='DELETING'){
+    const {appAccountToken:ignored,...facts}=latest;
+    await db.transact([check(tokenKey,tokenRow),...(ownerAuth?[check(u(owner,'AUTH'),ownerAuth)]:[]),put(ok,o,{...facts,retired:true,granted:prev?.granted??false,retiredAt:iso(now)}),put(nk,null,{...marker,transactionId:latest.transactionId,disposition:'RETIRED_ACCOUNT'})]);return;
+   }
+  }
+  const next={...latest,playerId:owner,granted:prev?.granted??false,recovered:prev?.recovered??0,updatedAt:iso(now)};
   const actions=[put(ok,o,next),put(nk,null,{...marker,transactionId:latest.transactionId,disposition:'RECONCILED'})];
+  if(indexedAccounts)actions.push(check(tokenKey,tokenRow),check(u(owner,'AUTH'),ownerAuth),await ensureReference(db,owner,'PURCHASE',ok));
   if(prev?.granted&&prev.revoked!==latest.revoked){
    const p=prev.playerId,ak=u(p,'AUTH'),wk=u(p,'WALLET'),ek=u(p,'ENTITLEMENTS'),lk=u(p,'LUX_LOT#APPLE#'+latest.transactionId);
    const [a,w,e,l]=await Promise.all([ak,wk,ek,lk].map(key=>db.get(key)));
    // A deleted/non-active user must never be re-created by a late store event.
    need(data(a)?.accountState==='ACTIVE'&&data(a)?.appAccountToken?.toLowerCase()===latest.appAccountToken,'APPLE_ACCOUNT_REVIEW',503);
-   const {wallet,ent}=stateRows(w,e);actions.push(check(ak,a));
+   const {wallet,ent}=stateRows(w,e);if(indexedAccounts)need(a?.version===ownerAuth?.version,'CAS_CONFLICT',409);else actions.push(check(ak,a));
    const amount=PRODUCTS[latest.productId];
    if(amount){
     const lot=data(l);need(lot&&lot.transactionId===latest.transactionId&&int(lot.remaining,amount)&&int(next.recovered,amount),'LEDGER_INCONSISTENT',500);

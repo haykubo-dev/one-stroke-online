@@ -74,3 +74,13 @@ test('API No23 default closed, requires bound authentication and idempotency whe
  assert.equal((await h({...event,requestContext:{authorizer:{jwt:{claims:{...claims,origin_jti:'unbound'}}}}})).statusCode,403);
  assert.equal((await h(event)).statusCode,200);assert.equal((await h(event)).statusCode,200);assert.equal((await e.wallet()).luxBalance,120);
 });
+
+test('indexed notification binds an ungranted purchase to the account and late deleted-account notification stores no token',async()=>{
+ const e=await setup(),{purchaseTokenKey,refKey}=require('../src/account-refs.cjs');
+ await e.db.transact([put(purchaseTokenKey(token),null,{playerId:player})]);
+ const send=()=>notification(e.db,{notificationUUID:crypto.randomUUID(),notificationType:'REFUND_REVERSED',signedTransaction:'a.b.c'},e.verifier,now,{indexedAccounts:true});
+ await send();const row=data(await e.db.get(ownerKey('10001')));assert.equal(row.playerId,player);assert.equal(row.granted,false);assert.ok(await e.db.get(refKey(player,'PURCHASE',ownerKey('10001'))));assert.equal((await e.wallet()).luxBalance,20);
+ await e.buy();assert.equal((await e.wallet()).luxBalance,120);
+ const ak=u(player,'AUTH'),a=await e.db.get(ak);await e.db.transact([put(ak,a,{...data(a),accountState:'DELETING'})]);e.set(tx('10002'));
+ await send();const retired=data(await e.db.get(ownerKey('10002')));assert.equal(retired.retired,true);assert(!('playerId' in retired));assert(!('appAccountToken' in retired));assert.equal(retired.granted,false);
+});

@@ -1,3 +1,5 @@
+import type {AccountJournal} from "./services/online/accountJournal";
+import {createAccountTransitionScreen} from "./screens/account/AccountTransitionScreen";
 import type { OnlineSession } from "./services/online/session";
 import { runtimeConfig } from "./services/online/runtime";
 import { createOnlineRankingScreen } from "./screens/ranking/OnlineRankingScreen";
@@ -47,6 +49,7 @@ import {
   refreshCatalog,
   challengeStages,
   currentSeason,
+  seasons,classicStagesForSeason,
 } from "./features/puzzle/puzzleCatalog";
 
 import { loadPuzzle } from "./services/puzzleLoader";
@@ -73,6 +76,7 @@ async function main(skipPoC = false): Promise<void> {
     return;
   }
   let playing = false;
+  let accountFlow=false;
   let online: OnlineSession | undefined;
   let ads: import("./services/online/adClient").AdClient | undefined;
   let store: import("./services/online/purchaseClient").PurchaseClient | undefined;
@@ -89,6 +93,15 @@ async function main(skipPoC = false): Promise<void> {
     section.append(message);app!.append(section);
   };
   window.addEventListener("oso-storage-failed", storageFailed);
+  function showAccountFlow(journal:AccountJournal){
+    if(!online)return;
+    accountFlow=true;playing=false;navigation++;
+    createAccountTransitionScreen(app!,online,journal,async()=>{
+      await refreshCatalog();
+      return {classic:new Set(seasons.flatMap(classicStagesForSeason).filter(s=>!!s.file).map(s=>s.id)),challenge:new Set(["VECTOR","SEQUENCE","ACCESS","PORTAL","NEXUS"].flatMap(challengeStages).filter(s=>!!s.file).map(s=>s.id))};
+    },()=>window.location.reload());
+  }
+
   if (import.meta.env.MODE === "aws-dev" && runtimeConfig.mode === "aws-dev") {
     if (import.meta.env.DEV || runtimeConfig.transport !== "direct-https") {
       app.textContent = "AWS DEV はiOS実機用です。Windowsでは npm run dev:local を使用してください。";
@@ -97,6 +110,7 @@ async function main(skipPoC = false): Promise<void> {
     try {
       const {prepareNativeOnline} = await import("./services/online/nativeSession");
       online = await prepareNativeOnline(runtimeConfig, () => !playing && !document.hidden && storageHealthy());
+      const journal=await online.readAccountJournal();if(journal){showAccountFlow(journal);return;}
       if(online.purchaseEnabled){const {PurchaseClient}=await import("./services/online/purchaseClient");store=new PurchaseClient(online);}
       if(runtimeConfig.adsEnabled){const {AdClient}=await import("./services/online/adClient");ads=new AdClient(online,()=>!store?.busy&&!online?.status().busy,()=>!!app.querySelector(".main-home")&&!playing);}
       const presentation=()=>{app.inert=!!store?.busy||!!ads?.busy;};
@@ -117,9 +131,9 @@ async function main(skipPoC = false): Promise<void> {
   }
   sound.init();
 
-  const maybeSync = () => { if (online?.ready && !playing && !store?.busy && !ads?.busy) void (async()=>{
+  const maybeSync = () => { if (online?.ready && !accountFlow && !online.hasPendingAccount && !playing && !store?.busy && !ads?.busy) void (async()=>{
     if(store)try{await store.recover();}catch{/* StoreKit retains unfinished transactions; explicit retry in SHOP. */}
-    if(!playing)await online?.sync();
+    if(!playing&&!accountFlow&&!online?.hasPendingAccount)await online?.sync();
   })().catch(()=>{}); };
   if(store)void store.listen(maybeSync).catch(()=>{});
   window.addEventListener("online", maybeSync);
@@ -129,6 +143,7 @@ async function main(skipPoC = false): Promise<void> {
     page: MenuPage,
     recordMode?: "CLASSIC" | "CHALLENGE" | "RANKING",
   ): void {
+    if(accountFlow||online?.hasPendingAccount)return;
     playing = false;
     sound.setTrack("lounge");
     if (page === "home") {
@@ -142,7 +157,7 @@ async function main(skipPoC = false): Promise<void> {
     if (page === "profile") createProfileScreen(root, online);
     else if (page === "records") createRecordsScreen(root, recordMode, online?.rankingEnabled ? ()=>navigate("records","RANKING") : online ? ()=>window.alert("ランキング履歴は準備中です。") : undefined);
     else if (page === "shop") createShopScreen(root,online,store,ads);
-    else if (page === "settings") createSettingsScreen(root, online,store,ads);
+    else if (page === "settings") createSettingsScreen(root, online,store,ads,showAccountFlow);
     app!.replaceChildren(root);
     mountHeader(
       root,
@@ -154,6 +169,7 @@ async function main(skipPoC = false): Promise<void> {
   }
 
   function showHome(): void {
+    if(accountFlow||online?.hasPendingAccount)return;
     playing = false;
     sound.setTrack("lounge");
     navigation++;
@@ -497,7 +513,7 @@ async function main(skipPoC = false): Promise<void> {
   async function start() {
     try {
       if (online ? !online.ready : playerManager.get().profile.playerName === null) {
-        createRegisterScreen(app!, showHome, online ? {register:(name,icon)=>online!.register(name,icon),pending:()=>online!.pending,mode:online.mode} : undefined);
+        createRegisterScreen(app!, showHome, online ? {register:(name,icon)=>online!.register(name,icon),pending:()=>online!.pending,mode:online.mode,canTransfer:()=>online!.canTransfer,transfer:async()=>{try{const j=await online!.beginTransfer();showAccountFlow(j);}catch(e){const pending=await online!.readAccountJournal();if(pending)showAccountFlow(pending);else throw e;}}} : undefined);
         return;
       }
       playerManager.markLogin();

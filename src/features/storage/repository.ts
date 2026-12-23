@@ -66,3 +66,9 @@ export const storage={
 export function newId():string { if(typeof crypto.randomUUID==='function') return crypto.randomUUID(); const b=crypto.getRandomValues(new Uint8Array(16)); b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`; }
 export function exportData(){return {version:1,entries:Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]))};}
 export function replaceData(entries:Record<string,string|null>){if(scoped)throw Error('Online data cannot be replaced by preview import');const old=exportData().entries;try{for(const k of keys){const v=entries[k];if(v==null)storage.removeItem(k);else storage.setItem(k,v);}}catch(e){for(const k of keys){const v=old[k];if(v==null)storage.removeItem(k);else storage.setItem(k,v);}throw e;}}
+
+// Account transition only, under the native journal; atomically remove all scoped rows.
+export function clearNativeScope():void{
+ if(!nativeCommit||!scoped)throw Error('NATIVE_STORAGE_REQUIRED');
+ atomic(()=>{for(const key of Object.keys(draft!))delete draft![key];});
+}

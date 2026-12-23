@@ -19,7 +19,7 @@ function stages(records:StageRecord[]):Stage[]{
 }
 export function snapshot(p:PlayerData,classic:StageRecord[],challenge:StageRecord[]):Snapshot{
  const modes=[p.achievements.modes.CLASSIC,p.achievements.modes.CHALLENGE];
- const sum=(key:'totalClears'|'firstClears'|'noHintClears'|'noUndoClears'|'perfectClears')=>modes.reduce((n,x)=>n+x[key],0);
+ const sum=(key:'totalClears'|'firstClears'|'noHintClears'|'noUndoClears'|'perfectClears')=>modes.reduce((n,x)=>n+x[key],p.achievements.restoredStatistics?.[key]??0);
  return {status:{exp:p.rank.totalExp,rank:getRankInfo(p.rank.totalExp).rank,stamina:p.resources.stamina,staminaRecoveredAt:new Date(p.resources.nextRecoveryAt===null?p.profile.createdAt:p.resources.nextRecoveryAt-PLAYER_CONFIG.recoveryMs).toISOString()},freeInventory:{HINT:p.resources.hintCount,UNDO:p.resources.undoCount},playStatistics:{totalClears:sum('totalClears'),firstClears:sum('firstClears'),noHintClears:sum('noHintClears'),noUndoClears:sum('noUndoClears'),perfectClears:sum('perfectClears')},classicProgress:stages(classic),challengeProgress:stages(challenge)};
 }
 export function differences(current:Snapshot,base:Snapshot|null):SyncChanges{

@@ -2,6 +2,7 @@
 const {need,k,u,data,int,pid,iso,put,uuid,sec}=require('./core.cjs');
 const {DIFFICULTIES,REWARDS}=require('./contract.cjs');
 const R=require('./ranking.cjs'),P=require('./ranking-play.cjs'),C=require('./competition.cjs');
+const {guards}=require('./auth.cjs');
 const CAP=500; // DEV safety fence, per course; remove only after load/settlement UAT.
 const exp={DAILY:[10,15,20,30],RANKING:[40,60,80,120]};
 const ik=p=>k('rankings',p.pk,'INFO'),ck=(p,d)=>k('rankings',p.pk,'COURSE#'+d);
@@ -14,9 +15,9 @@ async function cursorDecode(db,player,raw,scope,pattern,now){
  const x=data(await db.get(k('rankings','CURSOR#'+player,raw)));
  need(x?.scope===scope&&typeof x.after==='string'&&pattern.test(x.after)&&x.expiresAt>sec(now),'INVALID_CURSOR');return x.after;
 }
-async function cursorEncode(db,player,scope,after,now){
+async function cursorEncode(db,player,scope,after,now,ctx=null){
  const token=uuid();
- await db.transact([put(k('rankings','CURSOR#'+player,token),null,{scope,after,expiresAt:sec(now)+900})]);return token;
+ await db.transact([...(ctx?guards(ctx):[]),put(k('rankings','CURSOR#'+player,token),null,{scope,after,expiresAt:sec(now)+900})]);return token;
 }
 function query(q,keys){q=q??{};need(Object.keys(q).every(x=>['limit','cursor',...keys].includes(x)));const n=q.limit===undefined?20:Number(q.limit);need(int(n,50)&&n>0&&String(n)===(q.limit??'20'));return {...q,limit:n};}
 async function entry(db,ctx,p,i){
@@ -45,7 +46,7 @@ async function board(db,ctx,p,q,now){
   rows.push({rank,playerName:profile.playerName,iconId:profile.iconId,score:e.best.score});
  }
  const mine=await entry(db,ctx,p,i),last=page.items.at(-1);
- return {difficulty:q.difficulty,participantCount:c.activeParticipantCount,rankedCount:c.rankedCount,rankStatus:i.state==='CLOSED'?'FINAL':i.state==='SETTLING'?'SETTLING':'PROVISIONAL',leaderboard:rows,myEntry:mine?.difficulty===q.difficulty?mine:null,nextCursor:page.hasMore&&last?await cursorEncode(db,ctx.playerId,scope,last.rankingOrderKey,now):null};
+ return {difficulty:q.difficulty,participantCount:c.activeParticipantCount,rankedCount:c.rankedCount,rankStatus:i.state==='CLOSED'?'FINAL':i.state==='SETTLING'?'SETTLING':'PROVISIONAL',leaderboard:rows,myEntry:mine?.difficulty===q.difficulty?mine:null,nextCursor:page.hasMore&&last?await cursorEncode(db,ctx.playerId,scope,last.rankingOrderKey,now,ctx):null};
 }
 async function history(db,ctx,q,now){
  q=query(q,['type']);need(!q.type||['DAILY','RANKING'].includes(q.type));
@@ -59,7 +60,7 @@ async function history(db,ctx,q,now){
   const c=data(await db.get(ck(p,e.difficulty))),j=DIFFICULTIES.indexOf(e.difficulty);
   records.push({tournamentId:p.tournamentId,type:p.type,difficulty:e.difficulty,rank:e.finalizedRank,participantCount:c.activeParticipantCount,rankedCount:c.rankedCount,score:e.best.score,bestTimeMs:e.best.elapsedMs,retryCount:e.best.retry,hintCount:e.best.hint,undoCount:e.best.undo,rewardGranted:e.rewardState==='GRANTED',rewards:{exp:e.rewardState==='GRANTED'?exp[p.type][j]:0,hints:e.rewardState==='GRANTED'&&p.type==='RANKING'?j+1:0,lux:e.rewardState==='GRANTED'?(REWARDS[p.type][e.difficulty][e.finalizedRank-1]??0):0}});
  }
- const last=page.items.at(-1);return {records,nextCursor:page.hasMore&&last?await cursorEncode(db,ctx.playerId,binding,last.historySk,now):null};
+ const last=page.items.at(-1);return {records,nextCursor:page.hasMore&&last?await cursorEncode(db,ctx.playerId,binding,last.historySk,now,ctx):null};
 }
 function createCloudCompetition(db,packs){
  return {async handle(route,ctx,params,q,body,op,now,acceptedAt){

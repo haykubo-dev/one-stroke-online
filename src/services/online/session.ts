@@ -1,7 +1,7 @@
-import { type ApiReply,type GuestRegistration,type GuestChallenge,type Profile,type Session,type SyncResult,type RedemptionResult,type Reward } from './apiClient';
-import { atomic,isLocalScope,newId,storage,flushStorage,storageHealthy } from '../../features/storage/repository';
+import { type ApiRequestOptions,type ApiReply,type GuestRegistration,type GuestChallenge,type Profile,type Session,type SyncResult,type RedemptionResult,type Reward } from './apiClient';
+import { atomic,isLocalScope,newId,storage,flushStorage,storageHealthy,clearNativeScope } from '../../features/storage/repository';
 import { playerManager } from '../../features/player/playerManager';
-import { savePlayer } from '../../features/player/playerStorage';
+import { savePlayer,createPlayer,parsePlayer } from '../../features/player/playerStorage';
 import { loadProgress } from '../../features/puzzle/progressStorage';
 import { loadProgress as loadChallenge } from '../../features/puzzle/challengeProgress';
 import { mergeOfficial,validateWallet,validatePaid,validateRewards,applyReceipts,pendingReceipts,acknowledgeReceipts,outstandingConsumption,readAssets,REDEMPTION_KEY } from '../../features/player/officialAssets';
@@ -10,16 +10,28 @@ import { grantResource } from '../../features/player/resourceManager';
 import { itemOffers } from '../../features/shop/shopCatalog';
 import { AD_CONFIG_KEY,isAdConfig } from './adPolicy';
 import type { SigningKey } from './signingKey';
+import { AccountClient } from './accountClient';
+import {validateAccountJournal,type AccountJournal,type DeletionJournal,type TransferJournal} from './accountJournal';
+import {restoreBackup,type BackupReply} from './accountRestore';
+import {PLAYER_CONFIG} from '../../features/player/playerConfig';
 export type Transport={
  mode:'local'|'native';
  rankingEnabled?:boolean;
  economyEnabled?:boolean;
  purchaseEnabled?:boolean;
+ accountEnabled?:boolean;
+ readAccountJournal?:()=>Promise<AccountJournal|null>;
+ beginAccountJournal?:(options:{kind:'transfer'|'deletion';keyId:string;playerId?:string})=>Promise<AccountJournal>;
+ cancelAccountJournal?:(operationId:string)=>Promise<void>;
+ finishAccountJournal?:(operationId:string)=>Promise<void>;
+ purgeAccountStorage?:()=>Promise<void>;
+
+ authorizeApple?:(nonce:string)=>Promise<{identityToken:string;authorizationCode:string}>;
  downloadRankingPack?:(url:string,contentHash:string,objectPath:string)=>Promise<string>;
  competitionClock?:()=>Promise<number>;
  getKey:(id:string,allowCreate:boolean)=>Promise<SigningKey>;
  login:(id:string,username:string,signer:SigningKey,guard:()=>Promise<void>)=>Promise<number>;
- request:<T>(method:'GET'|'POST'|'PATCH'|'PUT',path:string,options?:{body?:unknown;operationId?:string;publicRoute?:boolean})=>Promise<ApiReply<T>>;
+ request:<T>(method:'GET'|'POST'|'PATCH'|'PUT'|'DELETE',path:string,options?:ApiRequestOptions)=>Promise<ApiReply<T>>;
  invalidate:()=>Promise<void>;
 };
 function randomPlayerId():string{
@@ -30,7 +42,7 @@ import { due,makeOutbox,snapshot,type Outbox,type Snapshot } from './syncModel';
 
 const STATE='online_state_v1';
 const AUTO_INTERVAL=15*60*1000,OFFICIAL_INTERVAL=30*60*1000;
-type Registration={playerId:string;installationId:string;name:string;icon:string;operationId:string;keyReady:boolean;proof?:{registrationId:string;signature:string};result?:GuestRegistration};
+type Registration={playerId:string;keyId?:string;installationId:string;name:string;icon:string;operationId:string;keyReady:boolean;proof?:{registrationId:string;signature:string};result?:GuestRegistration};
 type Meta={version:1;registration:Registration|null;ready:boolean;syncVersion:number;lastSyncedAt:string|null;lastAuto:number|null;lastOfficial:number|null;ack:Snapshot|null;outbox:Outbox|null;conflict:boolean;blocked:boolean;pendingRewards:number;paidPending:boolean};
 const initial=():Meta=>({version:1,registration:null,ready:false,syncVersion:0,lastSyncedAt:null,lastAuto:null,lastOfficial:null,ack:null,outbox:null,conflict:false,blocked:false,pendingRewards:0,paidPending:false});
 const validId=(v:unknown):v is string=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(v);
@@ -47,7 +59,7 @@ function unwrap<T>(r:ApiReply<T>):T{
 function read():Meta{
  const raw=storage.getItem(STATE);if(raw===null)return initial();
  const m=JSON.parse(raw) as Meta;
- if(m.version!==1||!count(m.syncVersion)||typeof m.ready!=='boolean'||typeof m.blocked!=='boolean'||typeof m.conflict!=='boolean'||(m.ready&&(!m.registration?.result||!playerId(m.registration.playerId)||m.registration.result.playerId!==m.registration.playerId))||(m.outbox&&m.outbox.payload.baseSyncVersion!==m.syncVersion))throw new OnlineError('LOCAL_STATE_INVALID');
+ if(m.version!==1||!count(m.syncVersion)||typeof m.ready!=='boolean'||typeof m.blocked!=='boolean'||typeof m.conflict!=='boolean'||(m.ready&&(!m.registration?.result||!playerId(m.registration.playerId)||m.registration.result.playerId!==m.registration.playerId))||(m.registration?.keyId!==undefined&&!playerId(m.registration.keyId))||(m.outbox&&m.outbox.payload.baseSyncVersion!==m.syncVersion))throw new OnlineError('LOCAL_STATE_INVALID');
  return m;
 }
 function write(m:Meta):void{storage.setItem(STATE,JSON.stringify(m));}
@@ -96,6 +108,12 @@ export class OnlineSession {
  private transport:Transport;
  get mode(){return this.transport.mode;}
  get economyEnabled(){return this.mode==='local'||this.transport.economyEnabled===true;}
+ get accountEnabled(){return this.mode==='native'&&this.transport.accountEnabled===true&&!!this.transport.authorizeApple&&!!this.transport.beginAccountJournal&&!!this.transport.finishAccountJournal;}
+ private journal:AccountJournal|null=null;
+ private accountWork=false;
+ get hasPendingAccount(){return this.journal!==null;}
+ get canTransfer(){return this.accountEnabled&&!this.ready&&!this.pending&&!this.hasPendingAccount;}
+ async readAccountJournal(){this.journal=validateAccountJournal(this.transport.readAccountJournal?await this.transport.readAccountJournal():null);return this.journal;}
  get purchaseEnabled(){return this.mode==='native'&&this.transport.purchaseEnabled===true;}
  get redemptionPending(){return pendingRedemption();}
  get rankingEnabled(){return this.mode==='local'||this.transport.rankingEnabled===true;}
@@ -118,11 +136,12 @@ export class OnlineSession {
   return {ready:m.ready,blocked:m.blocked,busy:this.busy,dirty,conflict:m.conflict,version:m.syncVersion,lastSyncedAt:m.lastSyncedAt,message:this.message,pendingRewards:pendingReceipts().length,paidPending:outstandingConsumption().length>0};
  }
  private capture(){return snapshot(playerManager.get(),loadProgress(),loadChallenge());}
- private ensureAllowed(){if(!storageHealthy())throw new OnlineError('NATIVE_STORAGE_FAILED');if(!this.canNetwork()||!navigator.onLine)throw new OnlineError('NETWORK_DEFERRED');if(read().blocked)throw new OnlineError('ACCOUNT_BLOCKED');}
- private async call<T>(method:'GET'|'POST'|'PATCH'|'PUT',path:string,options?:{body?:unknown;operationId?:string;publicRoute?:boolean}):Promise<T>{
+ private ensureAllowed(){if(!storageHealthy())throw new OnlineError('NATIVE_STORAGE_FAILED');if(!this.canNetwork()||!navigator.onLine)throw new OnlineError('NETWORK_DEFERRED');if(read().blocked&&!this.accountWork)throw new OnlineError('ACCOUNT_BLOCKED');if(this.hasPendingAccount&&!this.accountWork)throw new OnlineError('ACCOUNT_TRANSITION_PENDING');}
+ private async call<T>(method:'GET'|'POST'|'PATCH'|'PUT'|'DELETE',path:string,options?:ApiRequestOptions):Promise<T>{
   await flushStorage();this.ensureAllowed();return unwrap(await this.transport.request<T>(method,path,options));
  }
  private async run<T>(fn:()=>Promise<T>):Promise<T>{
+  if(this.hasPendingAccount)throw new OnlineError('ACCOUNT_TRANSITION_PENDING');
   if(this.busy)throw new OnlineError('BUSY');this.busy=true;this.message='CONNECTING';this.notify();
   try{const value=await fn();await flushStorage();return value;}
   catch(e){
@@ -164,20 +183,22 @@ export class OnlineSession {
   });
  }
  private async authenticate():Promise<void>{
-  if(Date.now()<this.tokenUntil-30000)return;
-  this.tokenUntil=0;const r=read().registration;
-  if(!r?.result)throw new OnlineError('REGISTRATION_REQUIRED');
-  await flushStorage();
-  this.key??=await this.transport.getKey(r.playerId,false);
+  const r=read().registration;if(!r?.result)throw new OnlineError('REGISTRATION_REQUIRED');
+  return this.authenticateIdentity(r.keyId??r.playerId,r.result.authUsername,r.result.deviceGeneration);
+ }
+ private async authenticateIdentity(keyId:string,username:string,generation:number):Promise<void>{
+  if(Date.now()<this.tokenUntil-30000&&this.key)return;
+  this.tokenUntil=0;await flushStorage();
+  this.key=await this.transport.getKey(keyId,false);
   const guard=async()=>{await flushStorage();this.ensureAllowed();};
   await guard();
-  const expiresIn=await this.transport.login(r.playerId,r.result.authUsername,this.key,guard);
+  const expiresIn=await this.transport.login(keyId,username,this.key,guard);
   requireValue(expiresIn,count(expiresIn)&&expiresIn>0&&expiresIn<=3600);
   try{
    const bind=await this.call<{challengeId:string;signingPayload:string;purpose:string}>('POST','/v1/auth/challenges',{body:{purpose:'SESSION_BIND'}});
    requireValue(bind,validId(bind.challengeId)&&typeof bind.signingPayload==='string'&&bind.purpose==='SESSION_BIND');
-   const s=await this.call<Session>('POST','/v1/auth/sessions',{body:{challengeId:bind.challengeId,signature:await this.key.sign(bind.signingPayload)}});
-   requireValue(s,validId(s.sessionId)&&s.deviceGeneration===r.result.deviceGeneration&&iso(s.expiresAt));
+   const session=await this.call<Session>('POST','/v1/auth/sessions',{body:{challengeId:bind.challengeId,signature:await this.key.sign(bind.signingPayload)}});
+   requireValue(session,validId(session.sessionId)&&session.deviceGeneration===generation&&iso(session.expiresAt));
    this.tokenUntil=Date.now()+expiresIn*1000;
   }catch(e){this.tokenUntil=0;await this.transport.invalidate();throw e;}
  }
@@ -186,6 +207,7 @@ export class OnlineSession {
   const p=validateProfile(await this.call<Profile>('GET','/v1/me'),m.registration!.playerId);applyProfile(p);
  }
  async sync(manual=false):Promise<void>{
+  if(this.hasPendingAccount){if(manual)throw new OnlineError("ACCOUNT_TRANSITION_PENDING");return;}
   if(this.busy){if(manual)throw new OnlineError('BUSY');return;}
   if(!this.ready||this.blocked||!this.canNetwork()||!navigator.onLine){if(manual)throw new OnlineError('NETWORK_DEFERRED');return;}
   const m=read(),now=Date.now();
@@ -226,6 +248,120 @@ export class OnlineSession {
    }
    if(refresh&&this.canNetwork())await this.refresh();
    if(!send)this.message='NO_CHANGES';
+  });
+ }
+ private accountApi(){return new AccountClient({request:async <T>(method:'GET'|'POST'|'PATCH'|'PUT'|'DELETE',path:string,options?:ApiRequestOptions)=>{
+  await flushStorage();this.ensureAllowed();const result=await this.transport.request<T>(method,path,options);unwrap(result);return result;
+ }});}
+ private requireAccount(){if(!this.accountEnabled||!this.ready||this.blocked)throw new OnlineError('ACCOUNT_NOT_ENABLED');}
+ private async accountState(){
+  const p=validateProfile(await this.call<Profile>('GET','/v1/me'),read().registration!.playerId);
+  if(!['LINKED','UNLINKED','UNLINKING'].includes(p.appleLinkStatus))throw new OnlineError('INVALID_SERVER_RESPONSE');
+  applyProfile(p);return p.appleLinkStatus as 'LINKED'|'UNLINKED'|'UNLINKING';
+ }
+ async readAppleLink(){this.requireAccount();return this.run(async()=>{await this.authenticate();return this.accountState();});}
+ async linkApple(){this.requireAccount();return this.run(async()=>{
+  await this.authenticate();await this.accountApi().link(this.key!,newId(),this.transport.authorizeApple!);return this.accountState();
+ });}
+ async unlinkApple(){this.requireAccount();return this.run(async()=>{
+  await this.authenticate();await this.accountApi().unlink(this.key!,newId());return this.accountState();
+ });}
+ // Account transition owns the native journal and blocks every ordinary game operation.
+ private async runAccount<T>(fn:()=>Promise<T>):Promise<T>{
+  if(this.busy)throw new OnlineError('BUSY');this.busy=true;this.accountWork=true;this.notify();
+  try{await flushStorage();return await fn();}
+  catch(e){this.tokenUntil=0;this.key=null;await this.transport.invalidate().catch(()=>{});throw e;}
+  finally{try{await this.readAccountJournal();}finally{this.accountWork=false;this.busy=false;this.notify();}}
+ }
+ async beginTransfer():Promise<AccountJournal>{
+  if(!this.canTransfer||read().registration||loadProgress().length||loadChallenge().length||pendingReceipts().length||readAssets().wallet)throw new OnlineError('TRANSFER_REQUIRES_FRESH_INSTALLATION');
+  return this.runAccount(async()=>{this.ensureAllowed();this.journal=validateAccountJournal(await this.transport.beginAccountJournal!({kind:'transfer',keyId:randomPlayerId()}));return this.journal!;});
+ }
+ async verifyTransfer():Promise<AccountJournal>{
+  return this.runAccount(async()=>{
+   const j=await this.readAccountJournal();if(j?.kind!=='transfer'||j.phase!=='DRAFT')throw new OnlineError('ACCOUNT_JOURNAL_INVALID');
+   const signer=await this.transport.getKey(j.keyId,true),api=this.accountApi();
+   const start=await api.startTransfer(j.installationId,signer);
+   if(!validId(start.transferId)||!(/^[A-Za-z0-9_-]{43}$/).test(start.appleNonce)||!iso(start.expiresAt)||typeof start.signingPayload!=='string'||!(/^[A-Za-z0-9_-]{1,2048}$/).test(start.signingPayload))throw new OnlineError('INVALID_SERVER_RESPONSE');
+   const credentials=await this.transport.authorizeApple!(start.appleNonce);
+   await api.verifyTransfer(start,signer,credentials);
+   const verified=await this.readAccountJournal();if(verified?.kind!=='transfer'||verified.phase!=='VERIFIED')throw new OnlineError('ACCOUNT_JOURNAL_INVALID');return verified;
+  });
+ }
+ async completeTransfer(allowedStages:{classic:ReadonlySet<string>;challenge:ReadonlySet<string>}):Promise<'PROCESSING'|'COMPLETED'>{
+  return this.runAccount(async()=>{
+   let j=await this.readAccountJournal();if(j?.kind!=='transfer'||!['VERIFIED','SUBMITTED','COMPLETED'].includes(j.phase))throw new OnlineError('ACCOUNT_JOURNAL_INVALID');
+   if(j.phase!=='COMPLETED'){
+    const signer=await this.transport.getKey(j.keyId,false),res=await this.accountApi().completeTransfer(j.verified!,signer,j.operationId);
+    if(res.transferStatus==='PROCESSING')return 'PROCESSING';
+    const next=await this.readAccountJournal();if(next?.kind!=='transfer'||next.phase!=='COMPLETED')throw new OnlineError('ACCOUNT_COMPLETION_REQUIRED');j=next;
+   }
+   const completed=j as TransferJournal,result=completed.result!;
+   const prior=read();
+   if(prior.ready){
+    const r=prior.registration!;
+    if(r.playerId!==result.playerId||r.keyId!==completed.keyId||r.result?.deviceGeneration!==result.deviceGeneration||r.result?.authUsername!==result.authUsername)throw new OnlineError('LOCAL_IDENTITY_MISMATCH');
+    // Crash after SQLite commit and before journal removal: do not grant rewards again.
+    await flushStorage();await this.transport.finishAccountJournal!(completed.operationId);return 'COMPLETED';
+   }
+   if(prior.registration)throw new OnlineError('TRANSFER_REQUIRES_FRESH_INSTALLATION');
+   this.tokenUntil=0;this.key=null;await this.authenticateIdentity(completed.keyId,result.authUsername!,result.deviceGeneration!);
+   const profile=validateProfile(await this.call<Profile>('GET','/v1/me'),result.playerId!);
+   const backup=await this.call<BackupReply>('GET','/v1/me/backup');
+   const raw=storage.getItem(PLAYER_CONFIG.storageKey),settings=raw?parsePlayer(raw).settings:createPlayer().settings;
+   const restored=restoreBackup(profile,backup,result.playerId!,settings,allowedStages);
+   atomic(()=>{
+    clearNativeScope();
+    const p=restored.local;
+    mergeOfficial(restored.wallet,restored.paid,restored.entitlements);
+    if(isAdConfig(profile.adConfig))storage.setItem(AD_CONFIG_KEY,JSON.stringify(profile.adConfig));
+    storage.setItem('classic_progress_v2',JSON.stringify(restored.classic));storage.setItem('challenge_progress_v2',JSON.stringify(restored.challenge));
+    applyRewardValues(restored.rewards,p);savePlayer(p);
+    const m=initial();
+    m.registration={playerId:result.playerId!,keyId:completed.keyId,installationId:completed.installationId,name:p.profile.playerName!,icon:p.profile.iconId,operationId:completed.operationId,keyReady:true,result:{playerId:result.playerId!,authUsername:result.authUsername!,deviceGeneration:result.deviceGeneration!,appAccountToken:profile.appAccountToken}};
+    m.ready=true;m.syncVersion=restored.syncVersion;m.lastSyncedAt=restored.lastSyncedAt;m.ack=restored.ack;m.lastOfficial=Date.now();updateAssetFlags(m);write(m);
+   });
+   await flushStorage();
+   await this.transport.finishAccountJournal!(completed.operationId);return 'COMPLETED';
+  });
+ }
+ async beginDeletion():Promise<AccountJournal>{
+  this.requireAccount();
+  return this.runAccount(async()=>{
+   const r=read().registration!;this.ensureAllowed();
+   this.journal=validateAccountJournal(await this.transport.beginAccountJournal!({kind:'deletion',keyId:r.keyId??r.playerId,playerId:r.playerId}));return this.journal!;
+  });
+ }
+ async continueDeletion():Promise<'PROCESSING'|'COMPLETED'>{
+  return this.runAccount(async()=>{
+   let j=await this.readAccountJournal();if(j?.kind!=='deletion')throw new OnlineError('ACCOUNT_JOURNAL_INVALID');
+   if(j.phase!=='COMPLETED'){
+    const api=this.accountApi();
+    let status;
+    if(j.phase==='SUBMITTED')try{status=await api.managedDeletionStatus(j.operationId);}catch(e){
+     // An absent status is not completion. Retry only the SAME operation/receipt.
+     if(!(e instanceof OnlineError&&e.status===403&&e.code==='INVALID_PROOF'))throw e;
+    }
+    if(!status){
+     const r=read().registration;
+     if(!r?.result||r.playerId!==j.playerId||(r.keyId??r.playerId)!==j.keyId)throw new OnlineError('LOCAL_IDENTITY_MISMATCH');
+     await this.authenticate();await api.deleteWithBinding(this.key!,j.operationId,j.receiptBinding);
+     status=await api.managedDeletionStatus(j.operationId);
+    }
+    if(status.deletionId!==j.operationId||!['PROCESSING','RETRYING','COMPLETED'].includes(status.deletionStatus))throw new OnlineError('INVALID_SERVER_RESPONSE');
+    if(status.deletionStatus!=='COMPLETED')return 'PROCESSING';
+    const next=await this.readAccountJournal();if(next?.kind!=='deletion'||next.phase!=='COMPLETED')throw new OnlineError('ACCOUNT_COMPLETION_REQUIRED');j=next;
+   }
+   const deletion=j as DeletionJournal,prior=read().registration;
+   if(prior&&(prior.playerId!==deletion.playerId||(prior.keyId??prior.playerId)!==deletion.keyId))throw new OnlineError('LOCAL_IDENTITY_MISMATCH');
+   clearNativeScope();await flushStorage();await this.transport.purgeAccountStorage!();
+   await this.transport.finishAccountJournal!(deletion.operationId);this.tokenUntil=0;this.key=null;return 'COMPLETED';
+  });
+ }
+ async cancelAccount():Promise<void>{
+  return this.runAccount(async()=>{
+   const j=await this.readAccountJournal();if(!j||!['DRAFT','VERIFIED','PREPARED'].includes(j.phase))throw new OnlineError('ACCOUNT_CANNOT_CANCEL');
+   await this.transport.cancelAccountJournal!(j.operationId);
   });
  }
  async refreshAssets():Promise<void>{

@@ -4,6 +4,7 @@ import Security
 import CryptoKit
 import Darwin
 import StoreKit
+import AuthenticationServices
 
 // Production bridge for the current DEV build. No token or private key crosses the JS bridge.
 @objc(OsoNativePlugin)
@@ -18,6 +19,11 @@ public final class OsoNativePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "writePreferences", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "key", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "sign", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "appleAuthorize", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "readAccountJournal", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "beginAccountJournal", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "cancelAccountJournal", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "finishAccountJournal", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "refresh", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "beginAuth", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "completeAuth", returnType: CAPPluginReturnPromise),
@@ -39,6 +45,7 @@ public final class OsoNativePlugin: CAPPlugin, CAPBridgedPlugin {
         let rankingBucket: String?
         let economyEnabled: Bool
         let purchaseEnabled: Bool
+        let accountEnabled: Bool
         var namespace: String {
             SHA256.hash(data: Data("\(api)|\(pool)|\(client)".utf8)).map { String(format:"%02x", $0) }.joined()
         }
@@ -108,7 +115,7 @@ public final class OsoNativePlugin: CAPPlugin, CAPBridgedPlugin {
                   let client = call.getString("clientId"), self.match(client,"^[a-z0-9]{20,128}$") else { throw Failure(code:"NATIVE_CONFIG_INVALID") }
             let bucket=call.getString("rankingBucket")
             if let bucket=bucket {try self.require(self.match(bucket,"^oso-dev-ranking-packs-[0-9]{12}-ap-northeast-1$"),"NATIVE_CONFIG_INVALID")}
-            let proposed = Configuration(api:api,pool:pool,client:client,rankingBucket:bucket,economyEnabled:call.getBool("economyEnabled") ?? false,purchaseEnabled:call.getBool("purchaseEnabled") ?? false)
+            let proposed = Configuration(api:api,pool:pool,client:client,rankingBucket:bucket,economyEnabled:call.getBool("economyEnabled") ?? false,purchaseEnabled:call.getBool("purchaseEnabled") ?? false,accountEnabled:call.getBool("accountEnabled") ?? false)
             if let existing = self.configuration { try self.require(existing == proposed,"NATIVE_CONFIG_INVALID") }
             self.configuration = proposed
             if proposed.purchaseEnabled && self.storeUpdates == nil {
@@ -238,8 +245,18 @@ public final class OsoNativePlugin: CAPPlugin, CAPBridgedPlugin {
         return ["kty":"EC","crv":"P-256","x":base64url(Data(publicData[1..<33])),"y":base64url(Data(publicData[33..<65]))]
     }
     private func signature(_ id:String,_ payload:String,_ purposes:Set<String>) throws -> String {
-        guard payload.count<=2048,let bytes = decode64(payload),let json = try JSONSerialization.jsonObject(with:bytes) as? [String:Any],
-              json["v"] as? String == "OSO-V1",let purpose = json["purpose"] as? String,purposes.contains(purpose),
+        guard payload.count<=2048,let bytes = decode64(payload),
+              let outer = try JSONSerialization.jsonObject(with:bytes) as? [String:Any] else { throw Failure(code:"INVALID_PROOF") }
+        var json = outer
+        var allowed = purposes
+        if outer["purpose"] as? String == "APPLE_LINK_REQUEST" {
+            try require(purposes.contains("APPLE_LINK_REQUEST") && outer.count == 3,"INVALID_PROOF")
+            guard let inner = outer["challengePayload"] as? String,let innerBytes=decode64(inner),
+                  let parsed=try JSONSerialization.jsonObject(with:innerBytes) as? [String:Any],
+                  let fingerprint=outer["fingerprint"] as? String,match(fingerprint,"^[a-f0-9]{64}$") else {throw Failure(code:"INVALID_PROOF")}
+            json=parsed;allowed=["APPLE_LINK"]
+        }
+        guard json["v"] as? String == "OSO-V1",let purpose = json["purpose"] as? String,allowed.contains(purpose),
               let cid = json["challengeId"] as? String,match(cid,"^[A-Za-z0-9_-]{1,100}$"),
               let hash = json["contextHash"] as? String,match(hash,"^[a-f0-9]{64}$"),
               let nonce = json["nonce"] as? String,decode64(nonce)?.count == 32 else { throw Failure(code:"INVALID_PROOF") }
@@ -255,7 +272,155 @@ public final class OsoNativePlugin: CAPPlugin, CAPBridgedPlugin {
         perform(call) { let id = try self.player(call);return ["publicKey":try self.publicJWK(self.privateKey(id,create:call.getBool("allowCreate") == true))] }
     }
     @objc public func sign(_ call:CAPPluginCall) {
-        perform(call) { let id = try self.player(call);guard let payload=call.getString("payload") else {throw Failure(code:"INVALID_PROOF")};return ["signature":try self.signature(id,payload,["REGISTER","SESSION_BIND"])] }
+        perform(call) { let id = try self.player(call);guard let payload=call.getString("payload") else {throw Failure(code:"INVALID_PROOF")};var purposes: Set<String> = ["REGISTER","SESSION_BIND"];if try self.config().accountEnabled {purposes.formUnion(["APPLE_LINK_REQUEST","APPLE_UNLINK","ACCOUNT_DELETE","TRANSFER_VERIFY","TRANSFER_COMPLETE"])};return ["signature":try self.signature(id,payload,purposes)] }
+    }
+
+    // Apple credentials are short-lived and returned only to the requesting call.
+    // No scopes, token logs, or local persistence. Main-thread retained controller/delegate.
+    private final class AppleAuthorization: NSObject, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
+        let window: ASPresentationAnchor
+        let complete: (Result<[String:String], Error>) -> Void
+        private var controller: ASAuthorizationController?
+        init(window: ASPresentationAnchor, complete: @escaping (Result<[String:String], Error>) -> Void) {
+            self.window=window;self.complete=complete
+        }
+        func start(nonce: String) {
+            let request=ASAuthorizationAppleIDProvider().createRequest()
+            request.nonce=nonce
+            let c=ASAuthorizationController(authorizationRequests:[request])
+            controller=c;c.delegate=self;c.presentationContextProvider=self;c.performRequests()
+        }
+        func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {window}
+        func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
+            guard let credential=authorization.credential as? ASAuthorizationAppleIDCredential,
+                  let t=credential.identityToken,let token=String(data:t,encoding:.utf8),!token.isEmpty,token.count<=20000,
+                  let c=credential.authorizationCode,let code=String(data:c,encoding:.utf8),!code.isEmpty,code.count<=20000 else {
+                complete(.failure(Failure(code:"APPLE_AUTH_FAILED")));return
+            }
+            complete(.success(["identityToken":token,"authorizationCode":code]))
+        }
+        func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+            let cancelled=(error as? ASAuthorizationError)?.code == .canceled
+            complete(.failure(Failure(code:cancelled ? "APPLE_AUTH_CANCELLED" : "APPLE_AUTH_FAILED")))
+        }
+    }
+    private var appleAuthorization: AppleAuthorization? // main thread only
+    @objc public func appleAuthorize(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.queue.sync(execute:{self.configuration?.accountEnabled==true}),
+                  self.appleAuthorization==nil,let nonce=call.getString("nonce"),self.match(nonce,"^[A-Za-z0-9_-]{43}$"),
+                  let window=self.bridge?.viewController?.viewIfLoaded?.window else {
+                call.reject("APPLE_AUTH_UNAVAILABLE","APPLE_AUTH_UNAVAILABLE");return
+            }
+            let auth=AppleAuthorization(window:window) { [weak self] result in
+                defer {self?.appleAuthorization=nil}
+                switch result {
+                case .success(let credential):call.resolve(credential)
+                case .failure(let error):let code=(error as? Failure)?.code ?? "APPLE_AUTH_FAILED";call.reject(code,code)
+                }
+            }
+            self.appleAuthorization=auth;auth.start(nonce:nonce)
+        }
+    }
+
+    // Separate ThisDeviceOnly record, persisted BEFORE either irreversible request.
+    // The deletion receipt never leaves Swift, including on journal read.
+    private func accountJournalQuery() throws -> [String:Any] {
+        let c=try config()
+        return [kSecClass as String:kSecClassGenericPassword,kSecAttrService as String:"com.onestrokeonline.dev.\(c.namespace).account",kSecAttrAccount as String:"journal-v1",kSecAttrSynchronizable as String:false]
+    }
+    private func accountJournal() throws -> [String:Any]? {
+        var query=try accountJournalQuery();query[kSecReturnData as String]=true;query[kSecReturnAttributes as String]=true;query[kSecMatchLimit as String]=kSecMatchLimitOne
+        var item:CFTypeRef?
+        let status=SecItemCopyMatching(query as CFDictionary,&item)
+        if status==errSecItemNotFound{return nil}
+        guard status==errSecSuccess,let row=item as? [String:Any],row[kSecAttrAccessible as String] as? String==kSecAttrAccessibleWhenUnlockedThisDeviceOnly as String,
+              row[kSecAttrSynchronizable as String] as? Bool != true,let bytes=row[kSecValueData as String] as? Data,bytes.count<=32768,
+              let j=try JSONSerialization.jsonObject(with:bytes) as? [String:Any],let kind=j["kind"] as? String,let phase=j["phase"] as? String,
+              let keyId=j["keyId"] as? String,match(keyId,"^[A-Za-z0-9_-]{12}$"),let op=j["operationId"] as? String,match(op,"^[A-Za-z0-9_-]{32,100}$") else {throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+        if kind=="deletion" {
+            guard ["PREPARED","SUBMITTED","COMPLETED"].contains(phase),let player=j["playerId"] as? String,match(player,"^[A-Za-z0-9_-]{12}$"),
+                  let receipt=j["receipt"] as? String,decode64(receipt)?.count==32,let binding=j["receiptBinding"] as? String,binding==shaHex(Data(receipt.utf8)) else {throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+        } else {
+            guard kind=="transfer",["DRAFT","VERIFIED","SUBMITTED","COMPLETED"].contains(phase),let installation=j["installationId"] as? String,match(installation,"^[A-Za-z0-9_-]{1,100}$") else {throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+        }
+        return j
+    }
+    private func shaHex(_ value:Data)->String {SHA256.hash(data:value).map{String(format:"%02x",$0)}.joined()}
+    private func persistAccountJournal(_ journal:[String:Any]) throws {
+        let bytes=try JSONSerialization.data(withJSONObject:journal,options:[.sortedKeys])
+        try require(bytes.count<=32768,"ACCOUNT_JOURNAL_INVALID")
+        let query=try accountJournalQuery()
+        let status=SecItemUpdate(query as CFDictionary,[kSecValueData as String:bytes] as CFDictionary)
+        if status==errSecItemNotFound {
+            var item=query;item[kSecAttrAccessible as String]=kSecAttrAccessibleWhenUnlockedThisDeviceOnly;item[kSecValueData as String]=bytes
+            try require(SecItemAdd(item as CFDictionary,nil)==errSecSuccess,"KEYCHAIN_ERROR")
+        } else {try require(status==errSecSuccess,"KEYCHAIN_ERROR")}
+        guard let saved=try accountJournal(),try JSONSerialization.data(withJSONObject:saved,options:[.sortedKeys])==bytes else{throw Failure(code:"KEYCHAIN_ERROR")}
+    }
+    private func eraseAccountJournal() throws {
+        let status=SecItemDelete(try accountJournalQuery() as CFDictionary)
+        try require(status==errSecSuccess || status==errSecItemNotFound,"KEYCHAIN_ERROR")
+    }
+    private func publicJournal(_ j:[String:Any])->[String:Any] {
+        var safe=j;safe.removeValue(forKey:"receipt");return safe
+    }
+    private func eraseDeviceKey(_ id:String) throws {
+        let status=SecItemDelete(try keyQuery(id) as CFDictionary)
+        try require(status==errSecSuccess || status==errSecItemNotFound,"KEYCHAIN_ERROR")
+    }
+    @objc public func readAccountJournal(_ call:CAPPluginCall) {
+        perform(call) {
+            if let j=try self.accountJournal(){return ["journal":self.publicJournal(j)]}
+            return ["journal":NSNull()]
+        }
+    }
+    @objc public func beginAccountJournal(_ call:CAPPluginCall) {
+        perform(call) {
+            try self.require(try self.config().accountEnabled,"ACCOUNT_NOT_ENABLED")
+            try self.require(try self.accountJournal()==nil,"ACCOUNT_JOURNAL_EXISTS")
+            guard let kind=call.getString("kind"),let keyId=call.getString("keyId"),self.match(keyId,"^[A-Za-z0-9_-]{12}$") else {throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+            var journal:[String:Any]=["kind":kind,"keyId":keyId,"operationId":UUID().uuidString.lowercased()]
+            if kind=="transfer" {
+                let status=SecItemCopyMatching(try self.keyQuery(keyId) as CFDictionary,nil)
+                try self.require(status==errSecItemNotFound,"ACCOUNT_KEY_CONFLICT")
+                journal["phase"]="DRAFT";journal["installationId"]=UUID().uuidString.lowercased()
+            } else {
+                guard kind=="deletion",let p=call.getString("playerId"),self.match(p,"^[A-Za-z0-9_-]{12}$") else{throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+                _ = try self.privateKey(keyId,create:false)
+                var bytes=[UInt8](repeating:0,count:32)
+                let rc=bytes.withUnsafeMutableBytes { ptr in SecRandomCopyBytes(kSecRandomDefault,ptr.count,ptr.baseAddress!) }
+                try self.require(rc==errSecSuccess,"KEYCHAIN_ERROR")
+                let receipt=self.base64url(Data(bytes))
+                journal["phase"]="PREPARED";journal["playerId"]=p;journal["receipt"]=receipt;journal["receiptBinding"]=self.shaHex(Data(receipt.utf8))
+            }
+            try self.persistAccountJournal(journal)
+            return ["journal":self.publicJournal(journal)]
+        }
+    }
+    @objc public func cancelAccountJournal(_ call:CAPPluginCall) {
+        perform(call) {
+            guard let j=try self.accountJournal(),let phase=j["phase"] as? String,["DRAFT","VERIFIED","PREPARED"].contains(phase),j["operationId"] as? String==call.getString("operationId") else{throw Failure(code:"ACCOUNT_CANNOT_CANCEL")}
+            if j["kind"] as? String=="transfer",let alias=j["keyId"] as? String{try self.eraseDeviceKey(alias);try self.deleteRefresh(alias)}
+            try self.eraseAccountJournal();return ["ok":true]
+        }
+    }
+    @objc public func finishAccountJournal(_ call:CAPPluginCall) {
+        perform(call) {
+            guard let j=try self.accountJournal(),j["phase"] as? String=="COMPLETED",j["operationId"] as? String==call.getString("operationId"),let alias=j["keyId"] as? String else{throw Failure(code:"ACCOUNT_COMPLETION_REQUIRED")}
+            if j["kind"] as? String=="deletion"{
+                // JS only calls after SQLite is empty, vacuumed and WAL truncated.
+                // Native COMPLETED marker originates exclusively from configured HTTPS confirmation.
+                try self.deleteRefresh(alias);try self.eraseDeviceKey(alias);self.clearAccess()
+                self.rankingCache=nil;self.confirmedPurchases.removeAll()
+                UserDefaults.standard.removeObject(forKey:self.prefsKey)
+            }
+            try self.eraseAccountJournal();return ["ok":true]
+        }
+    }
+    private func accountPayload(_ status:Int,_ bytes:Data)->[String:Any]? {
+        guard (200...299).contains(status),let json=try? JSONSerialization.jsonObject(with:bytes) as? [String:Any],let result=json["result"] as? [String:Any],result["status"] as? String=="SUCCESS" else{return nil}
+        return json["data"] as? [String:Any]
     }
 
     private func refreshQuery(_ id:String) throws -> [String:Any] {
@@ -405,21 +570,91 @@ public final class OsoNativePlugin: CAPPlugin, CAPBridgedPlugin {
             )
             let economy=c.economyEnabled && route=="POST /v1/me/lux-redemptions"
             let purchase=c.purchaseEnabled && route=="POST /v1/me/purchases"
-            try self.require(purchase||economy||competition||publicRoutes.contains(route)||protectedRoutes.contains(route)||(method=="GET"&&self.match(path,"^/v1/rankings/[A-Za-z0-9_-]{1,100}$")))
+            let accountProtected=c.accountEnabled && ["PUT /v1/me/apple-link","DELETE /v1/me/apple-link","POST /v1/me/deletion"].contains(route)
+            let accountTransfer=c.accountEnabled && ["POST /v1/transfers/start","POST /v1/transfers/verify","POST /v1/transfers/complete"].contains(route)
+            let accountStatus=c.accountEnabled && method=="GET" && self.match(path,"^/v1/deletions/[A-Za-z0-9_-]{32,100}$")
+            var journal=try self.accountJournal()
+            if let j=journal {
+                let kind=j["kind"] as? String,phase=j["phase"] as? String
+                let bind=["POST /v1/auth/challenges","POST /v1/auth/sessions"].contains(route)
+                let restore=["GET /v1/me","GET /v1/me/backup"].contains(route)
+                if kind=="transfer"{try self.require(accountTransfer || (phase=="COMPLETED" && (bind||restore)),"ACCOUNT_TRANSITION_PENDING")}
+                else {try self.require(accountStatus || (phase != "COMPLETED" && (route=="POST /v1/me/deletion"||bind)),"ACCOUNT_TRANSITION_PENDING")}
+            }
+            try self.require(accountProtected||accountTransfer||accountStatus||purchase||economy||competition||publicRoutes.contains(route)||protectedRoutes.contains(route)||(method=="GET"&&self.match(path,"^/v1/rankings/[A-Za-z0-9_-]{1,100}$")))
             guard let url=URL(string:c.api+path) else{throw Failure(code:"NATIVE_PROTOCOL_ERROR")}
             var request=URLRequest(url:url);request.httpMethod=method;request.setValue("application/json",forHTTPHeaderField:"Accept")
-            if !publicRoutes.contains(route){
+            if !publicRoutes.contains(route) && !accountTransfer && !accountStatus{
                 guard let token=self.access,self.accessPlayerId != nil,let exp=self.accessExpiry,exp>Date() else{return ["httpStatus":401,"body":"{\"result\":{\"status\":\"APPLICATION_ERROR\",\"code\":\"UNAUTHORIZED\",\"requestId\":null},\"messages\":[],\"data\":null}"]}
                 request.setValue("Bearer "+token,forHTTPHeaderField:"Authorization")
             }
             if let body=call.getString("body"){
                 try self.require(method != "GET" && body.utf8.count <= (competition && path.hasSuffix("/result") ? 512 : 256)*1024)
                 request.httpBody=Data(body.utf8);request.setValue("application/json",forHTTPHeaderField:"Content-Type")
-            }else{try self.require(method=="GET")}
+            }else{try self.require(method=="GET" || (accountProtected && method=="DELETE"))}
             if let op=call.getString("operationId"){
                 try self.require(self.match(op,"^[A-Za-z0-9_-]{1,100}$"));request.setValue(op,forHTTPHeaderField:"Idempotency-Key")
             }
+            if accountProtected {
+                guard let cid=call.getString("challengeId"),self.match(cid,"^[A-Za-z0-9_-]{1,100}$"),
+                      let sig=call.getString("accountSignature"),self.match(sig,"^[A-Za-z0-9_-]{1,128}$") else {throw Failure(code:"INVALID_PROOF")}
+                request.setValue(cid,forHTTPHeaderField:"X-OSO-Challenge");request.setValue(sig,forHTTPHeaderField:"X-OSO-Signature")
+            } else {try self.require(call.getString("challengeId")==nil && call.getString("accountSignature")==nil)}
+            if accountStatus {
+                guard let j=journal,j["kind"] as? String=="deletion",let op=j["operationId"] as? String,path=="/v1/deletions/"+op,
+                      let receipt=j["receipt"] as? String,call.getString("deletionReceipt")==nil else {throw Failure(code:"INVALID_PROOF")}
+                request.setValue(receipt,forHTTPHeaderField:"X-OSO-Deletion-Receipt")
+            } else {try self.require(call.getString("deletionReceipt")==nil)}
+            if accountTransfer || route=="POST /v1/me/deletion" {
+                guard var j=journal,let phase=j["phase"] as? String,let op=j["operationId"] as? String,
+                      let raw=call.getString("body"),let sent=try JSONSerialization.jsonObject(with:Data(raw.utf8)) as? [String:Any] else{throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+                if accountTransfer {
+                    try self.require(j["kind"] as? String=="transfer","ACCOUNT_JOURNAL_INVALID")
+                    if route=="POST /v1/transfers/start" {
+                        guard phase=="DRAFT",sent["installationId"] as? String==j["installationId"] as? String,let alias=j["keyId"] as? String,
+                              let publicKey=sent["publicKey"] as? [String:String],publicKey == (try self.publicJWK(self.privateKey(alias,create:false))) else{throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+                    } else if route=="POST /v1/transfers/verify" {
+                        guard phase=="DRAFT",let tid=j["transferId"] as? String,sent["transferId"] as? String==tid else{throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+                    } else {
+                        guard ["VERIFIED","SUBMITTED"].contains(phase),let verified=j["verified"] as? [String:Any],
+                              sent["transferId"] as? String==verified["transferId"] as? String,call.getString("operationId")==op else{throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+                        j["phase"]="SUBMITTED";try self.persistAccountJournal(j);journal=j
+                    }
+                } else {
+                    guard j["kind"] as? String=="deletion",["PREPARED","SUBMITTED"].contains(phase),call.getString("operationId")==op,
+                          self.accessPlayerId==j["keyId"] as? String,sent["confirmed"] as? Bool==true,
+                          sent["receiptBinding"] as? String==j["receiptBinding"] as? String else{throw Failure(code:"ACCOUNT_JOURNAL_INVALID")}
+                    j["phase"]="SUBMITTED";try self.persistAccountJournal(j);journal=j
+                }
+            }
             let (status,data)=try self.send(request)
+            if var j=journal,let payload=self.accountPayload(status,data) {
+                if route=="POST /v1/transfers/start" {
+                    guard let tid=payload["transferId"] as? String,self.match(tid,"^[A-Za-z0-9_-]{1,100}$") else{throw Failure(code:"NATIVE_PROTOCOL_ERROR")}
+                    j["transferId"]=tid;try self.persistAccountJournal(j)
+                } else if route=="POST /v1/transfers/verify" {
+                    guard let tid=payload["transferId"] as? String,tid==j["transferId"] as? String,
+                          let name=payload["playerName"] as? String,!name.isEmpty,name.count<=20,
+                          let icon=payload["iconId"] as? String,self.match(icon,"^[A-Za-z0-9_-]{1,100}$"),
+                          let last=payload["lastSyncedAt"],last is NSNull || last is String,
+                          let proof=payload["confirmationPayload"] as? String,self.decode64(proof) != nil,proof.count<=2048,
+                          let expiry=payload["expiresAt"] as? String else{throw Failure(code:"NATIVE_PROTOCOL_ERROR")}
+                    j["verified"]=["transferId":tid,"playerName":name,"iconId":icon,"lastSyncedAt":last,"confirmationPayload":proof,"expiresAt":expiry]
+                    j["phase"]="VERIFIED";try self.persistAccountJournal(j)
+                } else if route=="POST /v1/transfers/complete",payload["transferStatus"] as? String=="COMPLETED" {
+                    guard let p=payload["playerId"] as? String,self.match(p,"^[A-Za-z0-9_-]{12}$"),
+                          let user=payload["authUsername"] as? String,self.match(user,"^[A-Za-z0-9_-]{1,100}$"),let generation=payload["deviceGeneration"] as? Int,generation>=2 else{throw Failure(code:"NATIVE_PROTOCOL_ERROR")}
+                    j["result"]=["transferStatus":"COMPLETED","playerId":p,"authUsername":user,"deviceGeneration":generation]
+                    j["phase"]="COMPLETED";try self.persistAccountJournal(j)
+                } else if accountStatus,payload["deletionStatus"] as? String=="COMPLETED",payload["deletionId"] as? String==j["operationId"] as? String {
+                    j["phase"]="COMPLETED";try self.persistAccountJournal(j);self.clearAccess()
+                }
+            } else if var j=journal,route=="POST /v1/me/deletion",(status==409 || status==503),
+                      let json=try? JSONSerialization.jsonObject(with:data) as? [String:Any],let r=json["result"] as? [String:Any],
+                      let code=r["code"] as? String,["ERASURE_INDEX_REVIEW_REQUIRED","ACCOUNT_BUSY"].contains(code) {
+                // These domain rejections happen before the deletion transaction.
+                j["phase"]="PREPARED";try self.persistAccountJournal(j)
+            }
             if status==401{self.clearAccess()}
             // Only durable success from the configured authenticated server can authorize finish.
             if purchase && status==200,

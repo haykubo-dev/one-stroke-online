@@ -2,6 +2,7 @@
 const {awsStore}=require('./store.cjs');
 const {Failure,need,id,data,put,check,u,challenge,verify,sec}=require('./core.cjs');
 const {subject,chKey}=require('./auth.cjs');
+const {challengeRef}=require('./account-refs.cjs');
 function createTrigger(db,clock=Date.now){
  return async event=>{
   const request=event.request||{}, source=event.triggerSource, sessions=request.session||[], now=clock();
@@ -14,7 +15,7 @@ function createTrigger(db,clock=Date.now){
   if(!request.userNotFound&&id(sub)){try{ctx=await subject(db,sub);}catch(e){if(!(e instanceof Failure)||e.status!==403)throw e;}}
   if(source==='CreateAuthChallenge_Authentication'){
    const c=challenge('COGNITO',{sub:ctx?sub:'decoy',generation:ctx?.deviceGeneration??0},now);
-   if(ctx)await db.transact([check(u(ctx.playerId,'AUTH'),ctx.auth),put(chKey(c.challengeId),null,c)]);
+   if(ctx)await db.transact([check(u(ctx.playerId,'AUTH'),ctx.auth),put(chKey(c.challengeId),null,c),challengeRef(ctx.playerId,c.challengeId)]);
    event.response={publicChallengeParameters:{id:c.challengeId,message:c.signingPayload},privateChallengeParameters:{id:c.challengeId},challengeMetadata:'OSO_AUTH_V1'};return event;
   }
   if(source==='VerifyAuthChallengeResponse_Authentication'){

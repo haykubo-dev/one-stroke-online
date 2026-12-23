@@ -27,6 +27,7 @@ export function parseApiReply<T>(status:number,body:string):ApiReply<T>{
  if((status>=200&&status<300)!==(json.result.status==='SUCCESS'))return fail(status,'INVALID_RESPONSE_STATUS');
  return {httpStatus:status,envelope:json as ApiEnvelope<T>};
 }
+export type ApiRequestOptions={body?:unknown;operationId?:string;publicRoute?:boolean;accountProof?:{challengeId:string;signature:string};deletionReceipt?:string};
 export class ApiClient {
  private readonly base:string;
  private readonly getAccessToken:()=>string|null;
@@ -38,7 +39,7 @@ export class ApiClient {
   if((transport==='https'&&url.protocol!=='https:')||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw Error('Invalid API origin');
   this.base=url.origin;this.getAccessToken=getAccessToken;this.transport=transport;
  }
- async request<T>(method:'GET'|'POST'|'PATCH'|'PUT'|'DELETE',path:string,options:{body?:unknown;operationId?:string;publicRoute?:boolean}={}):Promise<ApiReply<T>>{
+ async request<T>(method:'GET'|'POST'|'PATCH'|'PUT'|'DELETE',path:string,options:ApiRequestOptions={}):Promise<ApiReply<T>>{
   if(this.transport==='loopback-dev'&&(typeof window==='undefined'||window.location.origin!==this.base))throw Error('Local API requires the Vite browser origin');
   const route=path.split('?')[0]!;
   if(!/^\/v1\/[a-zA-Z0-9/_-]+$/.test(route))throw Error('Invalid API path');
@@ -47,6 +48,14 @@ export class ApiClient {
   if(!options.publicRoute){const token=this.getAccessToken();if(!token)return fail(401,'UNAUTHORIZED');headers.Authorization='Bearer '+token;}
   if(options.body!==undefined)headers['Content-Type']='application/json';
   if(options.operationId)headers['Idempotency-Key']=options.operationId;
+  if(options.accountProof){
+   if(!['PUT /v1/me/apple-link','DELETE /v1/me/apple-link','POST /v1/me/deletion'].includes(method+' '+route)||!(/^[A-Za-z0-9_-]{1,100}$/).test(options.accountProof.challengeId)||!(/^[A-Za-z0-9_-]{1,128}$/).test(options.accountProof.signature))throw Error('Invalid account proof');
+   headers['X-OSO-Challenge']=options.accountProof.challengeId;headers['X-OSO-Signature']=options.accountProof.signature;
+  }
+  if(options.deletionReceipt){
+   if(method!=='GET'||!(/^\/v1\/deletions\/[A-Za-z0-9_-]{32,100}$/).test(route)||!options.publicRoute||!(/^[A-Za-z0-9_-]{43}$/).test(options.deletionReceipt))throw Error('Invalid deletion receipt');
+   headers['X-OSO-Deletion-Receipt']=options.deletionReceipt;
+  }
   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),5000);
   try{
    const response=await fetch(this.base+path,{method,headers,body:options.body===undefined?undefined:JSON.stringify(options.body),signal:controller.signal,cache:'no-store',redirect:'error',credentials:'omit'});
